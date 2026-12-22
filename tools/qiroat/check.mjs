@@ -32,8 +32,8 @@ const types = { js: "text/javascript", json: "application/json", wasm: "applicat
 const srv = createServer((q, r) => {
   const p = q.url.split("?")[0];
   if (p === "/") return r.writeHead(200, { "content-type": "text/html" }).end("<!doctype html>");
-  try { r.writeHead(200, { "content-type": types[p.split(".").pop()] ?? "application/octet-stream" }).end(readFileSync(assets + p.slice(1))); }
-  catch { r.writeHead(404).end(); }
+  if (p.includes("..") || !existsSync(assets + p.slice(1))) return r.writeHead(404).end();
+  r.writeHead(200, { "content-type": types[p.split(".").pop()] ?? "application/octet-stream" }).end(readFileSync(assets + p.slice(1)));
 }).listen(8124);
 const b = await chromium.launch({ channel: "chrome" });
 const p = await b.newPage();
