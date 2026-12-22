@@ -845,6 +845,27 @@ details.pset>.pbody>.card{margin:0;background:none;border:0;box-shadow:none;padd
 .cb-rules{margin-top:14px}
 .cb-leave{display:block;margin:16px auto 0;border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
+/* ---------- khatm challenge ---------- */
+.kt-l{font-weight:700;font-size:14px;margin:0 0 8px}.kt-l+.kt-l,.kt-sp{margin-top:16px}
+.kt-days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kt-days .chip,.kt-st .chip{padding:10px 4px;text-align:center;border-radius:14px;white-space:normal;line-height:1.25}
+.kt-st{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kt-st small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+.kt-in{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.kt-res{margin-top:16px;padding:16px;border-radius:18px;text-align:center;background:rgba(147,212,92,.1);border:1px solid rgba(147,212,92,.4)}
+.kt-res b{display:block;font-size:34px;font-weight:800;line-height:1.15;color:#B8F07E}.kt-res span{font-size:13px;color:var(--muted)}
+.kt-w{width:100%;margin-top:14px;padding:14px;font-size:16px}
+.kt-ring{position:relative;width:min(56vw,210px);aspect-ratio:1;margin:6px auto 12px}.kt-ring svg{width:100%;height:100%}
+.kt-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kt-ring b{font-size:44px;font-weight:800;line-height:1}.kt-ring span{font-size:13px;color:var(--muted);margin-top:4px}
+.kt-btn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kt-btn .btn{padding:13px 4px;font-size:16px;font-weight:800}
+.kt-msg{margin-top:12px;padding:11px 12px;border-radius:14px;font-size:13.5px;line-height:1.45;background:rgba(255,255,255,.05)}
+.kt-msg.bad{background:var(--warn-soft)}.kt-msg.ok{background:var(--ok-soft)}
+.kt-cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kt-cal div{padding:7px 2px;border-radius:12px;text-align:center;background:rgba(255,255,255,.05);border:1px solid transparent;font-weight:800;font-size:15px}
+.kt-cal small{display:block;font-size:10.5px;font-weight:600;color:var(--muted)}
+.kt-cal .ok{background:var(--ok-soft);color:var(--ok)}.kt-cal .part{background:var(--gold-soft);color:var(--gold)}.kt-cal .no{background:var(--warn-soft);color:var(--warn)}.kt-cal .now{border-color:var(--accent)}
+.kt-home{display:block;margin:10px 0 2px;padding:12px 14px;border-radius:18px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid rgba(124,200,242,.35)}
+.kt-home>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kt-home .prog{margin-top:8px}.kt-home small{display:block;margin-top:6px;color:var(--muted);font-size:12.5px}
 /* ---------- urgent: prayer about to become qaza ---------- */
 .usheet{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(20,4,2,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-bottom,0px));animation:wfade .25s ease}
@@ -1018,6 +1039,7 @@ details.pset>.pbody>.card{margin:0;background:none;border:0;box-shadow:none;padd
     <a class="mcmp" id="miniComp" href="#comp" hidden aria-label="Натиҷаи мусобиқа"></a>
     <div class="ovask" id="ovAsk" hidden><span><b>Ҳисоби қомат дар болои экран</b> кор намекунад: иҷозат дода нашудааст.</span><button type="button" id="ovAskBtn">Иҷозат додан</button></div>
     <div class="hayz" id="hayzBar" hidden></div>
+    <a class="kt-home" id="ktHome" href="#khatm" hidden></a>
     <div class="ram" id="ramCard" hidden>
       <div class="ram-h"><span class="ram-i" aria-hidden="true">☾</span><b id="ramT"></b><small id="ramN"></small></div>
       <div class="ram-g"><div><span>Саҳарӣ (имсок)</span><b class="num" id="ramS"></b></div><div><span>Ифтор</span><b class="num" id="ramI"></b></div></div>
@@ -1191,6 +1213,7 @@ details.pset>.pbody>.card{margin:0;background:none;border:0;box-shadow:none;padd
     <h2 class="sec" style="margin-top:4px">Бештар</h2>
     <div class="tiles">
       <a class="tile wide comp-tile" href="#comp"><span class="ti" style="--c:#EBC66C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4v4h-4z"/></svg></span><b>Мусобиқа</b><small id="compTileSub">Бо 5–6 дӯст рақобат кунед</small></a>
+      <a class="tile wide" href="#khatm"><span class="ti" style="--c:#7CC8F2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg></span><b>Хатми Қуръон</b><small id="ktTile">Челенҷ: варақҳо ба рӯзҳо тақсим мешаванд</small></a>
       <a class="tile" href="#hijri"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15.5 4.5a8 8 0 1 0 4 11.5 6.5 6.5 0 0 1-4-11.5z"/><path d="m18 5 .6 1.4L20 7l-1.4.6L18 9l-.6-1.4L16 7l1.4-.6z" fill="currentColor"/></svg></span><b>Тақвими ҳиҷрӣ</b><small>Рӯзҳои муборак</small></a>
       <a class="tile" href="#month"><span class="ti" style="--c:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></svg></span><b>Ҷадвали моҳона</b><small>Вақти намоз барои моҳ</small></a>
       <a class="tile" href="#qibla"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><b>Қибланамо</b><small>Самти Каъба</small></a>
@@ -1200,6 +1223,11 @@ details.pset>.pbody>.card{margin:0;background:none;border:0;box-shadow:none;padd
       <a class="tile" href="#khushu"><span class="ti" style="--c:#7CC8F2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-2.6-7-5.6-7-9.2A3.8 3.8 0 0 1 12 9.6a3.8 3.8 0 0 1 7 2.2c0 3.6-3 6.6-7 9.2z"/><path d="M12 3v3M8.5 4.2l1 2M15.5 4.2l-1 2"/></svg></span><b>Хушуъ</b><small>Намоз бе шитоб</small></a>
       <a class="tile wide" href="#prefs"><span class="ti" style="--c:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><b>Танзимот</b><small id="moreCity">Шаҳр, усули ҳисоб, огоҳӣ</small></a>
     </div>
+  </section>
+
+  <section id="v-khatm" hidden>
+    <a class="back" href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Бештар</a><h2 class="sec" style="margin-top:2px">Хатми Қуръон</h2>
+    <div id="ktBody"></div>
   </section>
 
   <section id="v-stats" hidden>
@@ -1981,7 +2009,7 @@ function buildReminders(now,days){const L=loc(),out=[],lv=+S.rlevel||2,pd=prayer
       if(!ok)undone.push(it)});
     const has=id=>undone.some(u=>u.id===id);
     const tagQ=(dq,dn)=>{const l=out[out.length-1];if(l&&l.kind==='duty'&&!l.dq){l.dq=dq;l.dy=y;l.dn=dn}};
-    if(has('quran')){add(T.sunrise+20*MINm,'Пас аз Бомдод Қуръон нахондаӣ',pick(RM.quran,y+'q1'),'duty');tagQ('quran','Имрӯз Қуръон хондӣ?');if(lv>=3){add(T.dhuhr+60*MINm,'Қуръон ҳанӯз хонда нашуд',pick(RM.quran,y+'q2'),'duty');tagQ('quran','Имрӯз Қуръон хондӣ?')}}
+    if(has('quran')&&!ktOn(y)){add(T.sunrise+20*MINm,'Пас аз Бомдод Қуръон нахондаӣ',pick(RM.quran,y+'q1'),'duty');tagQ('quran','Имрӯз Қуръон хондӣ?');if(lv>=3){add(T.dhuhr+60*MINm,'Қуръон ҳанӯз хонда нашуд',pick(RM.quran,y+'q2'),'duty');tagQ('quran','Имрӯз Қуръон хондӣ?')}}
     if(has('dhikr')){const n=dVal(y,'dhikr')||0,ks=lv>=3?['dhuhr','asr','maghrib','isha']:lv>=2?['asr','isha']:['isha'];
       ks.forEach(k=>{add(W[k][0]+(k==='maghrib'?20:25)*MINm,'Пас аз намоз зикр накардаӣ','Имрӯз '+n+' аз 100. '+pick(RM.dhikr,y+k),'duty');tagQ('dhikr','Пас аз намоз зикр кардӣ?')})}
     if(has('ayat')&&lv>=2){add(T.asr+60*MINm,'Имрӯз оят аз ёд накардаӣ',pick(RM.ayat,y+'ay'),'duty');tagQ('ayat','Имрӯз 2–3 оят аз ёд кардӣ?')}
@@ -1991,6 +2019,7 @@ function buildReminders(now,days){const L=loc(),out=[],lv=+S.rlevel||2,pd=prayer
     const sc=dScore(y);if(sc<100){const left=undone.filter(u=>u.t!=='level').map(u=>u.n.split(' ').slice(0,3).join(' '));
       add(T.isha+90*MINm,'Ӯҳдадориҳоро иҷро накардаӣ','Имрӯз '+sc+'% иҷро шуд.'+(left.length?' Боқӣ: '+left.join(', ')+'.':'')+' '+pick(RM.sum,y),'sum')}
   }
+  curMK='';ktRemind(add,now,days);
   out.sort((a,b)=>a.t-b.t);return out}
 let nsT;function nativeSyncSoon(){clearTimeout(nsT);nsT=setTimeout(()=>{nativeSync();if(!$('v-prefs').hidden)renderRemList()},700)}
 
@@ -2167,7 +2196,7 @@ setTimeout(()=>{try{renderSleep()}catch(e){}},0);
 
 
 /* ---------- backup: export / import ---------- */
-const BK_KEYS=['settings','log','qaza','tasbeh','duty','first','firstTs','comp','fb','fast'];
+const BK_KEYS=['settings','log','qaza','tasbeh','duty','first','firstTs','comp','fb','fast','khatm'];
 function bkCount(log){let d=0,n=0;for(const y in (log||{})){const o=log[y]||{};const c=Object.keys(o).length;if(c){d++;n+=c}}return{d,n}}
 function renderBackup(){const c=bkCount(LOG),q=QK.reduce((a,[k])=>a+(QZ[k]||0),0);
   $('bkStat').innerHTML='<div><b class="num">'+c.d+'</b><span>рӯз</span></div><div><b class="num">'+c.n+'</b><span>намози қайдшуда</span></div><div><b class="num">'+q+'</b><span>қазо</span></div>'}
@@ -2570,6 +2599,66 @@ function renderHayz(){const el=$('hayzBar');if(S.women!==true){el.hidden=true;re
   else{el.className='hayz off';el.innerHTML='<span></span><button type="button" id="hzStart">Айёми узр сар шуд</button>';$('hzStart').onclick=hayzStart}}
 $('womenOn').onchange=e=>{S.women=e.target.checked;if(!S.women&&hayzOn())hayzEnd();save();renderHayz()};
 
+/* ---------- khatm challenge: the pages left are split over the days left ---------- */
+let KT=store.get('khatm',null),ktD={days:30,from:'ram',pages:604},ktAsk=false,ktRamC='';
+const ktV=p=>String(p/2).replace('.',','),ktSave=()=>{store.set('khatm',KT);renderKhatm();nativeSyncSoon()};
+const ktSum=y=>Object.keys(KT.log).reduce((a,d)=>a+(!y||d<y?KT.log[d]:0),0);
+const ktDate=y=>{const a=y.split('-');return(+a[2])+' '+MONTHS[a[1]-1]};
+const ktGap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+/* a day's share in pages, rounded up to whole leaves */
+const ktShare=(left,days)=>Math.min(left,2*Math.ceil(left/Math.max(1,days)/2));
+function ktNextRam(){const pd=prayerDay();if(ktRamC&&ktRamC>=pd)return ktRamC;for(let i=0;i<370;i++){const y=addDays(pd,i),h=hijriNum(y);if(h.m===9&&h.d===1)return ktRamC=y}return''}
+function ktDay(y,extra){const left=Math.max(0,KT.pages-ktSum(y)-(extra||0)),end=addDays(KT.start,KT.days-1),dl=Math.max(1,ktGap(y,end)+1);return{left,end,dl,q:ktShare(left,dl),done:KT.log[y]||0,late:y>end}}
+function ktOn(y){return!!KT&&y>=KT.start&&ktSum()<KT.pages}
+function ktRemind(add,now,days){if(!KT||KT.rem===false||ktSum()>=KT.pages)return;const pd=prayerDay();let ex=0;
+  for(let i=0;i<days;i++){const y=addDays(pd,i),T=windowsFor(y).t;
+    if(addDays(y,1)===KT.start)add(T.maghrib+30*MINm,'Пагоҳ хатми Қуръон сар мешавад','Нақша: ҳар рӯз '+ktV(ktShare(KT.pages,KT.days))+' варақ, '+KT.days+' рӯз. Ният кунед!','duty');
+    if(y<KT.start)continue;const o=ktDay(y,ex),rest=o.q-o.done;if(o.left<=0)return;ex+=Math.max(0,rest);if(rest<=0)continue;
+    const r=ktV(rest)+' варақ';
+    add(T.sunrise+30*MINm,'Хатми Қуръон · имрӯз '+ktV(o.q)+' варақ',(o.done?'Боз '+r+' монд. ':'Пас аз ҳар намоз тақрибан '+Math.ceil(o.q/10)+' варақ бихон. ')+pick(RM.quran,y+'k1'),'duty');
+    add(T.asr+40*MINm,'Хатми Қуръон · '+r+' монд','Нормаи имрӯз '+ktV(o.q)+' варақ аст, '+ktV(o.done)+' хондӣ. '+pick(RM.quran,y+'k2'),'duty');
+    add(T.maghrib+50*MINm,'Нормаи Қуръон ҳанӯз тамом нашуд','То анҷоми имрӯз '+r+' монд. Каме бихон!','duty');
+    add(T.isha+75*MINm,'Нормаи имрӯзаро нахондаӣ!',r+' монд. Агар нахонӣ, ин варақҳо ба рӯзҳои дигар илова мешаванд.','duty')}}
+function ktAdd(n){const y=prayerDay(),o=ktDay(y),v=Math.max(0,Math.min(o.left,o.done+n));if(v)KT.log[y]=v;else delete KT.log[y];
+  if(o.done<o.q&&v>=o.q)toast(v>=o.left?'Хатми Қуръон муборак!':'Нормаи имрӯз тамом шуд. Офарин!');ktSave()}
+function ktHome(){const el=$('ktHome'),pd=prayerDay();const sub=$('ktTile');
+  if(!KT){el.hidden=true;sub.textContent='Челенҷ: варақҳо ба рӯзҳо тақсим мешаванд';return}
+  const all=ktSum(),fin=all>=KT.pages;sub.textContent=fin?'Хатм шуд, муборак!':ktV(all)+' аз '+ktV(KT.pages)+' варақ хонда шуд';
+  if(fin){el.hidden=true;return}el.hidden=false;
+  if(pd<KT.start){el.innerHTML='<div><b>Хатми Қуръон</b><span>пас аз '+ktGap(pd,KT.start)+' рӯз</span></div><small>Аз '+ktDate(KT.start)+' · ҳар рӯз '+ktV(ktShare(KT.pages,KT.days))+' варақ</small>';return}
+  const o=ktDay(pd),r=Math.max(0,o.q-o.done);
+  el.innerHTML='<div><b>Хатми Қуръон</b><span class="num"><b>'+ktV(o.done)+'</b> / '+ktV(o.q)+' варақ</span></div><div class="prog"><i style="width:'+Math.min(100,o.q?o.done/o.q*100:100)+'%"></i></div><small>'+(r?'Имрӯз боз '+ktV(r)+' варақ монд':'Нормаи имрӯз тамом шуд ✓')+'</small>'}
+function renderKhatm(){ktHome();const b=$('ktBody'),pd=prayerDay();if($('v-khatm').hidden)return;
+  if(!KT){const ram=ktNextRam(),gap=ram?ktGap(pd,ram):999,hasR=ram&&gap>0&&gap<300;if(!hasR)ktD.from='now';
+    b.innerHTML='<div class="card"><div class="kt-l">Дар чанд рӯз хатм мекунӣ?</div><div class="kt-days">'+[3,6,10,15,20,30].map(n=>'<button type="button" class="chip num" data-kd="'+n+'" aria-pressed="'+(n===ktD.days)+'">'+n+'</button>').join('')+'</div>'+
+      '<div class="kt-in"><div class="field"><label for="ktN">Рақами дигар (рӯз)</label><input id="ktN" type="number" inputmode="numeric" min="1" max="365" value="'+ktD.days+'"></div><div class="field"><label for="ktP">Саҳифаҳои мусҳаф</label><input id="ktP" type="number" inputmode="numeric" min="100" max="2000" value="'+ktD.pages+'"></div></div>'+
+      '<div class="kt-l kt-sp">Аз кай сар мекунӣ?</div><div class="kt-st"><button type="button" class="chip" data-kf="now" aria-pressed="'+(ktD.from==='now')+'">Аз имрӯз<small>'+ktDate(pd)+'</small></button>'+(hasR?'<button type="button" class="chip" data-kf="ram" aria-pressed="'+(ktD.from==='ram')+'">Аз 1 Рамазон<small>'+ktDate(ram)+' · пас аз '+gap+' рӯз</small></button>':'')+'</div>'+
+      '<div class="kt-res" id="ktRes" aria-live="polite"></div><button type="button" class="btn primary kt-w" data-ka="go">Оғози челенҷ</button></div>'+
+      '<p class="note" style="margin-top:10px">1 варақ = 2 саҳифа. Мусҳафи Мадина 604 саҳифа, яъне 302 варақ дорад. Санаи Рамазон аз рӯи тақвим аст ва вобаста ба дидани моҳ як рӯз фарқ карда метавонад.</p>';ktPrev();return}
+  const all=ktSum(),pc=Math.floor(all/KT.pages*100),fin=all>=KT.pages,o=ktDay(pd),base=ktShare(KT.pages,KT.days);let xp=0;for(let i=0;i<Math.max(0,KT.days-o.dl);i++)xp+=ktShare(KT.pages-xp,KT.days-i);const plan=ktShare(KT.pages-xp,o.dl);let h='';
+  if(fin)h='<div class="card kt-res" style="margin:0"><b>Хатм шуд!</b><span>'+ktV(KT.pages)+' варақ хонда шуд. Аллоҳ қабул кунад.</span></div>';
+  else if(pd<KT.start)h='<div class="card kt-res" style="margin:0"><span>То оғоз</span><b>'+ktGap(pd,KT.start)+' рӯз</b><span>Аз '+ktDate(KT.start)+' то '+ktDate(o.end)+' · ҳар рӯз '+ktV(base)+' варақ</span></div>';
+  else{const f=o.q?Math.min(1,o.done/o.q):1,C=2*Math.PI*52,r=Math.max(0,o.q-o.done);
+    const msg=o.late?['bad','Муҳлат '+ktDate(o.end)+' гузашт. Боз '+ktV(o.left-o.done)+' варақ монд, то охир бирасон!']:r===0?['ok','Нормаи имрӯз тамом шуд. Офарин!']:o.q>plan?['bad','Дар рӯзҳои гузашта кам хонда шуд. Боқимонда аз нав тақсим шуд: ҳоло ҳар рӯз '+ktV(o.q)+' варақ, на '+ktV(plan)+'.']:o.q<plan&&o.dl>1?['ok','Аз нақша пеш ҳастӣ: нормаи рӯз аз '+ktV(plan)+' то '+ktV(o.q)+' варақ кам шуд.']:['','Пас аз ҳар намоз тақрибан '+Math.ceil(o.q/10)+' варақ бихон.'];
+    h='<div class="card"><div class="kt-l" style="text-align:center;margin:0">'+(o.late?'Рӯзи иловагӣ':'Рӯзи '+(KT.days-o.dl+1)+' аз '+KT.days)+'</div><div class="kt-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="#93D45C" stroke-width="9" stroke-linecap="'+(f?'round':'butt')+'" stroke-dasharray="'+(C*f)+' '+C+'" transform="rotate(-90 60 60)"/></svg><div><b class="num">'+ktV(o.done)+'</b><span>аз '+ktV(o.q)+' варақ</span><span>имрӯз</span></div></div>'+
+      '<div class="kt-btn"><button type="button" class="btn" data-kn="-2" aria-label="Як варақ кам">−1</button><button type="button" class="btn" data-kn="1" aria-label="Як саҳифа зиёд">+½</button><button type="button" class="btn" data-kn="2" aria-label="Як варақ зиёд">+1</button><button type="button" class="btn" data-kn="10" aria-label="Панҷ варақ зиёд">+5</button></div>'+
+      (r?'<button type="button" class="btn primary kt-w" data-ka="all">Нормаи имрӯзро хондам ✓</button>':'')+'<div class="kt-msg '+msg[0]+'">'+msg[1]+'</div></div>'}
+  h+='<h2 class="sec">Пешрафт <small class="num">'+ktV(all)+' / '+ktV(KT.pages)+' варақ · '+pc+'%</small></h2><div class="card"><div class="prog" style="margin:0 0 14px"><i style="width:'+Math.min(100,pc)+'%"></i></div><div class="kt-cal">';
+  let rd=0,ex=0;for(let i=0;i<KT.days;i++){const y=addDays(KT.start,i),v=KT.log[y]||0,past=y<pd,q=past||y===pd?ktShare(Math.max(0,KT.pages-rd),KT.days-i):fin?0:ktDay(y,ex).q;
+    if(!past){ex+=Math.max(0,q-v)}rd+=v;const c=v&&v>=q?'ok':v?'part':past&&!fin?'no':'';
+    h+='<div class="num '+c+(y===pd?' now':'')+'">'+ktV(v||past?v:q)+'<small>'+(+y.slice(8))+'.'+y.slice(5,7)+'</small></div>'}
+  h+='</div></div><div class="card" style="margin-top:12px"><label class="switch"><span><b>Огоҳии нақша</b><br><span class="note">Агар норма хонда нашавад: субҳ, пас аз Аср, Шом ва Хуфтан.</span></span><input type="checkbox" id="ktRem"'+(KT.rem===false?'':' checked')+'></label></div>'+
+    (ktAsk?'<div class="confirm" style="margin-top:12px">Нақша ва қайдҳои хатм нест шаванд?<div class="row" style="margin-top:10px"><button type="button" class="btn danger" data-ka="del">Ҳа, нест кун</button><button type="button" class="btn" data-ka="keep">Не</button></div></div>':'<button type="button" class="cb-leave" data-ka="ask">'+(fin?'Хатми нав':'Нест кардани нақша')+'</button>');
+  b.innerHTML=h}
+function ktPrev(){const q=ktShare(ktD.pages,ktD.days);$('ktRes').innerHTML='<span>Ҳар рӯз бояд хонӣ</span><b class="num">'+ktV(q)+' варақ</b><span class="num">'+q+' саҳифа · пас аз ҳар намоз тақрибан '+Math.ceil(q/10)+' варақ</span>'}
+$('ktBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.kd){ktD.days=+d.kd;renderKhatm()}else if(d.kf){ktD.from=d.kf;renderKhatm()}else if(d.kn)ktAdd(+d.kn);
+  else if(d.ka==='go'){KT={start:ktD.from==='ram'?ktNextRam():prayerDay(),days:ktD.days,pages:ktD.pages,log:{},rem:true};ktSave();window.scrollTo(0,0);toast('Челенҷ сар шуд. Аллоҳ осон кунад!')}
+  else if(d.ka==='all'){const o=ktDay(prayerDay());ktAdd(o.q-o.done)}
+  else if(d.ka==='ask'||d.ka==='keep'){ktAsk=d.ka==='ask';renderKhatm()}else if(d.ka==='del'){KT=null;ktAsk=false;ktSave()}});
+$('ktBody').addEventListener('input',e=>{const v=Math.round(+e.target.value);if(e.target.id==='ktN'&&v>=1&&v<=365){ktD.days=v;$('ktBody').querySelectorAll('[data-kd]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.kd===v)));ktPrev()}else if(e.target.id==='ktP'&&v>=100&&v<=2000){ktD.pages=v;ktPrev()}});
+$('ktBody').addEventListener('change',e=>{if(e.target.id==='ktRem'){KT.rem=e.target.checked;ktSave()}});
+
 /* ---------- Ramadan / fasting card ---------- */
 let FAST=store.get('fast',{});
 function hijriNum(ymd){try{const [y,m,d]=ymd.split('-').map(Number);const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'}).formatToParts(new Date(Date.UTC(y,m-1,d,12)));
@@ -2774,14 +2863,14 @@ function chime(vol){try{AC=AC||new (window.AudioContext||window.webkitAudioConte
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,2600)}
 
 /* ---------- routing ---------- */
-const VIEWS=['today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats'];const UNDER_MORE=['hijri','month','asma','prefs','qibla','khushu','comp','stats'];
+const VIEWS=['today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats','khatm'];const UNDER_MORE=['hijri','month','asma','prefs','qibla','khushu','comp','stats','khatm'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
   VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
   const nv=UNDER_MORE.includes(v)?'more':v;document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();window.scrollTo(0,0)}
+  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
-function renderAll(){try{renderMiniComp()}catch(e){}renderDuty();renderExtras();renderHeader();renderHero();renderList();renderStats();renderQaza();renderQibla();renderTasbeh();nativeSync()}
+function renderAll(){try{renderMiniComp()}catch(e){}renderKhatm();renderDuty();renderExtras();renderHeader();renderHero();renderList();renderStats();renderQaza();renderQibla();renderTasbeh();nativeSync()}
 function nativeSync(){compPushSoon();if(!NATIVE)return;try{const L=loc();if(NATIVE.setLocation)NATIVE.setLocation(L.lat,L.lng);widgetSync();
   NATIVE.schedule(JSON.stringify(buildReminders(Date.now(),3).slice(0,190).map(r=>({t:r.t,title:r.title,text:r.text,iq:r.iq||0,k:r.k||'',n:r.n||'',ask:!!r.ask,u:!!r.u,mk:r.mk||'',az:r.kind==='start'&&S.adhanOn!==false,dq:r.dq||'',dy:r.dy||'',dn:r.dn||''}))));}catch(e){}}
 window.ntHeading=function(h){heading=h;if(!$('v-qibla').hidden){const t=Date.now();if(t-(window._qh||0)>90){window._qh=t;renderQibla()}}};
