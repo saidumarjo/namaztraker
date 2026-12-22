@@ -845,6 +845,18 @@ details.pset>.pbody>.card{margin:0;background:none;border:0;box-shadow:none;padd
 .cb-rules{margin-top:14px}
 .cb-leave{display:block;margin:16px auto 0;border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
+.qr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qr-txt{margin-top:12px;padding:12px 14px 16px;border-radius:20px;background:#101C18;border:1px solid rgba(230,188,94,.35)}
+.qr-txt p{margin:0;direction:rtl;text-align:right;font-family:'Quran TJ','Amiri',serif;font-size:27px;line-height:2.2;color:#F4F1E6}
+.qr-txt i{font-style:normal;color:#EBC66C;white-space:nowrap}
+.qr-txt w-d{border-radius:8px;padding:0 2px;transition:background .15s,filter .15s}
+.qr-txt.hide w-d:not(.rd){filter:blur(9px)}
+.qr-txt w-d.rd{color:#B9E79A}.qr-txt w-d.at{background:rgba(147,212,92,.28)}
+.qr-txt w-d.e1{color:#fff;background:rgba(226,86,62,.55)}.qr-txt w-d.e2{color:#fff;background:rgba(214,160,40,.5)}.qr-txt w-d.e3{box-shadow:inset 0 -3px 0 rgba(187,163,240,.85)}
+.qr-lv{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0}.qr-lv i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4F9A2C,#93D45C)}
+.qr-stop{background:#E2725B!important;color:#2A0F07!important;border:0}
+.qr-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;text-align:center}.qr-sum div{padding:10px 4px;border-radius:14px;background:rgba(0,0,0,.2)}.qr-sum b{display:block;font-size:26px;line-height:1.1}.qr-sum span{font-size:12px;color:var(--muted)}
+.qr-er{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.qr-er b{font-size:15px}.qr-er p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}.qr-er .w{grid-row:1/3;grid-column:2;font-family:'Quran TJ','Amiri',serif;font-size:25px;line-height:1.7;direction:rtl;color:#FFB59A;align-self:center;max-width:42vw}.qr-er.t .w{color:#EBC66C}.qr-er.q .w{color:#CDBBF5}
 /* ---------- app update ---------- */
 .upd{margin:0 0 12px;padding:14px;border-radius:20px;background:linear-gradient(120deg,rgba(147,212,92,.24),var(--surface) 75%);border:1px solid rgba(147,212,92,.55)}
 .upd b{display:block;font-size:16px}.upd p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:rgba(242,247,244,.82);white-space:pre-line}.upd .row{margin-top:12px}.upd .btn{flex:1}.upd .btn.primary{flex:2}
@@ -1244,6 +1256,7 @@ body.reading .nav,body.reading .top{display:none}
     <h2 class="sec" style="margin-top:4px">Бештар</h2>
     <div class="tiles">
       <a class="tile wide comp-tile" href="#comp"><span class="ti" style="--c:#EBC66C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4v4h-4z"/></svg></span><b>Мусобиқа</b><small id="compTileSub">Бо 5–6 дӯст рақобат кунед</small></a>
+      <a class="tile wide" href="#qiroat"><span class="ti" style="--c:#EBC66C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/></svg></span><b>Санҷиши қироат</b><small>Сураро бихон, барнома хатоҳоро мегӯяд</small></a>
       <a class="tile wide" href="#khatm"><span class="ti" style="--c:#7CC8F2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg></span><b>Хатми Қуръон</b><small id="ktTile">Челенҷ: варақҳо ба рӯзҳо тақсим мешаванд</small></a>
       <a class="tile wide" href="#weather"><span class="ti" style="--c:#F6C95B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v1.500M3.500 8H2M4.600 4.600l1 1M12 5l-.8.9M5.300 9.500a3.200 3.200 0 1 1 5.600-2.700"/><path d="M8 20h9a4 4 0 0 0 .5-7.970A5.500 5.500 0 0 0 7 13.100 3.500 3.500 0 0 0 8 20z"/></svg></span><b>Обу ҳаво</b><small>Барф, борон, раъд ва туман дар экран</small></a>
       <a class="tile" href="#hijri"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15.5 4.5a8 8 0 1 0 4 11.5 6.5 6.5 0 0 1-4-11.5z"/><path d="m18 5 .6 1.4L20 7l-1.4.6L18 9l-.6-1.4L16 7l1.4-.6z" fill="currentColor"/></svg></span><b>Тақвими ҳиҷрӣ</b><small>Рӯзҳои муборак</small></a>
@@ -1269,6 +1282,11 @@ body.reading .nav,body.reading .top{display:none}
   <section id="v-khatm" hidden>
     <a class="back" href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Бештар</a><h2 class="sec" style="margin-top:2px">Хатми Қуръон</h2>
     <div id="ktBody"></div>
+  </section>
+
+  <section id="v-qiroat" hidden>
+    <a class="back" href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Бештар</a><h2 class="sec" style="margin-top:2px">Санҷиши қироат</h2>
+    <div id="qrBody"></div>
   </section>
 
   <section id="v-read" hidden>
@@ -2711,7 +2729,7 @@ let wxPT=0,wxPv=false,wxRun='',wxRaf=0,wxP=[],wxW=0,wxH=0,wxFl=0,wxNx=0,wxLast=0
 const wxCv=$('wxFx'),wxX=wxCv.getContext('2d'),wxCalm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function wxStop(){wxRun='';cancelAnimationFrame(wxRaf);wxCv.hidden=true;wxP=[]}
 /* shows what is falling outside; never over the Quran, the khushu timer or with data older than 2 hours */
-function wxAuto(){if(wxPv)return;const d=wxGet(),v=location.hash.slice(1);if(WX.fx===false||wxCalm||document.hidden||!d||Date.now()-d.t>72e5||v==='read'||v==='khushu'){if(wxRun)wxStop();return}
+function wxAuto(){if(wxPv)return;const d=wxGet(),v=location.hash.slice(1);if(WX.fx===false||wxCalm||document.hidden||!d||Date.now()-d.t>72e5||v==='read'||v==='qiroat'||v==='khushu'){if(wxRun)wxStop();return}
   const w=wxCode(d.c.code);if(!w[2]){if(wxRun)wxStop();return}if(wxRun!==w[1]+w[2])wxStart(w[1],w[2])}
 function wxSize(){const r=Math.min(2,window.devicePixelRatio||1);wxW=innerWidth;wxH=innerHeight;wxCv.width=wxW*r;wxCv.height=wxH*r;wxX.setTransform(r,0,0,r,0,0)}
 function wxStart(k,n){cancelAnimationFrame(wxRaf);wxRun=k+n;wxCv.hidden=false;wxSize();const R=Math.random,N=k==='fog'?7:k==='snow'?25+n*20:30+n*30;wxP=[];
@@ -2786,6 +2804,70 @@ function renderKhatm(){ktHome();const b=$('ktBody'),pd=prayerDay();if($('v-khatm
   h+='</div></div><div class="card" style="margin-top:12px"><label class="switch"><span><b>Огоҳии нақша</b><br><span class="note">Агар норма хонда нашавад: субҳ, пас аз Аср, Шом ва Хуфтан.</span></span><input type="checkbox" id="ktRem"'+(KT.rem===false?'':' checked')+'></label></div>'+
     (ktAsk?'<div class="confirm" style="margin-top:12px">Нақша ва қайдҳои хатм нест шаванд?<div class="row" style="margin-top:10px"><button type="button" class="btn danger" data-ka="del">Ҳа, нест кун</button><button type="button" class="btn" data-ka="keep">Не</button></div></div>':'<button type="button" class="cb-leave" data-ka="ask">'+(fin?'Хатми нав':'Нест кардани нақша')+'</button>');
   b.innerHTML=h}
+/* ---------- recitation check: Tilawa (MIT) runs on the phone, the voice never leaves it ---------- */
+let QR={s:0,a:1,b:7,hide:false,taj:true,...store.get('qr',{})},qrSt='setup',qrEng=null,qrSes=null,qrMic=null,qrEv=null,qrRead=null,qrPos='',qrPc=0,qrErr='',qrEndT=0,qrRun=0;
+const qrLen=s=>(s<113?QS[s+1]:6236)-QS[s];
+/* words as the engine counts them: a lone pause sign belongs to the word before it */
+const qrWords=v=>{const o=[];QT[v].split(' ').forEach(x=>{if(/[\u0621-\u064a\u0671\u06cc]/.test(x)||!o.length)o.push(x);else o[o.length-1]+=' '+x});return o};
+const qrText=async()=>{if(QT)return;const r=await fetch('quran/text.json');if(!r.ok)throw 0;const t=await r.json();if(t.length!==6236)throw 0;QT=t};
+async function qrLoad(){if(qrEng)return qrEng;const m=await import('./qiroat/engine.js'),ref=await fetch('qiroat/ref-v3.json').then(r=>{if(!r.ok)throw new Error('ref');return r.json()});
+  qrEng=await m.createTilawa({tier:'lite',telemetry:false,reference:ref,wasmPaths:{wasm:new URL('qiroat/ort-wasm-simd-threaded.wasm',location.href).href},onProgress:p=>{if(p.stage==='model'&&!p.fromCache){qrPc=Math.round(p.fraction*100);const e=$('qrPc');if(e)e.textContent=qrPc+'%';const i=$('qrBar');if(i)i.style.width=qrPc+'%'}}});
+  store.set('qrdl',1);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}return qrEng}
+function qrOpen(){if(qrSt==='setup'||qrSt==='done')qrDraw()}
+function qrLeave(){if(qrSt==='rec'||qrSt==='load'||qrSt==='think'){qrRun++;clearTimeout(qrEndT);const m=qrMic,s=qrSes;qrMic=qrSes=null;qrSt='setup';if(m)m.stop().catch(()=>{}).then(()=>{try{s.dispose()}catch(e){}})}}
+async function qrStart(){const run=++qrRun;qrErr='';qrEv=new Map();qrRead=new Set();qrPos='';qrSt='load';qrPc=0;qrDraw();
+  try{await qrText();const eng=await qrLoad();if(run!==qrRun)return;
+    const ses=qrSes=eng.startMemorization({surah:QR.s+1,fromAyah:QR.a,toAyah:QR.b},{pronunciation:!!QR.taj});
+    ses.subscribe(e=>{if(run===qrRun)qrOn(e)});
+    const mic=await eng.listen(ses,{onLevel:d=>{const i=$('qrLv');if(i)i.style.width=Math.max(0,Math.min(100,(d+60)*2))+'%'}});
+    if(run!==qrRun){mic.stop().catch(()=>{});return}qrMic=mic;qrSt='rec';qrDraw()}
+  catch(e){if(run!==qrRun)return;qrSt='setup';qrErr=e&&e.reason==='denied'?'Иҷозати микрофон дода нашуд. Дар танзимоти телефон барои НАМОЗХОН TJ микрофонро иҷозат диҳед.':e&&e.name==='MicrophoneError'?'Микрофон кушода нашуд. Барномаи дигареро, ки онро истифода мебарад, пӯшед.':!QT||e&&e.stage||/fetch|network/i.test(String(e))?'Боргирӣ нашуд. Интернетро санҷед ва аз нав кӯшиш кунед.':'Санҷиш кушода нашуд: '+String(e&&e.message||e).slice(0,120);qrDraw()}}
+function qrOn(e){if(e.type==='checker'){qrEv.set(e.id,e);return}if(e.type!=='position'||e.state!=='locked'||!e.observed[0])return;
+  const o=e.observed[0],w=o.word,sp=o.span;if(w.surah!==QR.s+1)return;
+  if(sp&&sp.start.ayah===w.ayah&&sp.start.surah===w.surah)for(let i=sp.start.word;i<=w.word;i++)qrMark(w.ayah,i);qrMark(w.ayah,w.word);
+  const k=w.ayah+':'+w.word;if(k!==qrPos){const old=document.querySelector('#qrTxt .at');if(old)old.classList.remove('at');qrPos=k;const el=document.querySelector('#qrTxt [data-w="'+k+'"]');if(el){el.classList.add('at');const b=el.getBoundingClientRect();if(b.bottom>innerHeight-200||b.top<70)el.scrollIntoView({block:'center',behavior:'smooth'})}}
+  clearTimeout(qrEndT);if(w.ayah===QR.b&&w.word===qrWords(QS[QR.s]+QR.b-1).length&&qrSt==='rec')qrEndT=setTimeout(qrStop,4500)}
+function qrMark(a,w){const k=a+':'+w;if(qrRead.has(k))return;qrRead.add(k);const el=document.querySelector('#qrTxt [data-w="'+k+'"]');if(el)el.classList.add('rd')}
+async function qrStop(){if(qrSt!=='rec')return;clearTimeout(qrEndT);const run=qrRun,m=qrMic;qrSt='think';qrDraw();try{await m.stop()}catch(e){}if(run!==qrRun)return;
+  try{qrSes.dispose()}catch(e){}qrMic=qrSes=null;qrSt='done';qrDraw();window.scrollTo(0,0)}
+const QRV={a:'фатҳа',i:'касра',u:'замма',A:'алифи мад',I:'ёи мад',U:'вови мад'},qrHr=x=>QRV[x]||'«'+x+'»';
+/* [title, explanation, tajweed?] of one finding */
+function qrSay(e){const c=e.errorClass,x=e.expected||'',y=e.observed||'',one=x.length===1&&y.length===1&&x!==y,vs=one?'Бояд '+qrHr(x)+' бошад, '+qrHr(y)+' шунида шуд.':'';
+  if(c==='wrong_word')return['Калима нодуруст хонда шуд','Ба ҷои ин калима чизи дигар шунида шуд.',0];if(c==='omitted_word')return['Калима партофта шуд','Ин калима хонда нашуд.',0];
+  if(c==='added_word')return['Калимаи зиёдатӣ','Дар назди ин калима чизи иловагӣ хонда шуд.',0];if(c==='skipped_passage'){const n=x?x.split('|').filter(Boolean).length:0;return['Порча партофта шуд','Аз ҳамин калима сар карда '+(n>1?n+' калима':'якчанд калима')+' хонда нашуд.',0]}
+  if(c==='short_vowel')return['Ҳаракат нодуруст',vs||'Фатҳа, касра ё замма иваз шуд.',0];if(c==='long_vowel')return['Ҳарфи мад иваз шуд',vs||'Садоноки дароз дигар шунида шуд.',0];
+  if(c==='vowel_length')return['Дарозии садо нодуруст',vs||'Садои кӯтоҳ дароз ё дароз кӯтоҳ шуд.',1];if(c==='missing_shadda')return['Ташдид нарасид','Ҳарфи ташдиддорро дукарата, бо зӯр хонед.',1];
+  if(c==='madd_natural'){const m=e.madd;return['Мад кӯтоҳ шуд',m?'Тақрибан '+Math.max(1,Math.round(m.held))+' ҳаракат кашида шуд, бояд '+(m.expected.min===m.expected.max?m.expected.min:m.expected.min+'–'+m.expected.max)+' бошад.':'Ин мадро дарозтар кашед.',1]}
+  if(c==='tafkheem')return['Ғафсӣ ё маҳинии ҳарф','Тафхим ё тарқиқ риоя нашуд (масалан, дар ر ё ل).',1];if(c==='ghunna')return['Ғунна нарасид','Садоро дар бинӣ ду ҳаракат нигоҳ доред.',1];if(c==='qalqalah')return['Қалқала нарасид','Ҳарфи сокини ق ط ب ج د-ро бо акси садо хонед.',1];
+  if(c.startsWith('consonant'))return['Ҳарф нодуруст (махраҷ)',vs||'Ҳарф мисли ҳарфи наздикаш шунида шуд.',0];return['Хатои хониш','Ин калимаро аз нав бихонед.',0]}
+function qrFinds(st){const seen=new Set();return[...(qrEv?qrEv.values():[])].filter(e=>e.state===st&&e.location.surah===QR.s+1&&e.location.ayah>=QR.a&&e.location.ayah<=QR.b).sort((a,b)=>a.location.ayah-b.location.ayah||a.location.word-b.location.word).filter(e=>{const k=e.location.ayah+':'+e.location.word+e.errorClass+(e.expected||'')+(e.observed||'');if(seen.has(k))return false;seen.add(k);return true})}
+function qrHtml(marks){let h='';for(let a=QR.a;a<=QR.b;a++){h+=qrWords(QS[QR.s]+a-1).map((w,i)=>{const k=a+':'+(i+1);return'<w-d data-w="'+k+'" class="'+(marks?marks[k]||'':'')+'">'+escapeHTML(w)+'</w-d>'}).join(' ')+'\u00a0<i>\u06dd'+qNum(a)+'</i> '}return'<div class="qr-txt'+(!marks&&QR.hide?' hide':'')+'" id="qrTxt" lang="ar"><p>'+h+'</p></div>'}
+function qrDraw(){const b=$('qrBody'),n=qrLen(QR.s);if($('v-qiroat').hidden)return;
+  if(!NATIVE){b.innerHTML='<div class="card"><p style="margin:0">Ин бахш микрофон лозим дорад ва танҳо дар APK кор мекунад. Дар версияи веб онро кушодан намешавад.</p></div>';return}
+  if(qrSt==='load'){b.innerHTML='<div class="card" style="text-align:center"><b>'+(store.get('qrdl',0)?'Омода мешавад…':'Бори аввал: боргирӣ мешавад <span class="num" id="qrPc">'+qrPc+'%</span>')+'</b><div class="prog"><i id="qrBar" style="width:'+qrPc+'%"></i></div><p class="note" style="margin:10px 0 0">'+(store.get('qrdl',0)?'Якчанд сония.':'Тақрибан 27 МБ, танҳо як бор. Баъд бе интернет кор мекунад.')+'</p></div>';return}
+  if(qrSt==='rec'||qrSt==='think'){b.innerHTML='<div class="card" style="position:sticky;top:8px;z-index:3;background:#1A2F27"><b>'+(qrSt==='rec'?'Бихонед, гӯш мекунам':'Санҷида мешавад…')+'</b><div class="qr-lv"><i id="qrLv"></i></div>'+(qrSt==='rec'?'<button type="button" class="btn qr-stop" id="qrStop" style="width:100%;padding:14px;font-weight:800">Тамом кардан</button>':'<p class="note" style="margin:0">Лаҳзае сабр кунед.</p>')+'</div>'+qrHtml();
+    if(qrRead)qrRead.forEach(k=>{const e=document.querySelector('#qrTxt [data-w="'+k+'"]');if(e)e.classList.add('rd')});const x=$('qrStop');if(x)x.onclick=qrStop;return}
+  if(qrSt==='done'){const er=qrFinds('confirmed'),un=qrFinds('uncertain'),mk={},all=[];for(let a=QR.a;a<=QR.b;a++)qrWords(QS[QR.s]+a-1).forEach((w,i)=>all.push(a+':'+(i+1)));
+    const set=(k,c)=>{if(!mk[k]||mk[k]>c)mk[k]=c};er.forEach(e=>set(e.location.ayah+':'+e.location.word,qrSay(e)[2]?'e2':'e1'));un.forEach(e=>set(e.location.ayah+':'+e.location.word,'e3'));
+    const w1=er.filter(e=>!qrSay(e)[2]),w2=er.filter(e=>qrSay(e)[2]),last=all.reduce((m,k,i)=>qrRead.has(k)?i:m,-1),row=(e,c)=>{const t=qrSay(e),l=e.location,ws=qrWords(QS[QR.s]+l.ayah-1);return'<div class="qr-er '+c+'"><b>Ояти '+l.ayah+', калимаи '+l.word+' · '+t[0]+'</b><p>'+t[1]+'</p><span class="w" lang="ar">'+escapeHTML(ws[l.word-1]||'')+'</span></div>'};
+    const noTaj=QR.taj&&qrEng&&!(qrEng.model&&qrEng.model.wordVerifier);
+    b.innerHTML=last<0?'<div class="card"><b>Қироат шинохта нашуд</b><p class="note" style="margin:6px 0 0">Телефонро наздиктар гиред, дар ҷои ором бихонед ва санҷед, ки ҳамин сураро интихоб кардаед.</p></div>':
+      '<div class="card"><div class="qr-sum"><div><b class="num" style="color:var(--ok)">'+Math.round((last+1)/all.length*100)+'%</b><span>то ояти '+all[last].split(':')[0]+'</span></div><div><b class="num" style="color:#FF9C80">'+w1.length+'</b><span>калима ва ҳарф</span></div><div><b class="num" style="color:#EBC66C">'+w2.length+'</b><span>таҷвид</span></div></div>'+
+      (er.length?'<b>'+[...new Set(er.map(e=>e.location.ayah))].map((a,i)=>(i?', ':'Хато дар ояти ')+a).join('')+'</b>':'<b style="color:var(--ok)">Хатои равшан ёфт нашуд. Моша Аллоҳ!</b>')+(noTaj?'<p class="note" style="margin:6px 0 0">Ин дафъа таҷвид санҷида нашуд: файли он боргирӣ нашудааст. Бо интернет аз нав кӯшиш кунед.</p>':'')+
+      w1.map(e=>row(e,'')).join('')+w2.map(e=>row(e,'t')).join('')+(un.length?'<details style="margin-top:12px"><summary>Ҷойҳои шубҳанок: '+un.length+'</summary><p class="note">Барнома дар инҷо боварӣ надорад. Ин калимаҳоро аз нав, равшантар бихонед.</p>'+un.map(e=>row(e,'q')).join('')+'</details>':'')+'</div>'+qrHtml(mk);
+    b.innerHTML+='<div class="qr-two" style="margin-top:12px"><button type="button" class="btn" id="qrNew">Сураи дигар</button><button type="button" class="btn primary" id="qrAgain">Аз нав хондан</button></div>'+QRN;
+    $('qrNew').onclick=()=>{qrSt='setup';qrDraw()};$('qrAgain').onclick=qrStart;return}
+  b.innerHTML=(qrErr?'<div class="confirm" style="margin:0 0 12px">'+escapeHTML(qrErr)+'</div>':'')+'<div class="card stack"><div class="field"><label for="qrS">Сура</label><select id="qrS">'+QN.map((x,i)=>'<option value="'+i+'"'+(i===QR.s?' selected':'')+'>'+(i+1)+'. '+x+' · '+qrLen(i)+' оят</option>').join('')+'</select></div>'+
+    '<div class="qr-two"><div class="field"><label for="qrA">Аз ояти</label><input id="qrA" type="number" inputmode="numeric" min="1" max="'+n+'" value="'+QR.a+'"></div><div class="field"><label for="qrB">То ояти</label><input id="qrB" type="number" inputmode="numeric" min="1" max="'+n+'" value="'+QR.b+'"></div></div>'+
+    '<label class="switch"><span><b>Таҷвид ва ҳаракатро ҳам санҷ</b><br><span class="note">Махраҷ, ташдид, мад, ғунна, қалқала, тафхим</span></span><input type="checkbox" id="qrT"'+(QR.taj?' checked':'')+'></label>'+
+    '<label class="switch"><span><b>Аз ёд мехонам</b><br><span class="note">Матн пинҳон мешавад ва ҳангоми хондан намоён мегардад</span></span><input type="checkbox" id="qrH"'+(QR.hide?' checked':'')+'></label>'+
+    '<button type="button" class="btn primary" id="qrGo" style="padding:15px;font-size:16px">Сар кардани қироат</button>'+(store.get('qrdl',0)?'':'<p class="note" style="margin:0">Бори аввал тақрибан 27 МБ боргирӣ мешавад. Беҳтараш бо Wi-Fi.</p>')+'</div>'+QRN;
+  const save=()=>store.set('qr',QR),fix=()=>{const m=qrLen(QR.s);QR.a=Math.max(1,Math.min(m,Math.round(+$('qrA').value)||1));QR.b=Math.max(QR.a,Math.min(m,Math.round(+$('qrB').value)||m));save()};
+  $('qrS').onchange=e=>{QR.s=+e.target.value;QR.a=1;QR.b=qrLen(QR.s);save();qrDraw()};$('qrA').onchange=$('qrB').onchange=()=>{fix();$('qrA').value=QR.a;$('qrB').value=QR.b};
+  $('qrT').onchange=e=>{QR.taj=e.target.checked;save()};$('qrH').onchange=e=>{QR.hide=e.target.checked;save()};$('qrGo').onclick=()=>{fix();qrStart()}}
+const QRN='<p class="note" style="margin-top:12px">Овоз аз телефон берун намеравад. Барнома ёрдамчӣ аст, на устод: баъзе хатоҳоро намеёбад ва гоҳе ҷои дурустро ҳам нишон медиҳад. Танҳо қироати Ҳафс; ором ва равшан бихонед. Муҳаррик: Tilawa (MIT), матни санҷиш: tanzil.net.</p>';
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&qrSt==='rec')qrStop()});
+
 /* ---------- mushaf reader: opens at the first unread page ---------- */
 let rdP=0,QT=null,rdBusy=false,rdSz=store.get('rdsz',26);
 const qNum=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -3021,11 +3103,11 @@ function chime(vol){try{AC=AC||new (window.AudioContext||window.webkitAudioConte
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,2600)}
 
 /* ---------- routing ---------- */
-const VIEWS=['today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats','khatm','read','weather'];const UNDER_MORE=['hijri','month','asma','prefs','qibla','khushu','comp','stats','khatm','read','weather'];
+const VIEWS=['today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats','khatm','read','weather','qiroat'];const UNDER_MORE=['hijri','month','asma','prefs','qibla','khushu','comp','stats','khatm','read','weather','qiroat'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
   VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
   const nv=UNDER_MORE.includes(v)?'more':v;document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();document.body.classList.toggle('reading',v==='read');try{if(NATIVE&&NATIVE.keepOn)NATIVE.keepOn(v==='read')}catch(e){}if(v==='read')rdOpen();if(v==='weather'){renderWx();wxLoad()}wxAuto();window.scrollTo(0,0)}
+  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();document.body.classList.toggle('reading',v==='read');try{if(NATIVE&&NATIVE.keepOn)NATIVE.keepOn(v==='read'||v==='qiroat')}catch(e){}if(v==='read')rdOpen();if(v==='weather'){renderWx();wxLoad()}if(v==='qiroat')qrOpen();else qrLeave();wxAuto();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 function renderAll(){try{renderMiniComp()}catch(e){}renderWx();renderKhatm();renderDuty();renderExtras();renderHeader();renderHero();renderList();renderStats();renderQaza();renderQibla();renderTasbeh();nativeSync()}

@@ -34,6 +34,8 @@ public class MainActivity extends Activity implements SensorEventListener {
     private static final int REQ_NOTIFY = 12;
     private static final int REQ_FILE = 13;
     private static final int REQ_AUDIO = 14;
+    private static final int REQ_MIC = 15;
+    private android.webkit.PermissionRequest micRequest;
     private android.webkit.ValueCallback<Uri[]> fileCallback;
 
     private WebView web;
@@ -100,6 +102,30 @@ public class MainActivity extends Activity implements SensorEventListener {
                 return true;
             }
 
+            /** The microphone, for the recitation check of this app's own page only. */
+            @Override
+            public void onPermissionRequest(android.webkit.PermissionRequest request) {
+                runOnUiThread(() -> {
+                    boolean mic = false;
+                    for (String r : request.getResources())
+                        mic |= android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r);
+                    if (!mic || !HOST.equals(request.getOrigin().getHost())) {
+                        request.deny();
+                    } else if (hasMic()) {
+                        grantMic(request);
+                    } else {
+                        if (micRequest != null) micRequest.deny();
+                        micRequest = request;
+                        requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC);
+                    }
+                });
+            }
+
+            @Override
+            public void onPermissionRequestCanceled(android.webkit.PermissionRequest request) {
+                if (micRequest == request) micRequest = null;
+            }
+
             @Override
             public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
                 if (hasLocation()) {
@@ -142,6 +168,18 @@ public class MainActivity extends Activity implements SensorEventListener {
             geoCallback.invoke(geoOrigin, hasLocation(), false);
             geoCallback = null;
         }
+        if (requestCode == REQ_MIC && micRequest != null) {
+            if (hasMic()) grantMic(micRequest); else micRequest.deny();
+            micRequest = null;
+        }
+    }
+
+    private boolean hasMic() {
+        return checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private static void grantMic(android.webkit.PermissionRequest r) {
+        r.grant(new String[]{android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE});
     }
 
     @Override

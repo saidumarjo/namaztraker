@@ -1,0 +1,14 @@
+{
+  "name": "qiroat-engine",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "check": "node check.mjs" },
+  "dependencies": {
+    "@tilawa/core": "2.5.1",
+    "onnxruntime-web": "1.30.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.56.0"
+  }
+}
