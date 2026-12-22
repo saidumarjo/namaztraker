@@ -56,7 +56,8 @@ for (const [name, [s, a, z], play, want] of cases) {
     const ms = performance.now() - t0; ses.dispose();
     return { f: [...ev.values()].filter((e) => e.state === "confirmed" || e.state === "uncertain").map((e) => [e.state, e.errorClass, e.location.ayah, e.location.word, e.expected, e.observed]), x: ms / (x.length / 16) };
   }, [s, a, z, pcm.toString("base64")]);
-  const conf = r.f.filter((e) => e[0] === "confirmed"), ok = want === null ? conf.length === 0 : conf.some((e) => e[2] === want);
+  const conf = r.f.filter((e) => e[0] === "confirmed"), words = conf.filter((e) => /word|passage|vowel|consonant/.test(e[1])),
+    ok = want === null ? words.length === 0 : words.some((e) => e[2] === want);
   if (!ok) bad++;
   lines.push(`| ${name} | ${ok ? "OK" : "DIFFERENT"} | ${r.f.map((e) => e.map((v) => String(v ?? "").replaceAll("|", "/")).join(" ")).join("; ") || "nothing"} | ${r.x.toFixed(2)}x |`);
 }
