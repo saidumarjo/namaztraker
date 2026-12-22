@@ -845,6 +845,29 @@ details.pset>.pbody>.card{margin:0;background:none;border:0;box-shadow:none;padd
 .cb-rules{margin-top:14px}
 .cb-leave{display:block;margin:16px auto 0;border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
+.sp-btn{display:grid;grid-template-columns:44px minmax(0,1fr) auto 18px;gap:12px;align-items:center;width:100%;padding:12px 14px;border-radius:18px;text-align:left;background:linear-gradient(100deg,rgba(230,188,94,.14),rgba(0,0,0,.2));border:1px solid rgba(230,188,94,.42);color:inherit}
+.sp-btn>svg{width:18px;height:18px;color:var(--gold)}
+.sp-no{position:relative;width:44px;height:44px;display:grid;place-items:center;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold)}
+.sp-no::before,.sp-no::after{content:"";position:absolute;inset:7px;border:1.3px solid rgba(230,188,94,.6);border-radius:5px}.sp-no::after{transform:rotate(45deg)}
+.sp-nm{min-width:0}.sp-nm b{display:block;font-size:16.5px;line-height:1.3}.sp-nm small{display:block;font-size:12.5px;color:var(--muted)}
+.sp-ar{font-family:'Quran TJ','Amiri',serif;font-size:23px;line-height:1.5;color:#EBC66C;direction:rtl;white-space:nowrap}
+.sp-sheet{position:fixed;inset:0;z-index:66;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,9,7,.68);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:wfade .2s ease}
+.sp-card{display:flex;flex-direction:column;width:100%;max-width:560px;height:88vh;border-radius:28px 28px 0 0;background:linear-gradient(180deg,#1A3228,#0D1B16 45%);border:1px solid rgba(230,188,94,.28);border-bottom:0;animation:wup .28s cubic-bezier(.2,.9,.3,1.05)}
+.sp-top{padding:10px 16px 12px;border-bottom:1px solid var(--line)}.sp-top::before{content:"";display:block;width:42px;height:4px;margin:0 auto 12px;border-radius:2px;background:rgba(255,255,255,.22)}
+.sp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.sp-h b{font-size:20px;font-weight:800}
+.sp-f{position:relative}.sp-f svg{position:absolute;left:13px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--muted)}.sp-f input{width:100%;padding:12px 14px 12px 40px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.28);font-size:16px}
+.sp-tabs{display:flex;gap:6px;margin-top:10px}.sp-tabs .chip{flex:1;padding:9px 4px}
+.sp-list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 10px calc(18px + env(safe-area-inset-bottom,0px))}
+.sp-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:9px 10px;border:1px solid transparent;border-bottom-color:rgba(196,232,214,.09);background:none;text-align:left;color:inherit}
+.sp-row[aria-current="true"]{border-color:rgba(147,212,92,.6);border-radius:16px;background:rgba(147,212,92,.13)}.sp-row:active{background:rgba(255,255,255,.05)}
+.sp-card.fit{height:auto;max-height:88vh}
+.sp-row.op{grid-template-columns:minmax(0,1fr) 24px;padding:13px 14px;font-size:15.5px;font-weight:600;line-height:1.35}
+.sp-row.op i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(196,232,214,.3);display:grid;place-items:center}.sp-row.op i svg{width:13px;height:13px;opacity:0}
+.sp-row.op[aria-current="true"] i{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.sp-row.op[aria-current="true"] i svg{opacity:1}
+.sp-gr{padding:16px 14px 6px;font-size:12.5px;font-weight:800;color:var(--gold)}
+.sel-w{position:relative;display:block}.sel-w select{appearance:none;-webkit-appearance:none;pointer-events:none;padding:12px 40px 12px 14px;border-color:rgba(230,188,94,.32);border-radius:14px;font-weight:600;text-overflow:ellipsis;opacity:1}
+.sel-w>svg{position:absolute;right:13px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--gold);pointer-events:none}.sel-w>button{position:absolute;inset:0;width:100%;border:0;border-radius:14px;background:none}
+.sp-no0{padding:34px 10px;text-align:center;color:var(--muted)}
 .qr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qr-txt{margin-top:12px;padding:12px 14px 16px;border-radius:20px;background:#101C18;border:1px solid rgba(230,188,94,.35)}
 .qr-txt p{margin:0;direction:rtl;text-align:right;font-family:'Quran TJ','Amiri',serif;font-size:27px;line-height:2.2;color:#F4F1E6}
@@ -1522,6 +1545,15 @@ body.reading .nav,body.reading .top{display:none}
 </div></nav>
 <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div>
 <canvas class="wxfx" id="wxFx" aria-hidden="true" hidden></canvas>
+<div class="sp-sheet" id="spSheet" hidden role="dialog" aria-modal="true" aria-labelledby="spT"><div class="sp-card">
+  <div class="sp-top"><div class="sp-h"><b id="spT">Интихоби сура</b><button type="button" class="mclose" id="spX" aria-label="Пӯшидан">✕</button></div>
+    <div class="sp-f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="spQ" type="search" placeholder="Ном ё рақами сура" aria-label="Ҷустуҷӯи сура" autocomplete="off"></div>
+    <div class="sp-tabs" id="spTabs"></div></div>
+  <div class="sp-list" id="spList"></div></div></div>
+<div class="sp-sheet" id="slSheet" hidden role="dialog" aria-modal="true" aria-labelledby="slT"><div class="sp-card" id="slCard">
+  <div class="sp-top"><div class="sp-h" style="margin:0"><b id="slT"></b><button type="button" class="mclose" id="slX" aria-label="Пӯшидан">✕</button></div>
+    <div class="sp-f" id="slF" style="margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="slQ" type="search" placeholder="Ҷустуҷӯ" aria-label="Ҷустуҷӯ" autocomplete="off"></div></div>
+  <div class="sp-list" id="slList"></div></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -2682,7 +2714,11 @@ function renderUpd(){const b=$('updBox'),l=store.get('updlater',null);if(!upR||(
 $('updBox').onclick=e=>{const b=e.target.closest('[data-up]');if(!b||!upR)return;const k=b.dataset.up;
   if(k==='later'){upS='';store.set('updlater',{n:upR.n,t:Date.now()+864e5});renderUpd()}else if(k==='web')location.href=upR.url;else{upS='load';upP=0;renderUpd();try{NATIVE.update(upR.url,upR.n)}catch(x){upS='err';renderUpd()}}};
 window.ntUpd=(st,p)=>{upS=st;upP=p||0;renderUpd()};
-$('updChk').hidden=!UPV;$('updChk').onclick=()=>upGet(true);$('updSend').hidden=!!NATIVE;if(UPV)$('abVer').textContent='Версияи 1.0.'+UPV;
+$('updChk').hidden=!UPV;$('updChk').onclick=()=>upGet(true);
+/* the owner's button: always in the web version, in the app after 7 taps on the version; GitHub asks for the owner's sign-in anyway */
+let upTap=0,upTapT=0;const upOwn=()=>{$('updSend').hidden=!!NATIVE&&!store.get('owner',0)};upOwn();
+$('abVer').onclick=()=>{if(!NATIVE)return;clearTimeout(upTapT);upTapT=setTimeout(()=>upTap=0,2500);if(++upTap<7)return;upTap=0;const on=store.get('owner',0)?0:1;store.set('owner',on);upOwn();toast(on?'Тугмаи соҳиб фаъол шуд':'Тугмаи соҳиб пинҳон шуд')};
+if(UPV)$('abVer').textContent='Версияи 1.0.'+UPV;
 
 /* ---------- weather (Open-Meteo) and its effects on the screen ---------- */
 let WX=store.get('wx',{city:'',fx:true}),wxD=store.get('wxdata',null),wxTry=0,wxErr=false;
@@ -2807,6 +2843,35 @@ function renderKhatm(){ktHome();const b=$('ktBody'),pd=prayerDay();if($('v-khatm
 /* ---------- recitation check: Tilawa (MIT) runs on the phone, the voice never leaves it ---------- */
 let QR={s:0,a:1,b:7,hide:false,taj:true,...store.get('qr',{})},qrSt='setup',qrEng=null,qrSes=null,qrMic=null,qrEv=null,qrRead=null,qrPos='',qrPc=0,qrErr='',qrEndT=0,qrRun=0,QRF=null;
 const qrLen=s=>(s<113?QS[s+1]:6236)-QS[s];
+/* ---------- sura picker ---------- */
+let spTab='all';
+const spNorm=x=>x.toLowerCase().replace(/[ҳқғӣӯҷўй]/g,c=>({'ҳ':'х','қ':'к','ғ':'г','ӣ':'и','ӯ':'у','ў':'у','ҷ':'ч','й':'и'}[c])).replace(/[ъь\s'’-]/g,'');
+const spJuz=v=>{let j=30;while(QJ[j-1]>v)j--;return j},spInfo=i=>{const a=spJuz(QS[i]),b=spJuz(QS[i]+qrLen(i)-1);return qrLen(i)+' оят · ҷузъи '+(a===b?a:a+'–'+b)};
+const spRec=()=>store.get('qrrec',[]).filter(i=>i>=0&&i<114);
+function spDraw(top){const q=$('spQ').value.trim(),n=spNorm(q),rec=spRec();if(spTab==='rec'&&!rec.length)spTab='all';
+  $('spTabs').innerHTML=[['all','Ҳама'],['short','Ҷузъи 30'],...(rec.length?[['rec','Охиринҳо']]:[])].map(t=>'<button type="button" class="chip" data-st="'+t[0]+'" aria-pressed="'+(!q&&spTab===t[0])+'">'+t[1]+'</button>').join('');
+  let L=[...Array(114).keys()];if(q)L=/^\d+$/.test(q)?L.filter(i=>String(i+1).startsWith(String(+q))):L.filter(i=>spNorm(QN[i]).includes(n)||QA[i].includes(q));else if(spTab==='short')L=L.filter(i=>i>=77);else if(spTab==='rec')L=rec;
+  $('spList').innerHTML=L.map(i=>'<button type="button" class="sp-row" data-si="'+i+'" aria-current="'+(i===QR.s)+'"><span class="sp-no">'+(i+1)+'</span><span class="sp-nm"><b>'+QN[i]+'</b><small class="num">'+spInfo(i)+'</small></span><span class="sp-ar" lang="ar">'+QA[i]+'</span></button>').join('')||'<div class="sp-no0">Чунин сура ёфт нашуд</div>';
+  const cur=$('spList').querySelector('[aria-current="true"]');if(top||!cur)$('spList').scrollTop=0;else cur.scrollIntoView({block:'center'})}
+function spOpen(){$('spQ').value='';spTab='all';$('spSheet').hidden=false;document.body.style.overflow='hidden';spDraw();$('spX').focus({preventScroll:true})}
+function spClose(){if($('spSheet').hidden)return;$('spSheet').hidden=true;document.body.style.overflow='';const b=$('qrS');if(b)b.focus({preventScroll:true})}
+$('spX').onclick=spClose;$('spQ').oninput=()=>spDraw(true);
+$('spSheet').onclick=e=>{if(e.target===$('spSheet')){spClose();return}const t=e.target.closest('[data-st]');if(t){spTab=t.dataset.st;$('spQ').value='';spDraw(spTab!=='all');return}
+  const b=e.target.closest('[data-si]');if(!b)return;const i=+b.dataset.si;QR.s=i;QR.a=1;QR.b=qrLen(i);store.set('qr',QR);store.set('qrrec',[i,...spRec().filter(x=>x!==i)].slice(0,8));qrDraw();spClose()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){spClose();slClose()}});
+/* ---------- every dropdown opens in the app's own sheet; the <select> stays and keeps the value ---------- */
+let slS=null,slB=null;
+function slDraw(top){const n=spNorm($('slQ').value.trim()),hit=o=>!n||spNorm(o.textContent).includes(n),row=o=>'<button type="button" class="sp-row op" data-oi="'+o.index+'" aria-current="'+o.selected+'"><span>'+escapeHTML(o.textContent)+'</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></i></button>';
+  let h='';for(const c of slS.children){if(c.tagName==='OPTGROUP'){const l=[...c.children].filter(o=>hit(o)||n&&spNorm(c.label).includes(n));if(l.length)h+='<div class="sp-gr">'+escapeHTML(c.label)+'</div>'+l.map(row).join('')}else if(hit(c))h+=row(c)}
+  $('slList').innerHTML=h||'<div class="sp-no0">Чизе ёфт нашуд</div>';const cur=$('slList').querySelector('[aria-current="true"]');if(top||!cur)$('slList').scrollTop=0;else cur.scrollIntoView({block:'center'})}
+function slOpen(s,b,title){slS=s;slB=b;const many=s.options.length>10;$('slT').textContent=title;$('slQ').value='';$('slF').hidden=!many;$('slCard').classList.toggle('fit',!many);$('slSheet').hidden=false;document.body.style.overflow='hidden';slDraw();$('slX').focus({preventScroll:true})}
+function slClose(){if($('slSheet').hidden)return;$('slSheet').hidden=true;document.body.style.overflow='';if(slB)slB.focus({preventScroll:true});slS=slB=null}
+$('slX').onclick=slClose;$('slQ').oninput=()=>slDraw(true);
+$('slSheet').onclick=e=>{if(e.target===$('slSheet')){slClose();return}const b=e.target.closest('[data-oi]');if(!b||!slS)return;const s=slS,i=+b.dataset.oi,ch=s.selectedIndex!==i;s.selectedIndex=i;slClose();if(ch){s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}};
+document.querySelectorAll('select').forEach(s=>{const w=document.createElement('span'),b=document.createElement('button'),l=document.querySelector('label[for="'+s.id+'"]'),t=l?l.textContent.trim():'Интихоб';w.className='sel-w';s.before(w);w.append(s);
+  w.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+  b.type='button';b.setAttribute('aria-haspopup','dialog');b.id=s.id+'Btn';if(l){l.id=l.id||s.id+'Lbl';b.setAttribute('aria-labelledby',l.id+' '+s.id);l.onclick=e=>{e.preventDefault();b.click()}}
+  s.tabIndex=-1;b.onclick=()=>{if(!s.disabled)slOpen(s,b,t)};w.append(b)});
 /* words as the engine counts them: a lone pause sign belongs to the word before it */
 const qrWords=v=>{const o=[];QT[v].split(' ').forEach(x=>{if(/[\u0621-\u064a\u0671\u06cc]/.test(x)||!o.length)o.push(x);else o[o.length-1]+=' '+x});return o};
 const qrText=async()=>{if(QT)return;const r=await fetch('quran/text.json');if(!r.ok)throw 0;const t=await r.json();if(t.length!==6236)throw 0;QT=t};
@@ -2861,13 +2926,13 @@ function qrDraw(){const b=$('qrBody'),n=qrLen(QR.s);if($('v-qiroat').hidden)retu
       w1.map(e=>row(e,'')).join('')+(w2.length?'<p class="note" style="margin:14px 0 6px"><b style="color:#EBC66C">Таҷвид: шояд хато бошад.</b> Ин ҷойҳоро бо диққат аз нав бихонед ё аз устод пурсед.</p>'+w2.map(e=>row(e,'t')).join(''):'')+(un.length?'<details style="margin-top:12px"><summary>Ҷойҳои шубҳанок: '+un.length+'</summary><p class="note">Барнома дар инҷо боварӣ надорад. Ин калимаҳоро аз нав, равшантар бихонед.</p>'+un.map(e=>row(e,'q')).join('')+'</details>':'')+'</div>'+qrHtml(mk);
     b.innerHTML+='<div class="qr-two" style="margin-top:12px"><button type="button" class="btn" id="qrNew">Сураи дигар</button><button type="button" class="btn primary" id="qrAgain">Аз нав хондан</button></div>'+QRN;
     $('qrNew').onclick=()=>{qrSt='setup';qrDraw()};$('qrAgain').onclick=qrStart;return}
-  b.innerHTML=(qrErr?'<div class="confirm" style="margin:0 0 12px">'+escapeHTML(qrErr)+'</div>':'')+'<div class="card stack"><div class="field"><label for="qrS">Сура</label><select id="qrS">'+QN.map((x,i)=>'<option value="'+i+'"'+(i===QR.s?' selected':'')+'>'+(i+1)+'. '+x+' · '+qrLen(i)+' оят</option>').join('')+'</select></div>'+
+  b.innerHTML=(qrErr?'<div class="confirm" style="margin:0 0 12px">'+escapeHTML(qrErr)+'</div>':'')+'<div class="card stack"><button type="button" class="sp-btn" id="qrS" aria-haspopup="dialog"><span class="sp-no">'+(QR.s+1)+'</span><span class="sp-nm"><b>Сураи '+QN[QR.s]+'</b><small class="num">'+spInfo(QR.s)+'</small></span><span class="sp-ar" lang="ar">'+QA[QR.s]+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+
     '<div class="qr-two"><div class="field"><label for="qrA">Аз ояти</label><input id="qrA" type="number" inputmode="numeric" min="1" max="'+n+'" value="'+QR.a+'"></div><div class="field"><label for="qrB">То ояти</label><input id="qrB" type="number" inputmode="numeric" min="1" max="'+n+'" value="'+QR.b+'"></div></div>'+
     '<label class="switch"><span><b>Таҷвид ва ҳаракатро ҳам санҷ</b><br><span class="note">Махраҷ, ташдид, мад, ғунна, қалқала, тафхим</span></span><input type="checkbox" id="qrT"'+(QR.taj?' checked':'')+'></label>'+
     '<label class="switch"><span><b>Аз ёд мехонам</b><br><span class="note">Матн пинҳон мешавад ва ҳангоми хондан намоён мегардад</span></span><input type="checkbox" id="qrH"'+(QR.hide?' checked':'')+'></label>'+
     '<button type="button" class="btn primary" id="qrGo" style="padding:15px;font-size:16px">Сар кардани қироат</button>'+(store.get('qrdl',0)?'':'<p class="note" style="margin:0">Бори аввал тақрибан 27 МБ боргирӣ мешавад. Беҳтараш бо Wi-Fi.</p>')+'</div>'+QRN;
   const save=()=>store.set('qr',QR),fix=()=>{const m=qrLen(QR.s);QR.a=Math.max(1,Math.min(m,Math.round(+$('qrA').value)||1));QR.b=Math.max(QR.a,Math.min(m,Math.round(+$('qrB').value)||m));save()};
-  $('qrS').onchange=e=>{QR.s=+e.target.value;QR.a=1;QR.b=qrLen(QR.s);save();qrDraw()};$('qrA').onchange=$('qrB').onchange=()=>{fix();$('qrA').value=QR.a;$('qrB').value=QR.b};
+  $('qrS').onclick=spOpen;$('qrA').onchange=$('qrB').onchange=()=>{fix();$('qrA').value=QR.a;$('qrB').value=QR.b};
   $('qrT').onchange=e=>{QR.taj=e.target.checked;save()};$('qrH').onchange=e=>{QR.hide=e.target.checked;save()};$('qrGo').onclick=()=>{fix();qrStart()}}
 const QRN='<p class="note" style="margin-top:12px">Овоз аз телефон берун намеравад. Барнома ёрдамчӣ аст, на устод: баъзе хатоҳоро намеёбад ва гоҳе ҷои дурустро ҳам нишон медиҳад. Танҳо қироати Ҳафс; ором ва равшан бихонед. Муҳаррик: Tilawa (MIT), матни санҷиш: tanzil.net.</p>';
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&qrSt==='rec')qrStop()});
@@ -3111,7 +3176,7 @@ const VIEWS=['today','duty','qaza','qibla','tasbeh','more','hijri','month','asma
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
   VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
   const nv=UNDER_MORE.includes(v)?'more':v;document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();document.body.classList.toggle('reading',v==='read');try{if(NATIVE&&NATIVE.keepOn)NATIVE.keepOn(v==='read'||v==='qiroat')}catch(e){}if(v==='read')rdOpen();if(v==='weather'){renderWx();wxLoad()}if(v==='qiroat')qrOpen();else qrLeave();wxAuto();window.scrollTo(0,0)}
+  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();document.body.classList.toggle('reading',v==='read');try{if(NATIVE&&NATIVE.keepOn)NATIVE.keepOn(v==='read'||v==='qiroat')}catch(e){}if(v==='read')rdOpen();if(v==='weather'){renderWx();wxLoad()}if(v==='qiroat')qrOpen();else{spClose();qrLeave()}slClose();wxAuto();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 function renderAll(){try{renderMiniComp()}catch(e){}renderWx();renderKhatm();renderDuty();renderExtras();renderHeader();renderHero();renderList();renderStats();renderQaza();renderQibla();renderTasbeh();nativeSync()}
