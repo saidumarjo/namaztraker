@@ -124,6 +124,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         handleWuduIntent(getIntent());
         handleUrgentIntent(getIntent());
+        handleGoIntent(getIntent());
 
         sensors = (SensorManager) getSystemService(SENSOR_SERVICE);
         if (sensors != null) rotation = sensors.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
@@ -200,6 +201,19 @@ public class MainActivity extends Activity implements SensorEventListener {
         setIntent(intent);
         handleWuduIntent(intent);
         handleUrgentIntent(intent);
+        handleGoIntent(intent);
+    }
+
+    /* ---------- a reminder that opens a screen (the Quran reader) ---------- */
+    private volatile String pendingGo = null;
+
+    private void handleGoIntent(Intent in) {
+        if (in == null || !Notif.ACTION_GO.equals(in.getAction())) return;
+        in.setAction(null);
+        if (!"read".equals(in.getStringExtra("go"))) return;
+        pendingGo = "read";
+        if (web != null) web.evaluateJavascript("(function(){if(window.ntRead){window.ntRead();return 1}return 0})()",
+                v -> { if ("1".equals(v)) pendingGo = null; });
     }
 
     /* ---------- "prayer is becoming qaza" full-screen alert ---------- */
@@ -500,6 +514,22 @@ public class MainActivity extends Activity implements SensorEventListener {
         @JavascriptInterface
         public String takeMarks() {
             return Widgets.takeMarks(getApplicationContext());
+        }
+
+        @JavascriptInterface
+        public String takeGo() {
+            String g = pendingGo;
+            pendingGo = null;
+            return g == null ? "" : g;
+        }
+
+        /** Keeps the screen on while the Quran is open. */
+        @JavascriptInterface
+        public void keepOn(boolean on) {
+            runOnUiThread(() -> {
+                int f = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
+                if (on) getWindow().addFlags(f); else getWindow().clearFlags(f);
+            });
         }
 
         @JavascriptInterface

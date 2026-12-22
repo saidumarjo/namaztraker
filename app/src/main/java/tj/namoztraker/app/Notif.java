@@ -24,12 +24,15 @@ final class Notif {
     static final String ACTION_WUDU = "tj.namoztraker.app.WUDU";
     static final String ACTION_WUDU_LOCK = "tj.namoztraker.app.WUDU_LOCK";
     static final String ACTION_URGENT = "tj.namoztraker.app.URGENT";
+    static final String ACTION_GO = "tj.namoztraker.app.GO";
     static final String CH_URGENT = "namoz_urgent";
     private static final int URGENT_ID = 88;
     private static final String PREFS = "nt";
     private static final int MAX = 200;
     private static final int IQAMA_ID = 77;
     private static final int REASK_CODE = 600;
+    /** Notifications leave the panel by themselves after this time. */
+    private static final long KEEP_MS = 5 * 60_000L;
 
     private Notif() { }
 
@@ -124,6 +127,7 @@ final class Notif {
                 in.putExtra("dq", o.optString("dq", ""));
                 in.putExtra("dy", o.optString("dy", ""));
                 in.putExtra("dn", o.optString("dn", ""));
+                in.putExtra("go", o.optString("go", ""));
                 PendingIntent pi = PendingIntent.getBroadcast(c, count, in,
                         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                 setAlarm(am, t, pi);
@@ -151,13 +155,24 @@ final class Notif {
 
     /** Plain reminder notification. */
     static void show(Context c, String title, String text, int id) {
+        show(c, title, text, id, "");
+    }
+
+    /** go: the screen the tap opens ("read" = the Quran at the next unread page), empty for the start screen. */
+    static void show(Context c, String title, String text, int id, String go) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm == null) return;
         createChannels(c);
-        Notification.Builder b = base(c, title, text).setAutoCancel(true);
+        Notification.Builder b = base(c, title, text).setAutoCancel(true).setTimeoutAfter(KEEP_MS);
+        if (go != null && !go.isEmpty()) {
+            Intent open = new Intent(c, MainActivity.class).setAction(ACTION_GO).putExtra("go", go)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            b.setContentIntent(PendingIntent.getActivity(c, 881, open,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        }
         if (OverlayService.adhanPlaying()) {
             b.addAction(stopAdhanAction(c));
-            b.setDeleteIntent(stopAdhanIntent(c));
+            b.setDeleteIntent(swipeIntent(c));
         }
         nm.notify(1000 + id, b.build());
     }
@@ -178,15 +193,15 @@ final class Notif {
                     .setWhen(iqama)
                     .setShowWhen(true)
                     .setOngoing(ask)
-                    .setTimeoutAfter(iqama - now)
+                    .setTimeoutAfter(Math.min(KEEP_MS, iqama - now))
                     .setSubText("то қомат");
         } else {
-            b.setAutoCancel(true);
+            b.setAutoCancel(true).setTimeoutAfter(KEEP_MS);
         }
         if (!alert) b.setOnlyAlertOnce(true);
         if (OverlayService.adhanPlaying()) {
             b.addAction(stopAdhanAction(c));
-            b.setDeleteIntent(stopAdhanIntent(c));
+            b.setDeleteIntent(swipeIntent(c));
         }
         if (ask) {
             b.addAction(action(c, "yes", "Ҳа", title, text, iqama, key, name, 1));
@@ -242,6 +257,13 @@ final class Notif {
     static PendingIntent stopAdhanIntent(Context c) {
         Intent in = new Intent(c, AlarmReceiver.class).setAction(ACTION_STOP_ADHAN);
         return PendingIntent.getBroadcast(c, 790, in, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /** Swiping the notification away stops the adhan; its own timeout (which also fires this) does not. */
+    private static PendingIntent swipeIntent(Context c) {
+        Intent in = new Intent(c, AlarmReceiver.class).setAction(ACTION_STOP_ADHAN)
+                .putExtra("timeout", System.currentTimeMillis() + KEEP_MS);
+        return PendingIntent.getBroadcast(c, 791, in, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     static Notification.Action stopAdhanAction(Context c) {
