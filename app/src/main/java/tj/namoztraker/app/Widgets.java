@@ -27,6 +27,7 @@ final class Widgets {
     private static final int[] NAME = {R.id.w_n0, R.id.w_n1, R.id.w_n2, R.id.w_n3, R.id.w_n4};
     private static final int[] TIME = {R.id.w_t0, R.id.w_t1, R.id.w_t2, R.id.w_t3, R.id.w_t4};
     private static final int[] STAT = {R.id.w_s0, R.id.w_s1, R.id.w_s2, R.id.w_s3, R.id.w_s4};
+    private static final int[] RAKAT = {R.id.w_r0, R.id.w_r1, R.id.w_r2, R.id.w_r3, R.id.w_r4, R.id.w_r5};
 
     private Widgets() { }
 
@@ -154,6 +155,24 @@ final class Widgets {
                         v.setChronometerCountDown(R.id.w_count, true);
                     }
                 }
+            }
+            // rakat timer buttons; while a timer runs its countdown takes the place of the next prayer
+            RakatTimer.State rt = RakatTimer.state(c);
+            for (int j = 0; j < RAKAT.length; j++) {
+                boolean on = rt != null && rt.prayer == j;
+                vb.setInt(RAKAT[j], "setBackgroundResource", on ? R.drawable.w_btn_on : R.drawable.w_btn);
+                vb.setTextColor(RAKAT[j], on ? 0xFF0F1F0B : 0xFFDCEBE3);
+                vb.setOnClickPendingIntent(RAKAT[j], RakatTimer.toggleIntent(c, j));
+            }
+            if (rt != null) {
+                vb.setTextViewText(R.id.w_head, "Таймери намоз");
+                vb.setTextViewTextSize(R.id.w_next, android.util.TypedValue.COMPLEX_UNIT_SP, 24f);
+                vb.setTextViewText(R.id.w_next, RakatTimer.NAMES[rt.prayer]);
+                vb.setTextViewText(R.id.w_next_at, RakatTimer.label(rt));
+                vb.setTextViewText(R.id.w_cnt_lbl, "то анҷоми қисм");
+                vb.setTextColor(R.id.w_count, 0xFFEBC66C);
+                vb.setChronometer(R.id.w_count, SystemClock.elapsedRealtime() + (rt.partEnd - now), null, true);
+                vb.setChronometerCountDown(R.id.w_count, true);
             }
             if (big.length > 0) m.updateAppWidget(big, vb);
             if (small.length > 0) m.updateAppWidget(small, vs);
