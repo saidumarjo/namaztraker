@@ -321,6 +321,19 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     private class Bridge {
         @JavascriptInterface
+        public int versionCode() {
+            return Updater.versionCode(MainActivity.this);
+        }
+
+        /** Downloads the release and opens the system install window; progress goes to window.ntUpd. */
+        @JavascriptInterface
+        public void update(String url, int code) {
+            Updater.start(MainActivity.this, url, code, (state, percent) -> runOnUiThread(() -> {
+                if (web != null) web.evaluateJavascript("window.ntUpd&&window.ntUpd('" + state + "'," + percent + ")", null);
+            }));
+        }
+
+        @JavascriptInterface
         public void schedule(String json) {
             Notif.saveAndSchedule(getApplicationContext(), json);
         }

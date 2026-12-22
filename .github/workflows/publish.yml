@@ -1,0 +1,28 @@
+name: Ба ҳама фиристодан
+
+# The owner's button: offers the newest build to everyone who has the app.
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: 'Чӣ нав шуд? (ин матнро ҳама мебинанд)'
+        required: false
+        default: 'Беҳтаркунӣ ва ислоҳи хатоҳо.'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send the newest build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          TAG=$(gh api "repos/$GH_REPO/releases?per_page=30" --jq '[.[] | select(.draft | not) | select(.tag_name | test("^v1\\.0\\.[0-9]+$")) | select(.assets | length > 0)] | max_by(.tag_name | split(".")[2] | tonumber) | .tag_name')
+          test -n "$TAG"
+          gh release edit "$TAG" --prerelease=false --latest --notes "$NOTES"
+          echo "Фиристода шуд: $TAG" >> "$GITHUB_STEP_SUMMARY"

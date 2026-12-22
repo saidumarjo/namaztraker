@@ -845,6 +845,19 @@ details.pset>.pbody>.card{margin:0;background:none;border:0;box-shadow:none;padd
 .cb-rules{margin-top:14px}
 .cb-leave{display:block;margin:16px auto 0;border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
+/* ---------- app update ---------- */
+.upd{margin:0 0 12px;padding:14px;border-radius:20px;background:linear-gradient(120deg,rgba(147,212,92,.24),var(--surface) 75%);border:1px solid rgba(147,212,92,.55)}
+.upd b{display:block;font-size:16px}.upd p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:rgba(242,247,244,.82);white-space:pre-line}.upd .row{margin-top:12px}.upd .btn{flex:1}.upd .btn.primary{flex:2}
+/* ---------- weather ---------- */
+.wxfx{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
+.wx-home{display:grid;grid-template-columns:42px auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:10px 0 2px;padding:9px 14px;border-radius:18px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line)}
+.wx-home svg{width:42px;height:42px}.wx-home>b{font-size:24px;font-weight:800}.wx-home span{min-width:0;font-size:14px;font-weight:700;line-height:1.3}.wx-home small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}.wx-home em{font-style:normal;font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.wx-now{display:flex;align-items:center;gap:18px}.wx-now svg{width:96px;height:96px;flex:none}.wx-now b{display:block;font-size:54px;font-weight:800;line-height:1.05;letter-spacing:-.02em}.wx-now span{color:var(--muted);font-size:15px}
+.wx-row{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:15px}.wx-row span{color:var(--muted)}.wx-now+.wx-row{margin-top:14px}
+.wx-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.wx-days div{padding:10px 2px;border-radius:16px;text-align:center;background:var(--surface);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}.wx-days svg{display:block;width:34px;height:34px;margin:5px auto}.wx-days b{display:block;font-size:15.5px;color:var(--ink)}
+.wx-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wx-g.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wx-g .chip{padding:12px 4px;border-radius:14px;white-space:normal;line-height:1.2;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;gap:8px}.wx-g .chip svg{width:26px;height:26px;flex:none}
 /* ---------- khatm challenge ---------- */
 .kt-l{font-weight:700;font-size:14px;margin:0 0 8px}.kt-l+.kt-l,.kt-sp{margin-top:16px}
 .kt-days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
@@ -1035,6 +1048,7 @@ body.reading .nav,body.reading .top{display:none}
 
   <!-- TODAY -->
   <section id="v-today">
+    <div class="upd" id="updBox" role="status" hidden></div>
     <div class="hero" aria-live="polite">
       <div class="eyebrow">Намози навбатӣ</div>
       <div class="hero-row">
@@ -1055,6 +1069,7 @@ body.reading .nav,body.reading .top{display:none}
     <a class="mcmp" id="miniComp" href="#comp" hidden aria-label="Натиҷаи мусобиқа"></a>
     <div class="ovask" id="ovAsk" hidden><span><b>Ҳисоби қомат дар болои экран</b> кор намекунад: иҷозат дода нашудааст.</span><button type="button" id="ovAskBtn">Иҷозат додан</button></div>
     <div class="hayz" id="hayzBar" hidden></div>
+    <a class="wx-home" id="wxHome" href="#weather"></a>
     <a class="kt-home" id="ktHome" href="#khatm" hidden></a>
     <div class="ram" id="ramCard" hidden>
       <div class="ram-h"><span class="ram-i" aria-hidden="true">☾</span><b id="ramT"></b><small id="ramN"></small></div>
@@ -1230,6 +1245,7 @@ body.reading .nav,body.reading .top{display:none}
     <div class="tiles">
       <a class="tile wide comp-tile" href="#comp"><span class="ti" style="--c:#EBC66C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4v4h-4z"/></svg></span><b>Мусобиқа</b><small id="compTileSub">Бо 5–6 дӯст рақобат кунед</small></a>
       <a class="tile wide" href="#khatm"><span class="ti" style="--c:#7CC8F2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg></span><b>Хатми Қуръон</b><small id="ktTile">Челенҷ: варақҳо ба рӯзҳо тақсим мешаванд</small></a>
+      <a class="tile wide" href="#weather"><span class="ti" style="--c:#F6C95B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v1.500M3.500 8H2M4.600 4.600l1 1M12 5l-.8.9M5.300 9.500a3.200 3.200 0 1 1 5.600-2.700"/><path d="M8 20h9a4 4 0 0 0 .5-7.970A5.500 5.500 0 0 0 7 13.100 3.500 3.500 0 0 0 8 20z"/></svg></span><b>Обу ҳаво</b><small>Барф, борон, раъд ва туман дар экран</small></a>
       <a class="tile" href="#hijri"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15.5 4.5a8 8 0 1 0 4 11.5 6.5 6.5 0 0 1-4-11.5z"/><path d="m18 5 .6 1.4L20 7l-1.4.6L18 9l-.6-1.4L16 7l1.4-.6z" fill="currentColor"/></svg></span><b>Тақвими ҳиҷрӣ</b><small>Рӯзҳои муборак</small></a>
       <a class="tile" href="#month"><span class="ti" style="--c:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></svg></span><b>Ҷадвали моҳона</b><small>Вақти намоз барои моҳ</small></a>
       <a class="tile" href="#qibla"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><b>Қибланамо</b><small>Самти Каъба</small></a>
@@ -1239,6 +1255,15 @@ body.reading .nav,body.reading .top{display:none}
       <a class="tile" href="#khushu"><span class="ti" style="--c:#7CC8F2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-2.6-7-5.6-7-9.2A3.8 3.8 0 0 1 12 9.6a3.8 3.8 0 0 1 7 2.2c0 3.6-3 6.6-7 9.2z"/><path d="M12 3v3M8.5 4.2l1 2M15.5 4.2l-1 2"/></svg></span><b>Хушуъ</b><small>Намоз бе шитоб</small></a>
       <a class="tile wide" href="#prefs"><span class="ti" style="--c:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><b>Танзимот</b><small id="moreCity">Шаҳр, усули ҳисоб, огоҳӣ</small></a>
     </div>
+  </section>
+
+  <section id="v-weather" hidden>
+    <a class="back" href="#today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Имрӯз</a><h2 class="sec" style="margin-top:2px"><span id="wxCity"></span></h2>
+    <div id="wxBody"></div>
+    <h2 class="sec">Шаҳр</h2><div class="wx-g" id="wxCities"></div>
+    <h2 class="sec">Ҳаво дар экран</h2>
+    <div class="card"><label class="switch"><span><b>Барф ва борон дар экран</b><br><span class="note">Вақте берун барф, борон, раъд ё туман бошад, дар барнома ҳам намоён мешавад.</span></span><input type="checkbox" id="wxOn"></label></div>
+    <h2 class="sec">Пешнамоиш <small>8 сония</small></h2><div class="wx-g g4" id="wxPrev"></div>
   </section>
 
   <section id="v-khatm" hidden>
@@ -1463,7 +1488,9 @@ body.reading .nav,body.reading .top{display:none}
       <div class="ab-orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 3 14 10 21 12 14 14 12 21 10 14 3 12 10 10z" fill="currentColor"/></svg><i></i></div>
       <p class="ab-text">Барномаи мазкур аз ҷониби барномасоз <b>Умарҷон</b> таҳия шудааст. Ҳадафи асосии ин лоиҳа – мусоидат ба корбарон ҷиҳати осон ва сари вақт идора кардани вақти намозҳо ва пайгирии дурусти ибодатҳо мебошад.</p>
       <div class="ab-sign">— Умарҷон, барномасоз</div>
-      <div class="ab-ver">Версияи 1.0</div>
+      <div class="ab-ver" id="abVer">Версияи веб</div>
+      <button type="button" class="btn" id="updChk" style="margin-top:12px" hidden>Санҷидани навсозӣ</button>
+      <div id="updSend" style="margin-top:14px" hidden><a class="btn primary" style="display:block;text-align:center;text-decoration:none" href="https://github.com/saidumarjo/namaztraker/actions/workflows/publish.yml" target="_blank" rel="noopener">Навсозиро ба ҳама фиристодан</a><p class="note" style="margin:8px 0 0">Танҳо барои соҳиби барнома. Дар GitHub «Run workflow»-ро зер кунед: APK-и охирин ба ҳама мерасад.</p></div>
     </div>
   </section>
 </div>
@@ -1476,6 +1503,7 @@ body.reading .nav,body.reading .top{display:none}
   <a href="#more" data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Бештар</a>
 </div></nav>
 <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div>
+<canvas class="wxfx" id="wxFx" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -2220,7 +2248,7 @@ setTimeout(()=>{try{renderSleep()}catch(e){}},0);
 
 
 /* ---------- backup: export / import ---------- */
-const BK_KEYS=['settings','log','qaza','tasbeh','duty','first','firstTs','comp','fb','fast','khatm'];
+const BK_KEYS=['settings','log','qaza','tasbeh','duty','first','firstTs','comp','fb','fast','khatm','wx'];
 function bkCount(log){let d=0,n=0;for(const y in (log||{})){const o=log[y]||{};const c=Object.keys(o).length;if(c){d++;n+=c}}return{d,n}}
 function renderBackup(){const c=bkCount(LOG),q=QK.reduce((a,[k])=>a+(QZ[k]||0),0);
   $('bkStat').innerHTML='<div><b class="num">'+c.d+'</b><span>рӯз</span></div><div><b class="num">'+c.n+'</b><span>намози қайдшуда</span></div><div><b class="num">'+q+'</b><span>қазо</span></div>'}
@@ -2623,6 +2651,82 @@ function renderHayz(){const el=$('hayzBar');if(S.women!==true){el.hidden=true;re
   else{el.className='hayz off';el.innerHTML='<span></span><button type="button" id="hzStart">Айёми узр сар шуд</button>';$('hzStart').onclick=hayzStart}}
 $('womenOn').onchange=e=>{S.women=e.target.checked;if(!S.women&&hayzOn())hayzEnd();save();renderHayz()};
 
+/* ---------- app update: the release marked "latest" on GitHub is offered to every phone ---------- */
+const UPV=(()=>{try{return NATIVE&&NATIVE.versionCode?+NATIVE.versionCode():0}catch(e){return 0}})();
+let upR=null,upT=0,upS='',upP=0;
+const upGet=async say=>{if(!UPV)return;if(!say&&Date.now()-upT<6*36e5)return;upT=Date.now();
+  try{const r=await fetch('https://api.github.com/repos/saidumarjo/namaztraker/releases/latest');if(!r.ok)throw 0;const j=await r.json(),n=+((/^v1\.0\.(\d+)$/.exec(j.tag_name)||[])[1]||0),a=(j.assets||[]).find(x=>/\.apk$/.test(x.name));
+    upR=n>UPV&&a?{n,url:a.browser_download_url,notes:String(j.body||'').slice(0,400)}:null;if(say){if(upR){store.set('updlater',null);location.hash='today'}else toast('Шумо версияи охиринро доред')}renderUpd()}
+  catch(e){upT=Date.now()-5.5*36e5;if(say)toast('Санҷида нашуд. Интернетро санҷед')}};
+function renderUpd(){const b=$('updBox'),l=store.get('updlater',null);if(!upR||(!upS&&l&&l.n===upR.n&&Date.now()<l.t)){b.hidden=true;return}b.hidden=false;
+  b.innerHTML='<b>Версияи нав омад · 1.0.'+upR.n+'</b><p>'+(upS==='load'?'Боргирӣ мешавад… '+upP+'%':upS==='perm'?'Дар экрани кушодашуда ба НАМОЗХОН TJ иҷозат диҳед, баргардед ва «Насб кардан»-ро зер кунед.':upS==='ready'?'Боргирӣ шуд. Дар равзанаи телефон «Навсозӣ»-ро зер кунед. Қайдҳоятон мемонанд.':upS==='err'?'Навсозӣ нашуд. Аз нав кӯшиш кунед ё файлро аз сайт гиред.':escapeHTML(upR.notes))+'</p>'+
+    (upS==='load'?'<div class="prog" style="margin-top:10px"><i style="width:'+upP+'%"></i></div>':'<div class="row"><button type="button" class="btn primary" data-up="go">'+(upS==='perm'||upS==='ready'?'Насб кардан':upS==='err'?'Аз нав':'Навсозӣ кардан')+'</button>'+(upS==='err'?'<button type="button" class="btn" data-up="web">Аз сайт</button>':'<button type="button" class="btn" data-up="later">Баъдтар</button>')+'</div>')}
+$('updBox').onclick=e=>{const b=e.target.closest('[data-up]');if(!b||!upR)return;const k=b.dataset.up;
+  if(k==='later'){upS='';store.set('updlater',{n:upR.n,t:Date.now()+864e5});renderUpd()}else if(k==='web')location.href=upR.url;else{upS='load';upP=0;renderUpd();try{NATIVE.update(upR.url,upR.n)}catch(x){upS='err';renderUpd()}}};
+window.ntUpd=(st,p)=>{upS=st;upP=p||0;renderUpd()};
+$('updChk').hidden=!UPV;$('updChk').onclick=()=>upGet(true);$('updSend').hidden=!!NATIVE;if(UPV)$('abVer').textContent='Версияи 1.0.'+UPV;
+
+/* ---------- weather (Open-Meteo) and its effects on the screen ---------- */
+let WX=store.get('wx',{city:'',fx:true}),wxD=store.get('wxdata',null),wxTry=0,wxErr=false;
+const WXC=[['','Ҷойи ман'],'dushanbe','khujand','bokhtar','kulob','khorog','istaravshan',['tursunzoda','Турсунзода',38.5108,68.2303],'panjakent',['isfara','Исфара',40.1265,70.6253],['vahdat','Ваҳдат',38.5563,69.0135],'hisor',['rasht','Рашт',39.0275,70.3760],'dubai','sharjah','moscow','spb'].map(c=>Array.isArray(c)?c:[c,CITY[c].name,CITY[c].lat,CITY[c].lng]);
+const wxLoc=()=>{const c=WX.city&&WXC.find(x=>x[0]===WX.city);if(c)return{name:c[1],lat:c[2],lng:c[3]};const l=loc();return{name:l.name,lat:l.lat,lng:l.lng}};
+const wxKey=()=>{const l=wxLoc();return(+l.lat).toFixed(2)+','+(+l.lng).toFixed(2)};
+const wxGet=()=>wxD&&wxD.k===wxKey()?wxD:null;
+const wxDeg=v=>{const n=Math.round(v);return(n>0?'+':n<0?'−':'')+Math.abs(n)+'°'};
+/* WMO code: [text, kind, strength 1-3] */
+function wxCode(c){if(c===0)return['Соф','clear',0];if(c===1)return['Асосан соф','clear',0];if(c===2)return['Каме абрнок','part',0];if(c===3)return['Абрнок','cloud',0];
+  if(c===45||c===48)return['Туман','fog',2];if(c>=51&&c<=57)return[c>=56?'Борони резаи яхкунанда':'Борони реза','rain',1];
+  if(c===66||c===67)return['Борони яхкунанда','rain',2];if(c===61||c===80)return['Борони сабук','rain',1];if(c===63||c===81)return['Борон','rain',2];if(c===65||c===82)return['Борони сахт','rain',3];
+  if(c===71||c===77||c===85)return['Барфи сабук','snow',1];if(c===73)return['Барф','snow',2];if(c===75||c===86)return['Барфи сахт','snow',3];if(c>=95)return[c>95?'Раъду барқ бо жола':'Раъду барқ','storm',3];return['Абрнок','cloud',0]}
+function wxIcon(k,day){const cl='<path d="M15 36h21a8.500 8.500 0 0 0 1-16.940A12 12 0 0 0 14 21.500 7.300 7.300 0 0 0 15 36z" fill="#C9D8E2"/>',
+  sun=(x,y,q)=>{let o='';for(let i=0;i<8;i++){const a=i*Math.PI/4;o+='M'+(x+Math.cos(a)*q*1.45).toFixed(1)+' '+(y+Math.sin(a)*q*1.45).toFixed(1)+'L'+(x+Math.cos(a)*q*1.85).toFixed(1)+' '+(y+Math.sin(a)*q*1.85).toFixed(1)}return'<circle cx="'+x+'" cy="'+y+'" r="'+q+'" fill="#F6C95B"/><path d="'+o+'" stroke="#F6C95B" stroke-width="2.600" stroke-linecap="round"/>'},
+  moon=t=>'<path transform="'+t+'" d="M31 8a17 17 0 1 0 10 25A15 15 0 0 1 31 8z" fill="#F0DCA0"/>';
+  const b=k==='clear'?(day?sun(24,24,10):moon('')):k==='part'?(day?sun(33,16,7):moon('translate(18 0) scale(.6)'))+'<g transform="translate(-3 5)">'+cl+'</g>':
+   k==='fog'?'<g transform="translate(0 -6)">'+cl+'</g><path d="M9 35h30M13 41h22" stroke="#9FB3BF" stroke-width="3" stroke-linecap="round"/>':
+   k==='rain'?'<g transform="translate(0 -6)">'+cl+'</g><path d="m17 35-2 6M25 35l-2 6M33 35l-2 6" stroke="#6FC0F2" stroke-width="3" stroke-linecap="round"/>':
+   k==='snow'?'<g transform="translate(0 -6)">'+cl+'</g><g fill="#fff"><circle cx="16" cy="36" r="2.200"/><circle cx="25" cy="36" r="2.200"/><circle cx="34" cy="36" r="2.200"/><circle cx="20.500" cy="42" r="2.200"/><circle cx="29.500" cy="42" r="2.200"/></g>':
+   k==='storm'?'<g transform="translate(0 -6)">'+cl+'</g><path d="m26 27-7 9h5l-2 8 8-10h-5l3-7z" fill="#F6C95B"/>':cl;
+  return'<svg viewBox="0 0 48 48" aria-hidden="true">'+b+'</svg>'}
+function wxLoad(force){const now=Date.now(),d=wxGet();if(d&&!force&&now-d.t<30*60000)return;if(!force&&now-wxTry<60000)return;wxTry=now;const k=wxKey(),l=wxLoc();
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+l.lat+'&longitude='+l.lng+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto')
+   .then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const c=j.current,q=j.daily;if(!c||typeof c.temperature_2m!=='number')throw 0;
+     const D={k,t:now,c:{T:c.temperature_2m,f:c.apparent_temperature,h:c.relative_humidity_2m,w:c.wind_speed_10m,code:c.weather_code,day:!!c.is_day},d:q.time.map((x,i)=>({y:String(x),code:q.weather_code[i],a:q.temperature_2m_max[i],b:q.temperature_2m_min[i]}))};
+     if(k!==wxKey())return;wxD=D;wxErr=false;store.set('wxdata',D);renderWx();wxAuto()}).catch(()=>{if(k===wxKey()){wxErr=true;renderWx()}})}
+function renderWx(){const d=wxGet(),l=wxLoc(),nm=escapeHTML(l.name);
+  if(d){const w=wxCode(d.c.code),t=d.d[0];$('wxHome').innerHTML=wxIcon(w[1],d.c.day)+'<b class="num">'+wxDeg(d.c.T)+'</b><span>'+w[0]+'<small>'+nm+'</small></span>'+(t?'<em class="num">↑ '+wxDeg(t.a)+'<br>↓ '+wxDeg(t.b)+'</em>':'')}
+  else $('wxHome').innerHTML=wxIcon('part',true)+'<b></b><span>Обу ҳаво<small>'+nm+(wxErr?' · маълумот нест':'')+'</small></span>';
+  if($('v-weather').hidden)return;$('wxCity').textContent=l.name;$('wxOn').checked=WX.fx!==false;
+  if(d){const w=wxCode(d.c.code),row=(a,b)=>'<div class="wx-row"><span>'+a+'</span><b class="num">'+b+'</b></div>',tm=new Date(d.t);
+    $('wxBody').innerHTML='<div class="card"><div class="wx-now">'+wxIcon(w[1],d.c.day)+'<div><b class="num">'+wxDeg(d.c.T)+'</b><span>'+w[0]+'</span></div></div>'+row('Ҳис мешавад',wxDeg(d.c.f))+row('Намнокӣ',Math.round(d.c.h)+'%')+row('Шамол',Math.round(d.c.w)+' км/соат')+'</div><div class="wx-days">'+
+      d.d.map((x,i)=>'<div>'+(i?['Яш','Дш','Сш','Чш','Пш','Ҷм','Шн'][new Date(x.y+'T00:00:00Z').getUTCDay()]:'Имрӯз')+wxIcon(wxCode(x.code)[1],true)+'<b class="num">'+wxDeg(x.a)+'</b><span class="num">'+wxDeg(x.b)+'</span></div>').join('')+
+      '</div><p class="note" style="margin:8px 2px 0">'+(wxErr?'Навсозӣ нашуд. ':'')+'Маълумот: '+String(tm.getDate()).padStart(2,'0')+'.'+String(tm.getMonth()+1).padStart(2,'0')+', '+String(tm.getHours()).padStart(2,'0')+':'+String(tm.getMinutes()).padStart(2,'0')+' · Open-Meteo.com</p>'}
+  else $('wxBody').innerHTML='<div class="card"><p style="margin:0">'+(!wxErr?'Обу ҳаво бор мешавад…':NATIVE?'Маълумот гирифта нашуд. Интернетро санҷед.':'Дар версияи веб маълумоти обу ҳаво намеояд, он дар APK кор мекунад. Пешнамоиши барф ва боронро дар поён дидан мумкин.')+'</p>'+(wxErr&&NATIVE?'<button type="button" class="btn" id="wxRe" style="margin-top:12px">Аз нав кӯшиш кардан</button>':'')+'</div>';
+  const re=$('wxRe');if(re)re.onclick=()=>{wxErr=false;renderWx();wxLoad(true)};
+  $('wxCities').innerHTML=WXC.map(c=>'<button type="button" class="chip" data-wc="'+c[0]+'" aria-pressed="'+(c[0]===(WX.city||''))+'">'+c[1]+'</button>').join('')}
+$('wxCities').onclick=e=>{const b=e.target.closest('[data-wc]');if(!b)return;WX.city=b.dataset.wc;store.set('wx',WX);wxErr=false;wxStop();renderWx();wxLoad(true);wxAuto();window.scrollTo(0,0)};
+$('wxOn').onchange=e=>{WX.fx=e.target.checked;store.set('wx',WX);wxAuto()};
+$('wxPrev').innerHTML=[['snow','Барф'],['rain','Борон'],['storm','Раъд'],['fog','Туман']].map(x=>'<button type="button" class="chip" data-wp="'+x[0]+'">'+wxIcon(x[0],true)+x[1]+'</button>').join('');
+$('wxPrev').onclick=e=>{const b=e.target.closest('[data-wp]');if(!b)return;if(wxCalm){toast('Дар телефон ҳаракатҳо хомӯш карда шудаанд');return}clearTimeout(wxPT);wxPv=true;wxStart(b.dataset.wp,b.dataset.wp==='storm'?3:2);wxPT=setTimeout(()=>{wxPv=false;wxStop();wxAuto()},8000)};
+let wxPT=0,wxPv=false,wxRun='',wxRaf=0,wxP=[],wxW=0,wxH=0,wxFl=0,wxNx=0,wxLast=0;
+const wxCv=$('wxFx'),wxX=wxCv.getContext('2d'),wxCalm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function wxStop(){wxRun='';cancelAnimationFrame(wxRaf);wxCv.hidden=true;wxP=[]}
+/* shows what is falling outside; never over the Quran, the khushu timer or with data older than 2 hours */
+function wxAuto(){if(wxPv)return;const d=wxGet(),v=location.hash.slice(1);if(WX.fx===false||wxCalm||document.hidden||!d||Date.now()-d.t>72e5||v==='read'||v==='khushu'){if(wxRun)wxStop();return}
+  const w=wxCode(d.c.code);if(!w[2]){if(wxRun)wxStop();return}if(wxRun!==w[1]+w[2])wxStart(w[1],w[2])}
+function wxSize(){const r=Math.min(2,window.devicePixelRatio||1);wxW=innerWidth;wxH=innerHeight;wxCv.width=wxW*r;wxCv.height=wxH*r;wxX.setTransform(r,0,0,r,0,0)}
+function wxStart(k,n){cancelAnimationFrame(wxRaf);wxRun=k+n;wxCv.hidden=false;wxSize();const R=Math.random,N=k==='fog'?7:k==='snow'?25+n*20:30+n*30;wxP=[];
+  for(let i=0;i<N;i++){const z=.35+R()*.65;wxP.push(k==='fog'?{x:R()*wxW,y:wxH*(.1+.85*i/N),r:wxW*(.45+R()*.35),v:(6+R()*10)*(i%2?1:-1),o:.10+R()*.08}:k==='snow'?{x:R()*wxW,y:R()*wxH,r:1+z*2.6,v:22+z*48,a:R()*6.28,o:.35+z*.55}:{x:R()*(wxW+60),y:R()*wxH,l:9+z*15,v:480+z*420,o:.18+z*.32})}
+  wxFl=0;wxNx=performance.now()+900;wxLast=performance.now();wxRaf=requestAnimationFrame(t=>wxDraw(t,k))}
+function wxDraw(t,k){const dt=Math.min(.05,Math.max(0,(t-wxLast)/1000)),x=wxX;wxLast=t;x.clearRect(0,0,wxW,wxH);
+  if(k==='fog'){for(const p of wxP){p.x+=p.v*dt;if(p.x>wxW+p.r)p.x=-p.r;if(p.x<-p.r)p.x=wxW+p.r;const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba(214,226,232,'+p.o+')');g.addColorStop(1,'rgba(214,226,232,0)');x.fillStyle=g;x.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2)}}
+  else if(k==='snow'){x.fillStyle='#fff';for(const p of wxP){p.a+=dt*1.1;p.y+=p.v*dt;p.x+=Math.sin(p.a)*14*dt;if(p.y>wxH+5){p.y=-5;p.x=Math.random()*wxW}x.globalAlpha=p.o;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}x.globalAlpha=1}
+  else{x.strokeStyle='#A9D6F5';x.lineWidth=1.3;x.lineCap='round';for(const p of wxP){p.y+=p.v*dt;p.x-=p.v*.12*dt;if(p.y>wxH+p.l){p.y=-p.l;p.x=Math.random()*(wxW+60)}x.globalAlpha=p.o;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+p.l*.12,p.y-p.l);x.stroke()}x.globalAlpha=1;
+    /* one soft fading flash every few seconds, kept dim and slow on purpose */
+    if(k==='storm'){if(t>wxNx){wxFl=1;wxNx=t+5000+Math.random()*4000}if(wxFl>0){x.fillStyle='rgba(222,234,255,'+(wxFl*.26).toFixed(3)+')';x.fillRect(0,0,wxW,wxH);wxFl-=dt*1.6}}}
+  wxRaf=requestAnimationFrame(q=>wxDraw(q,k))}
+window.addEventListener('resize',()=>{if(wxRun)wxSize()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(wxRun&&!wxPv)wxStop()}else{wxLoad();wxAuto()}});
+
 /* ---------- khatm challenge: the pages left are split over the days left ---------- */
 let KT=store.get('khatm',null),ktD={days:30,from:'ram',pages:604},ktAsk=false,ktRamC='';
 const ktV=p=>String(p/2).replace('.',','),ktSave=()=>{store.set('khatm',KT);renderKhatm();nativeSyncSoon()};
@@ -2917,14 +3021,14 @@ function chime(vol){try{AC=AC||new (window.AudioContext||window.webkitAudioConte
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,2600)}
 
 /* ---------- routing ---------- */
-const VIEWS=['today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats','khatm','read'];const UNDER_MORE=['hijri','month','asma','prefs','qibla','khushu','comp','stats','khatm','read'];
+const VIEWS=['today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats','khatm','read','weather'];const UNDER_MORE=['hijri','month','asma','prefs','qibla','khushu','comp','stats','khatm','read','weather'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
   VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
   const nv=UNDER_MORE.includes(v)?'more':v;document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();document.body.classList.toggle('reading',v==='read');try{if(NATIVE&&NATIVE.keepOn)NATIVE.keepOn(v==='read')}catch(e){}if(v==='read')rdOpen();window.scrollTo(0,0)}
+  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();document.body.classList.toggle('reading',v==='read');try{if(NATIVE&&NATIVE.keepOn)NATIVE.keepOn(v==='read')}catch(e){}if(v==='read')rdOpen();if(v==='weather'){renderWx();wxLoad()}wxAuto();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
-function renderAll(){try{renderMiniComp()}catch(e){}renderKhatm();renderDuty();renderExtras();renderHeader();renderHero();renderList();renderStats();renderQaza();renderQibla();renderTasbeh();nativeSync()}
+function renderAll(){try{renderMiniComp()}catch(e){}renderWx();renderKhatm();renderDuty();renderExtras();renderHeader();renderHero();renderList();renderStats();renderQaza();renderQibla();renderTasbeh();nativeSync()}
 function nativeSync(){compPushSoon();if(!NATIVE)return;try{const L=loc();if(NATIVE.setLocation)NATIVE.setLocation(L.lat,L.lng);widgetSync();
   NATIVE.schedule(JSON.stringify(buildReminders(Date.now(),3).slice(0,190).map(r=>({t:r.t,title:r.title,text:r.text,iq:r.iq||0,k:r.k||'',n:r.n||'',ask:!!r.ask,u:!!r.u,mk:r.mk||'',az:r.kind==='start'&&S.adhanOn!==false,dq:r.dq||'',dy:r.dy||'',dn:r.dn||'',go:r.title.startsWith('Хатми Қуръон')?'read':''}))));}catch(e){}}
 window.ntHeading=function(h){heading=h;if(!$('v-qibla').hidden){const t=Date.now();if(t-(window._qh||0)>90){window._qh=t;renderQibla()}}};
@@ -2939,7 +3043,7 @@ function tick(){const L=loc(),now=Date.now();
   if(ymdIn(now,L.tz)!==todayYMD){compute();renderAll();}
   const pd=prayerDay();if(lastPD&&pd!==lastPD){const old=lastPD;if(viewYMD===old)viewYMD=pd;if(dView===old)dView=pd;renderAll();const ys=daySum(old,now);if(ys.pct!=null)toast('Ҷамъбасти рӯзи гузашта: '+ys.pct+'% · дар вақташ '+ys.ontime+' аз 5');}lastPD=pd;
   renderHero();renderIqBar();wuCheck();jcdTick(now);try{renderRam(now)}catch(e){}
-  const m=Math.floor(now/60000);if(m!==lastMinute){lastMinute=m;pullWMarks();try{hayzSync()}catch(e){}try{hdTick(now)}catch(e){}if(compLive()&&CMP.code&&Date.now()-cmpLastPull>(!$('v-comp').hidden?60000:600000))compPull().then(()=>{renderComp();renderMiniComp()}).catch(()=>{});renderExtras();webReminders(now);if(!$('v-qibla').hidden)renderQibla();if(autoQaza(now)){renderStats();renderQaza()}if(!$('v-today').hidden)renderList()}
+  const m=Math.floor(now/60000);if(m!==lastMinute){lastMinute=m;upGet();wxLoad();pullWMarks();try{hayzSync()}catch(e){}try{hdTick(now)}catch(e){}if(compLive()&&CMP.code&&Date.now()-cmpLastPull>(!$('v-comp').hidden?60000:600000))compPull().then(()=>{renderComp();renderMiniComp()}).catch(()=>{});renderExtras();webReminders(now);if(!$('v-qibla').hidden)renderQibla();if(autoQaza(now)){renderStats();renderQaza()}if(!$('v-today').hidden)renderList()}
   for(const p of TRACK){const t=TT[p.k];if(now>=t&&now-t<60000){const id=todayYMD+p.k;if(lastFired!==id){lastFired=id;store.set('fired',id);toast('Вақти намози '+p.n+' расид');if(S.sound)chime(1);renderList();}}}
 }
 

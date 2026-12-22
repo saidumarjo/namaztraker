@@ -33,6 +33,7 @@ jobs:
           name: Namozkhon-TJ-APK
           path: Namozkhon-TJ-*.apk
 
+      # A new build is a test release. Phones get it only after "Ба ҳама фиристодан" (publish.yml).
       - name: Publish release
         if: github.ref == 'refs/heads/main'
         env:
@@ -40,4 +41,4 @@ jobs:
         run: |
           gh release create "v1.0.${{ github.run_number }}" Namozkhon-TJ-1.0.${{ github.run_number }}.apk \
             --title "НАМОЗХОН TJ 1.0.${{ github.run_number }}" \
-            --notes "Файли APK-ро зер кунед ва насб намоед." --latest
+            --notes "Файли APK-ро зер кунед ва насб намоед." --prerelease
