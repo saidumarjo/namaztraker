@@ -39,6 +39,15 @@ jobs:
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           npm run check
 
+      # The Tajik translation comes unchanged from QuranEnc.com; without it the APK is not built.
+      - name: Translation
+        run: node tools/quran/translation.mjs
+
+      - name: Reciters check
+        continue-on-error: true
+        timeout-minutes: 6
+        run: node tools/quran/reciters.mjs
+
       - name: Build
         run: gradle assembleRelease -PversionCode=${{ github.run_number }}
 

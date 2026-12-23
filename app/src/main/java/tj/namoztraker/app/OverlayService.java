@@ -292,6 +292,7 @@ public class OverlayService extends Service {
                 mp.prepare();
                 mp.start();
                 player = mp;
+                PlayerService.cmd("pause");
                 adhanName = name == null ? "" : name;
                 adhanStopAt = System.currentTimeMillis() + (u.isEmpty() ? 60_000L : 6 * 60_000L);
                 keepAlive(c);

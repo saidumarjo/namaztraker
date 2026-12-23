@@ -8,3 +8,4 @@ node_modules/
 tools/qiroat/package-lock.json
 app/src/main/assets/qiroat/engine.js
 app/src/main/assets/qiroat/ort-wasm-simd-threaded.wasm
+app/src/main/assets/quran/tg.json

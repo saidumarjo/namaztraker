@@ -141,6 +141,9 @@ public class MainActivity extends Activity implements SensorEventListener {
         });
 
         web.addJavascriptInterface(new Bridge(), "NT");
+        PlayerService.listener = j -> runOnUiThread(() -> {
+            if (web != null) web.evaluateJavascript("window.ntPl&&window.ntPl(" + j + ")", null);
+        });
         web.loadUrl("https://" + HOST + "/assets/index.html");
 
         if (Build.VERSION.SDK_INT >= 33
@@ -248,9 +251,11 @@ public class MainActivity extends Activity implements SensorEventListener {
     private void handleGoIntent(Intent in) {
         if (in == null || !Notif.ACTION_GO.equals(in.getAction())) return;
         in.setAction(null);
-        if (!"read".equals(in.getStringExtra("go"))) return;
-        pendingGo = "read";
-        if (web != null) web.evaluateJavascript("(function(){if(window.ntRead){window.ntRead();return 1}return 0})()",
+        final String go = in.getStringExtra("go");
+        if (!"read".equals(go) && !"sura".equals(go)) return;
+        pendingGo = go;
+        final String f = "read".equals(go) ? "ntRead" : "ntSura";
+        if (web != null) web.evaluateJavascript("(function(){if(window." + f + "){window." + f + "();return 1}return 0})()",
                 v -> { if ("1".equals(v)) pendingGo = null; });
     }
 
@@ -353,11 +358,34 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @Override
     public void onBackPressed() {
-        web.evaluateJavascript("(function(){if(location.hash&&location.hash!=='#today'){location.hash='today';return 1}return 0})()",
+        web.evaluateJavascript("(function(){if(window.ntBack&&window.ntBack())return 1;if(location.hash&&location.hash!=='#today'){location.hash='today';return 1}return 0})()",
                 v -> { if (!"1".equals(v)) finish(); });
     }
 
+    @Override
+    protected void onDestroy() {
+        // the recitation itself goes on; only this screen stops listening to it
+        if (isFinishing()) PlayerService.listener = null;
+        super.onDestroy();
+    }
+
     private class Bridge {
+        /** Plays the Quran from the given ayah; the state comes back through window.ntPl. */
+        @JavascriptInterface
+        public void qPlay(String json) {
+            runOnUiThread(() -> PlayerService.play(getApplicationContext(), json));
+        }
+
+        @JavascriptInterface
+        public void qCmd(String what) {
+            PlayerService.cmd(what);
+        }
+
+        @JavascriptInterface
+        public String qState() {
+            return PlayerService.state();
+        }
+
         @JavascriptInterface
         public int versionCode() {
             return Updater.versionCode(MainActivity.this);
