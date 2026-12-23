@@ -882,6 +882,16 @@ details.pset>.pbody>.card{margin:0;background:none;border:0;box-shadow:none;padd
 .qr-stop{background:#E2725B!important;color:#2A0F07!important;border:0}
 .qr-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;text-align:center}.qr-sum div{padding:10px 4px;border-radius:14px;background:rgba(0,0,0,.2)}.qr-sum b{display:block;font-size:26px;line-height:1.1}.qr-sum span{font-size:12px;color:var(--muted)}
 .qr-er{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.qr-er b{font-size:15px}.qr-er p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}.qr-er .w{grid-row:1/3;grid-column:2;font-family:'Quran TJ','Amiri',serif;font-size:25px;line-height:1.7;direction:rtl;color:#FFB59A;align-self:center;max-width:42vw}.qr-er.t .w{color:#EBC66C}.qr-er.q .w{color:#CDBBF5}
+.tl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:9px}
+.tl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 6px;border-radius:18px;text-align:center;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line)}
+.tl .ti{margin:0}.tl b{font-size:12.5px;line-height:1.25;min-height:2.5em;display:grid;place-items:center;overflow-wrap:anywhere}.tl:active{background:rgba(147,212,92,.14)}
+.tl em{position:absolute;top:8px;right:8px;min-width:22px;padding:2px 6px;border-radius:999px;background:var(--warn);color:#2A0F07;font-style:normal;font-size:11.5px;font-weight:800;line-height:1.5}
+.dv-j{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.dv-j .chip{padding:8px 0 7px;border-radius:13px;text-align:center;font-size:15px;line-height:1.15}.dv-j small{display:block;font-size:10.5px;font-weight:600;opacity:.75;min-height:1.2em}
+.dv-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dv-n .chip{padding:11px 4px;border-radius:13px}
+.dv-h{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.dv-q{padding:18px 16px 20px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,rgba(230,188,94,.16),#101C18 65%);border:1px solid rgba(230,188,94,.45);text-align:center}
+.dv-q p{margin:0;direction:rtl;font-family:'Quran TJ','Amiri',serif;font-size:27px;line-height:2.1;color:#F4F1E6}.dv-q i{font-style:normal;color:#EBC66C;white-space:nowrap}.dv-q small{display:block;margin-top:8px;font-size:13px;color:var(--gold);font-weight:700}
+.dv-r{margin:0 0 12px;padding:14px;border-radius:18px;text-align:center;font-size:19px;font-weight:800;background:var(--warn-soft);color:#FFC3AE}.dv-r.ok{background:var(--ok-soft);color:var(--ok)}.dv-r small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--muted)}
 /* ---------- app update ---------- */
 .upd{margin:0 0 12px;padding:14px;border-radius:20px;background:linear-gradient(120deg,rgba(147,212,92,.24),var(--surface) 75%);border:1px solid rgba(147,212,92,.55)}
 .upd b{display:block;font-size:16px}.upd p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:rgba(242,247,244,.82);white-space:pre-line}.upd .row{margin-top:12px}.upd .btn{flex:1}.upd .btn.primary{flex:2}
@@ -1163,6 +1173,7 @@ body.reading .nav,body.reading .top{display:none}
 
   <!-- QAZA -->
   <section id="v-duty" hidden>
+    <a class="back" href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Бештар</a>
     <div class="daynav" style="margin-top:4px">
       <button class="iconbtn" id="dPrev" aria-label="Рӯзи гузашта"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
       <div class="lbl" id="dLbl">—</div>
@@ -1185,6 +1196,7 @@ body.reading .nav,body.reading .top{display:none}
   </section>
 
   <section id="v-qaza" hidden>
+    <a class="back" href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Бештар</a>
     <h2 class="sec" style="margin-top:4px">Намозҳои қазо</h2>
     <div class="card">
       <div class="qsum">
@@ -1236,6 +1248,7 @@ body.reading .nav,body.reading .top{display:none}
 
   <!-- TASBEH -->
   <section id="v-tasbeh" hidden>
+    <a class="back" href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Бештар</a>
     <h2 class="sec" style="margin-top:4px">Тасбеҳ <small class="num" id="tsToday"></small></h2>
     <div class="tsmode" id="tsMode" role="tablist" aria-label="Намуди тасбеҳ"><button type="button" role="tab" data-m="pp">Пас аз намоз</button><button type="button" role="tab" data-m="free">Тасбеҳи озод</button></div>
     <div id="tsPP">
@@ -1279,19 +1292,19 @@ body.reading .nav,body.reading .top{display:none}
   <!-- PREFS -->
   <section id="v-more" hidden>
     <h2 class="sec" style="margin-top:4px">Бештар</h2>
-    <div class="tiles">
-      <a class="tile wide comp-tile" href="#comp"><span class="ti" style="--c:#EBC66C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4v4h-4z"/></svg></span><b>Мусобиқа</b><small id="compTileSub">Бо 5–6 дӯст рақобат кунед</small></a>
-      <a class="tile wide" href="#qiroat"><span class="ti" style="--c:#EBC66C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/></svg></span><b>Санҷиши қироат</b><small>Сураро бихон, барнома хатоҳоро мегӯяд</small></a>
-      <a class="tile wide" href="#khatm"><span class="ti" style="--c:#7CC8F2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg></span><b>Хатми Қуръон</b><small id="ktTile">Челенҷ: варақҳо ба рӯзҳо тақсим мешаванд</small></a>
-      <a class="tile wide" href="#weather"><span class="ti" style="--c:#F6C95B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v1.500M3.500 8H2M4.600 4.600l1 1M12 5l-.8.9M5.300 9.500a3.200 3.200 0 1 1 5.600-2.700"/><path d="M8 20h9a4 4 0 0 0 .5-7.970A5.500 5.500 0 0 0 7 13.100 3.500 3.500 0 0 0 8 20z"/></svg></span><b>Обу ҳаво</b><small>Барф, борон, раъд ва туман дар экран</small></a>
-      <a class="tile" href="#hijri"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15.5 4.5a8 8 0 1 0 4 11.5 6.5 6.5 0 0 1-4-11.5z"/><path d="m18 5 .6 1.4L20 7l-1.4.6L18 9l-.6-1.4L16 7l1.4-.6z" fill="currentColor"/></svg></span><b>Тақвими ҳиҷрӣ</b><small>Рӯзҳои муборак</small></a>
-      <a class="tile" href="#month"><span class="ti" style="--c:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></svg></span><b>Ҷадвали моҳона</b><small>Вақти намоз барои моҳ</small></a>
-      <a class="tile" href="#qibla"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><b>Қибланамо</b><small>Самти Каъба</small></a>
-      <a class="tile" href="#asma"><span class="ti" style="--c:var(--ok)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14 8.5 20 9l-4.6 3.8L17 19l-5-3.2L7 19l1.6-6.2L4 9l6-.5z"/></svg></span><b>Асмо-ул-Ҳусно</b><small>99 номи Аллоҳ</small></a>
-      <a class="tile" id="mosqueLink" href="https://www.google.com/maps/search/mosque" target="_blank" rel="noopener"><span class="ti" style="--c:var(--late)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V11h16v9M2.5 20h19M12 4c-3 2-5 3.4-5 7h10c0-3.6-2-5-5-7zM12 2v2M10 20v-4a2 2 0 0 1 4 0v4"/></svg></span><b>Масҷиди наздик</b><small>Дар Google Maps</small></a>
-      <a class="tile" href="#stats"><span class="ti" style="--c:#93D45C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Омори моҳона</b><small>Тақвим ва таҳлил</small></a>
-      <a class="tile" href="#khushu"><span class="ti" style="--c:#7CC8F2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-2.6-7-5.6-7-9.2A3.8 3.8 0 0 1 12 9.6a3.8 3.8 0 0 1 7 2.2c0 3.6-3 6.6-7 9.2z"/><path d="M12 3v3M8.5 4.2l1 2M15.5 4.2l-1 2"/></svg></span><b>Хушуъ</b><small>Намоз бе шитоб</small></a>
-      <a class="tile wide" href="#prefs"><span class="ti" style="--c:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><b>Танзимот</b><small id="moreCity">Шаҳр, усули ҳисоб, огоҳӣ</small></a>
+    <div class="tl-grid">
+      <a class="tl" href="#duty"><span class="ti" style="--c:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg></span><b>Ӯҳдадорӣ</b></a>
+      <a class="tl" href="#tasbeh"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="7" cy="15" r="2"/><circle cx="7" cy="9" r="2"/></svg></span><b>Тасбеҳ</b></a>
+      <a class="tl" href="#qaza"><span class="ti" style="--c:var(--warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>Қазо</b><em class="num" id="qzTile" hidden></em></a>
+      <a class="tl" href="#qibla"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><b>Қибланамо</b></a>
+      <a class="tl" href="#month"><span class="ti" style="--c:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></svg></span><b>Ҷадвали моҳона</b></a>
+      <a class="tl" href="#hijri"><span class="ti" style="--c:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15.5 4.5a8 8 0 1 0 4 11.5 6.5 6.5 0 0 1-4-11.5z"/><path d="m18 5 .6 1.4L20 7l-1.4.6L18 9l-.6-1.4L16 7l1.4-.6z" fill="currentColor"/></svg></span><b>Тақвими ҳиҷрӣ</b></a>
+      <a class="tl" id="mosqueLink" href="https://www.google.com/maps/search/mosque" target="_blank" rel="noopener"><span class="ti" style="--c:var(--late)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V11h16v9M2.5 20h19M12 4c-3 2-5 3.4-5 7h10c0-3.6-2-5-5-7zM12 2v2M10 20v-4a2 2 0 0 1 4 0v4"/></svg></span><b>Масҷиди наздик</b></a>
+      <a class="tl" href="#asma"><span class="ti" style="--c:var(--ok)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14 8.5 20 9l-4.6 3.8L17 19l-5-3.2L7 19l1.6-6.2L4 9l6-.5z"/></svg></span><b>Асмо-ул-Ҳусно</b></a>
+      <a class="tl" href="#khushu"><span class="ti" style="--c:#7CC8F2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-2.6-7-5.6-7-9.2A3.8 3.8 0 0 1 12 9.6a3.8 3.8 0 0 1 7 2.2c0 3.6-3 6.6-7 9.2z"/><path d="M12 3v3M8.5 4.2l1 2M15.5 4.2l-1 2"/></svg></span><b>Хушуъ</b></a>
+      <a class="tl" href="#stats"><span class="ti" style="--c:#93D45C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Омори моҳона</b></a>
+      <a class="tl" href="#weather"><span class="ti" style="--c:#F6C95B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v1.500M3.500 8H2M4.600 4.600l1 1M12 5l-.8.9M5.300 9.500a3.200 3.200 0 1 1 5.600-2.700"/><path d="M8 20h9a4 4 0 0 0 .5-7.970A5.500 5.500 0 0 0 7 13.100 3.500 3.500 0 0 0 8 20z"/></svg></span><b>Обу ҳаво</b></a>
+      <a class="tl" href="#prefs"><span class="ti" style="--c:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><b>Танзимот</b></a>
     </div>
   </section>
 
@@ -1305,12 +1318,13 @@ body.reading .nav,body.reading .top{display:none}
   </section>
 
   <section id="v-khatm" hidden>
-    <a class="back" href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Бештар</a><h2 class="sec" style="margin-top:2px">Хатми Қуръон</h2>
+    <h2 class="sec" style="margin-top:4px">Хатми Қуръон</h2>
     <div id="ktBody"></div>
   </section>
 
   <section id="v-qiroat" hidden>
-    <a class="back" href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Бештар</a><h2 class="sec" style="margin-top:2px">Санҷиши қироат</h2>
+    <h2 class="sec" style="margin-top:4px">Санҷиши қироат</h2>
+    <div class="tsmode" id="qrTabs" role="tablist" aria-label="Намуди санҷиш"><button type="button" role="tab" data-qm="sura">Санҷиши сура</button><button type="button" role="tab" data-qm="dav">Давомашро бихон</button></div>
     <div id="qrBody"></div>
   </section>
 
@@ -1374,7 +1388,7 @@ body.reading .nav,body.reading .top{display:none}
   </section>
 
   <section id="v-comp" hidden>
-    <a class="back" href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Бештар</a><h2 class="sec" style="margin-top:2px">Мусобиқа <small id="cmpWeek">7 рӯзи охир</small></h2>
+    <h2 class="sec" style="margin-top:4px">Мусобиқа <small id="cmpWeek">7 рӯзи охир</small></h2>
     <div id="cmpDemo" class="card cmp-note" hidden></div>
 
     <div id="cmpJoin" hidden>
@@ -1539,10 +1553,10 @@ body.reading .nav,body.reading .top{display:none}
 </div>
 
 <nav class="nav" aria-label="Бахшҳо"><div class="in">
-  <a href="#duty" data-v="duty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>Ӯҳдадорӣ</a>
-  <a href="#tasbeh" data-v="tasbeh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="7" cy="15" r="2"/><circle cx="7" cy="9" r="2"/></svg>Тасбеҳ</a>
+  <a href="#khatm" data-v="khatm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg>Хатм</a>
+  <a href="#qiroat" data-v="qiroat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/></svg>Қироат</a>
   <a href="#today" data-v="today" class="center"><span class="cbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Имрӯз</a>
-  <a href="#qaza" data-v="qaza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Қазо</a>
+  <a href="#comp" data-v="comp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4v4h-4z"/></svg>Мусобиқа</a>
   <a href="#more" data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Бештар</a>
 </div></nav>
 <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div>
@@ -2008,7 +2022,7 @@ $('mPrev').onclick=()=>{const [y,m]=mAnchor.split('-').map(Number);mAnchor=new D
 $('mNext').onclick=()=>{const [y,m]=mAnchor.split('-').map(Number);mAnchor=new Date(Date.UTC(y,m,1)).toISOString().slice(0,10);renderMonth()};
 
 /* ---------- more ---------- */
-function renderMore(){const L=loc();$('moreCity').textContent=L.name+' · '+(S.asr===2?'Ҳанафӣ':'Шофеъӣ')+' · огоҳӣ';
+function renderMore(){const L=loc();
   $('mosqueLink').href='https://www.google.com/maps/search/mosque/@'+L.lat.toFixed(4)+','+L.lng.toFixed(4)+',14z'}
 
 /* ---------- asma ul-husna ---------- */
@@ -2300,7 +2314,7 @@ setTimeout(()=>{try{renderSleep()}catch(e){}},0);
 
 
 /* ---------- backup: export / import ---------- */
-const BK_KEYS=['settings','log','qaza','tasbeh','duty','first','firstTs','comp','fb','fast','khatm','wx'];
+const BK_KEYS=['settings','log','qaza','tasbeh','duty','first','firstTs','comp','fb','fast','khatm','wx','qrdav'];
 function bkCount(log){let d=0,n=0;for(const y in (log||{})){const o=log[y]||{};const c=Object.keys(o).length;if(c){d++;n+=c}}return{d,n}}
 function renderBackup(){const c=bkCount(LOG),q=QK.reduce((a,[k])=>a+(QZ[k]||0),0);
   $('bkStat').innerHTML='<div><b class="num">'+c.d+'</b><span>рӯз</span></div><div><b class="num">'+c.n+'</b><span>намози қайдшуда</span></div><div><b class="num">'+q+'</b><span>қазо</span></div>'}
@@ -2498,7 +2512,7 @@ function renderComp(offline){const live=compLive(),demo=!live;
   $('cmpUpd').textContent=live?(offline?'Интернет нест':(CMPC?hm(CMPC.at,loc().tz):'Навсозӣ')):'Намуна';
   const msg='Ассалому алейкум! Биё дар НАМОЗХОН TJ дар намоз мусобиқа кунем. Коди гурӯҳ: '+(live?CMP.code:'K7M2QX')+'\nБарномаро аз ин ҷо гир: https://github.com/saidumarjo/namaztraker/releases/latest';
   $('cmpShare').href='https://wa.me/?text='+encodeURIComponent(msg);
-  $('compTileSub').textContent=live&&CMP.code&&myR?'Ҷои шумо: '+myR+' аз '+list.length:'Бо 5–6 дӯст рақобат кунед'}
+  ($('compTileSub')||{}).textContent=live&&CMP.code&&myR?'Ҷои шумо: '+myR+' аз '+list.length:'Бо 5–6 дӯст рақобат кунед'}
 $('cmpList').addEventListener('click',e=>{const b=e.target.closest('[data-kick]');if(!b)return;const id=b.dataset.kick,n=b.dataset.kn;
   const row=b.closest('.cb-row');if(row.querySelector('.cb-ask'))return;
   const ask=document.createElement('div');ask.className='cb-ask';ask.innerHTML='<span><b></b>-ро аз гурӯҳ хориҷ кунед? Ӯ дигар ҳамроҳ шуда наметавонад.</span><button class="btn" type="button" data-k="no">Не</button><button class="btn danger" type="button" data-k="yes">Хориҷ</button>';
@@ -2541,7 +2555,7 @@ window.ntUrgent=function(key){try{const [y,k]=String(key).split('|');const nm=(k
 
 /* ---------- qaza ---------- */
 function renderQaza(){
-  const tot=QK.reduce((a,[k])=>a+QZ[k],0);$('qTotal').textContent=tot.toLocaleString('ru-RU');$('qPaid').textContent=QZ.paid.toLocaleString('ru-RU');
+  const tot=QK.reduce((a,[k])=>a+QZ[k],0);$('qTotal').textContent=tot.toLocaleString('ru-RU');$('qPaid').textContent=QZ.paid.toLocaleString('ru-RU');$('qzTile').hidden=!tot;$('qzTile').textContent=tot>999?'999+':tot;$('qzTile').parentNode.setAttribute('aria-label','Қазо'+(tot?', '+tot+' намоз монд':''));
   const all=tot+QZ.paid;$('qBar').style.width=(all?QZ.paid/all*100:0).toFixed(1)+'%';
   try{renderQPlan()}catch(e){}
   $('qlist').innerHTML=QK.map(([k,n,s])=>'<div class="qrow"><div class="nm">'+n+'<small>'+s+'</small></div><div class="stepper"><button data-q="'+k+'" data-a="-1" aria-label="Кам кардан">−</button><span class="v num">'+QZ[k].toLocaleString('ru-RU')+'</span><button data-q="'+k+'" data-a="1" aria-label="Зиёд кардан">+</button><button class="pay" data-q="'+k+'" data-a="pay"'+(QZ[k]?'':' disabled')+'>Адо</button></div></div>').join('');
@@ -2812,7 +2826,7 @@ function ktRemind(add,now,days){if(!KT||KT.rem===false||ktSum()>=KT.pages)return
     add(T.isha+75*MINm,'Хатми Қуръон · нормаи имрӯз монд!',r+' монд. '+where+'Агар нахонӣ, ин варақҳо ба рӯзҳои дигар илова мешаванд.','duty')}}
 function ktAdd(n){const y=prayerDay(),o=ktDay(y),v=Math.max(0,Math.min(o.left,o.done+n));if(v)KT.log[y]=v;else delete KT.log[y];
   if(o.done<o.q&&v>=o.q)toast(v>=o.left?'Хатми Қуръон муборак!':'Нормаи имрӯз тамом шуд. Офарин!');ktSave()}
-function ktHome(){const el=$('ktHome'),pd=prayerDay();const sub=$('ktTile');
+function ktHome(){const el=$('ktHome'),pd=prayerDay();const sub={};
   if(!KT){el.hidden=true;sub.textContent='Челенҷ: варақҳо ба рӯзҳо тақсим мешаванд';return}
   const all=ktSum(),fin=all>=KT.pages;sub.textContent=fin?'Хатм шуд, муборак!':ktV(all)+' аз '+ktV(KT.pages)+' варақ хонда шуд';
   if(fin){el.hidden=true;return}el.hidden=false;
@@ -2880,15 +2894,16 @@ const qrText=async()=>{if(QT)return;const r=await fetch('quran/text.json');if(!r
 async function qrLoad(){if(qrEng)return qrEng;const m=await import('./qiroat/engine.js'),ref=await fetch('qiroat/ref-v3.json').then(r=>{if(!r.ok)throw new Error('ref');return r.json()});QRF=ref.ayahs;
   qrEng=await m.createTilawa({tier:'lite',telemetry:false,reference:ref,wasmPaths:{wasm:new URL('qiroat/ort-wasm-simd-threaded.wasm',location.href).href},onProgress:p=>{if(p.stage==='model'&&!p.fromCache){qrPc=Math.round(p.fraction*100);const e=$('qrPc');if(e)e.textContent=qrPc+'%';const i=$('qrBar');if(i)i.style.width=qrPc+'%'}}});
   store.set('qrdl',1);try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}return qrEng}
-function qrOpen(){if(qrSt==='setup'||qrSt==='done')qrDraw()}
-function qrLeave(){if(qrSt==='rec'||qrSt==='load'||qrSt==='think'){qrRun++;clearTimeout(qrEndT);clearTimeout(qrWaitT);const m=qrMic,s=qrSes;qrMic=qrSes=null;qrSt='setup';if(m)m.stop().catch(()=>{}).then(()=>{try{s.dispose()}catch(e){}})}}
+function qrOpen(){if(qrSt==='setup'||qrSt==='done'||qrSt==='ask'||qrSt==='self')qrDraw()}
+$('qrTabs').onclick=e=>{const t=e.target.closest('[data-qm]');if(!t)return;dvBack();DV.mode=t.dataset.qm;dvSave();qrErr='';dvEndMsg='';qrSt='setup';qrDraw()};
+function qrLeave(){if(qrSt==='rec'||qrSt==='load'||qrSt==='think'){qrRun++;clearTimeout(qrEndT);clearTimeout(qrWaitT);const m=qrMic,s=qrSes;qrMic=qrSes=null;qrSt='setup';dvBack();if(m)m.stop().catch(()=>{}).then(()=>{try{s.dispose()}catch(e){}})}}
 async function qrStart(){const run=++qrRun;qrErr='';qrEv=new Map();qrRead=new Set();qrSt='load';qrPc=0;qrDraw();
   try{await qrText();const eng=await qrLoad();if(run!==qrRun)return;
     qrInit();const ses=qrSes=eng.startMemorization({surah:QR.s+1,fromAyah:QR.a,toAyah:QR.b},{pronunciation:!!QR.taj});
     ses.subscribe(e=>{if(run===qrRun)qrOn(e)});
     const mic=await eng.listen(ses,{onLevel:d=>{const i=$('qrLv');if(i)i.style.width=Math.max(0,Math.min(100,(d+60)*2))+'%'}});
     if(run!==qrRun){mic.stop().catch(()=>{});return}qrMic=mic;qrSt='rec';qrDraw()}
-  catch(e){if(run!==qrRun)return;qrSt='setup';qrErr=e&&e.reason==='denied'?'Иҷозати микрофон дода нашуд. Дар танзимоти телефон барои НАМОЗХОН TJ микрофонро иҷозат диҳед.':e&&e.name==='MicrophoneError'?'Микрофон кушода нашуд. Барномаи дигареро, ки онро истифода мебарад, пӯшед.':!QT||e&&e.stage||/fetch|network/i.test(String(e))?'Боргирӣ нашуд. Интернетро санҷед ва аз нав кӯшиш кунед.':'Санҷиш кушода нашуд: '+String(e&&e.message||e).slice(0,120);qrDraw()}}
+  catch(e){if(run!==qrRun)return;qrSt='setup';dvBack();qrErr=e&&e.reason==='denied'?'Иҷозати микрофон дода нашуд. Дар танзимоти телефон барои НАМОЗХОН TJ микрофонро иҷозат диҳед.':e&&e.name==='MicrophoneError'?'Микрофон кушода нашуд. Барномаи дигареро, ки онро истифода мебарад, пӯшед.':!QT||e&&e.stage||/fetch|network/i.test(String(e))?'Боргирӣ нашуд. Интернетро санҷед ва аз нав кӯшиш кунед.':'Санҷиш кушода нашуд: '+String(e&&e.message||e).slice(0,120);qrDraw()}}
 /* The text opens strictly in order. qrF: last word opened, qrRaw: last word heard, qrHold: first word still owed.
    A jump too fast to have been read waits for the checker; an omission the checker calls due stops the text there. */
 let qrK=[],qrIx={},qrF=-1,qrRaw=-1,qrT0=0,qrHold=-1,qrHid='',qrWait=0,qrWaitT=0,qrPass=new Set();
@@ -2934,22 +2949,59 @@ function qrSay(e){const c=e.errorClass,x=e.expected||'',y=e.observed||'',one=x.l
   if(c.startsWith('consonant'))return['Ҳарф нодуруст (махраҷ)',vs||'Ҳарф мисли ҳарфи наздикаш шунида шуд.',0];return['Хатои хониш','Ин калимаро аз нав бихонед.',0]}
 function qrFinds(st){const seen=new Set();return[...(qrEv?qrEv.values():[])].filter(e=>e.state===st&&e.location.surah===QR.s+1&&e.location.ayah>=QR.a&&e.location.ayah<=QR.b).sort((a,b)=>a.location.ayah-b.location.ayah||a.location.word-b.location.word).filter(e=>{const k=e.location.ayah+':'+e.location.word+e.errorClass+(e.expected||'')+(e.observed||'');if(seen.has(k))return false;seen.add(k);return true})}
 function qrHtml(marks){let h='';for(let a=QR.a;a<=QR.b;a++){h+=qrWords(QS[QR.s]+a-1).map((w,i)=>{const k=a+':'+(i+1);return'<w-d data-w="'+k+'" class="'+(marks?marks[k]||'':'')+'">'+escapeHTML(w)+'</w-d>'}).join(' ')+'\u00a0<i>\u06dd'+qNum(a)+'</i> '}return'<div class="qr-txt'+(!marks&&QR.hide?' hide':'')+'" id="qrTxt" lang="ar"><p>'+h+'</p></div>'}
+/* ---------- continue the ayah: a random ayah of the chosen juz, the reader goes on from the next one ---------- */
+let DV={mode:'sura',juz:[30],n:3,hard:false,st:{},weak:{},...store.get('qrdav',{})},dvQ=null,dvBak=null,dvRun={n:0,ok:0},dvLast=[],dvHelp=false,dvRes=null,dvName=false,dvEndMsg='';
+const DV_N=10,dvSave=()=>store.set('qrdav',DV),dvOn=()=>DV.mode==='dav',dvKey=v=>qrWords(v).join(' ');
+function dvBack(){if(dvBak){QR=dvBak;dvBak=null}}
+/* an ayah with n more after it in the same sura and juz, whose opening is found nowhere else in the Quran */
+function dvPick(){const c=[];for(const j of DV.juz){const a=QJ[j-1],z=j<30?QJ[j]:6236;for(let v=a;v+DV.n<z;v++){const q=qAt(v);if(q.a+DV.n<=qrLen(q.s))c.push(v)}}
+  const uniq=v=>{const w=qrWords(v);let k=DV.hard?Math.min(4,w.length):w.length;for(;k<=w.length;k++){const p=w.slice(0,k).join(' ');let m=0;for(let i=0;i<6236&&m<2;i++){const t=QT[i];if(t.startsWith(p)&&(t.length===p.length||t[p.length]===' ')&&(k<w.length||DV.hard||dvKey(i)===p))m++}if(m===1)return k}return 0};
+  const weak=c.filter(v=>DV.weak[v]&&!dvLast.includes(v));
+  for(let t=0;t<200&&c.length;t++){const pool=weak.length&&Math.random()<.35?weak:c,v=pool[Math.floor(Math.random()*pool.length)];if(dvLast.includes(v)&&t<120)continue;const k=uniq(v);if(!k)continue;dvLast=[v,...dvLast].slice(0,30);const q=qAt(v);return{v,k,s:q.s,a:q.a,j:spJuz(v)}}return null}
+async function dvAsk(){dvBack();dvRes=null;dvHelp=dvName=false;dvEndMsg='';qrErr='';try{await qrText()}catch(e){qrErr='Матни Қуръон кушода нашуд. Аз нав кӯшиш кунед.';qrSt='setup';qrDraw();return}
+  if(dvRun.n>=DV_N)dvRun={n:0,ok:0};dvQ=dvPick();if(!dvQ){qrErr='Барои ин интихоб оят ёфт нашуд. Шумораи оятҳоро кам кунед.';qrSt='setup'}else qrSt='ask';qrDraw();window.scrollTo(0,0)}
+function dvRange(){dvBak=dvBak||QR;QR={...dvBak,s:dvQ.s,a:dvQ.a+1,b:dvQ.a+DV.n,hide:true}}
+function dvMark(ok){if(!dvQ||dvRes)return;dvRes={ok};dvRun.n++;if(ok)dvRun.ok++;const t=DV.st[dvQ.j]||[0,0];DV.st[dvQ.j]=[t[0]+1,t[1]+(ok?1:0)];if(ok){if(DV.weak[dvQ.v]>1)DV.weak[dvQ.v]--;else delete DV.weak[dvQ.v]}else DV.weak[dvQ.v]=Math.min(3,(DV.weak[dvQ.v]||0)+1);dvSave()}
+const dvCard=()=>{const w=qrWords(dvQ.v),cut=dvQ.k<w.length;return'<div class="dv-q"><p lang="ar">'+escapeHTML(w.slice(0,dvQ.k).join(' '))+(cut?' …':'\u00a0<i>\u06dd'+(dvName||qrSt!=='ask'?qNum(dvQ.a):'')+'</i>')+'</p>'+(dvName||qrSt!=='ask'?'<small>Сураи '+QN[dvQ.s]+', ояти '+dvQ.a+'</small>':'')+'</div>'},
+  dvHead=()=>'<div class="dv-h num"><span>Савол '+Math.min(DV_N,dvRun.n+(dvRes?0:1))+' аз '+DV_N+' · ҷузъи '+dvQ.j+'</span><span>Дуруст: '+dvRun.ok+'</span></div>';
+function dvNext(){if(dvRun.n>=DV_N){dvBack();const o=dvRun.ok;dvEndMsg='<div class="dv-r'+(o>=7?' ok':'')+'">'+o+' аз '+DV_N+' дуруст<small>'+(o===DV_N?'Моша Аллоҳ, бе хато!':o>=7?'Хеле хуб! Ҷойҳои сустро такрор кунед.':'Инҳоро такрор кунед ва аз нав санҷед.')+'</small></div>';qrSt='setup';qrDraw();window.scrollTo(0,0)}else dvAsk()}
+const dvBtns=()=>'<div class="qr-two" style="margin-top:12px"><button type="button" class="btn" id="dvSet">Танзим</button><button type="button" class="btn primary" id="dvNx">'+(dvRun.n>=DV_N?'Натиҷа':'Саволи дигар')+'</button></div>';
+function dvBind(){$('dvSet').onclick=()=>{dvBack();dvRun={n:0,ok:0};qrSt='setup';qrDraw()};$('dvNx').onclick=dvNext}
+function dvDraw(b){
+  if(qrSt==='ask'){b.innerHTML='<div class="card">'+dvHead()+dvCard()+'<p style="margin:14px 0;text-align:center;font-weight:700">'+(DV.n===1?'Ояти баъдиро':DV.n+' ояти баъдиро')+' аз ёд бихонед</p>'+
+      (NATIVE?'<button type="button" class="btn primary" id="dvGo" style="width:100%;padding:15px;font-size:16px">Хонданро сар кардан</button>':'')+'<button type="button" class="btn'+(NATIVE?'':' primary')+'" id="dvSelf" style="width:100%;margin-top:9px;padding:13px">'+(NATIVE?'Бе микрофон: ҷавобро нишон деҳ':'Ҷавобро нишон деҳ')+'</button>'+
+      '<div class="qr-two" style="margin-top:9px"><button type="button" class="btn" id="dvNm"'+(dvName?' disabled':'')+'>Номи сура</button><button type="button" class="btn" id="dvSk">Ояти дигар</button></div></div><button type="button" class="cb-leave" id="dvX">Қатъ кардан</button>';
+    const g=$('dvGo');if(g)g.onclick=()=>{dvRange();qrStart()};$('dvSelf').onclick=()=>{dvRange();qrSt='self';qrDraw()};$('dvNm').onclick=()=>{dvName=true;qrDraw()};$('dvSk').onclick=dvAsk;$('dvX').onclick=()=>{dvRun={n:0,ok:0};qrSt='setup';qrDraw()};return}
+  if(qrSt==='self'){b.innerHTML='<div class="card">'+dvHead()+dvCard()+'</div>'+qrHtml({})+(dvRes?dvBtns():'<div class="qr-two" style="margin-top:12px"><button type="button" class="btn" id="dvNo">Хато кардам</button><button type="button" class="btn primary" id="dvYes">Дуруст хондам</button></div>');
+    if(dvRes)dvBind();else{$('dvNo').onclick=()=>{dvMark(false);dvNext()};$('dvYes').onclick=()=>{dvMark(true);dvNext()}}return}
+  const weak=Object.keys(DV.weak).filter(v=>DV.juz.includes(spJuz(+v))).length;
+  b.innerHTML=(qrErr?'<div class="confirm" style="margin:0 0 12px">'+escapeHTML(qrErr)+'</div>':'')+dvEndMsg+'<div class="card stack"><div><div class="kt-l">Кадом ҷузъҳоро аз ёд медонӣ?</div><div class="dv-j">'+[...Array(30).keys()].map(i=>{const j=i+1,t=DV.st[j];return'<button type="button" class="chip num" data-dj="'+j+'" aria-pressed="'+DV.juz.includes(j)+'">'+j+'<small>'+(t?Math.round(t[1]/t[0]*100)+'%':'')+'</small></button>'}).join('')+'</div></div>'+
+    '<div><div class="kt-l">Чанд оятро давом медиҳӣ?</div><div class="dv-n">'+[1,3,5].map(n=>'<button type="button" class="chip" data-dn="'+n+'" aria-pressed="'+(DV.n===n)+'">'+n+' оят</button>').join('')+'</div></div>'+
+    '<label class="switch"><span><b>Душвор</b><br><span class="note">Танҳо чанд калимаи аввали оят нишон дода мешавад</span></span><input type="checkbox" id="dvH"'+(DV.hard?' checked':'')+'></label>'+
+    (weak?'<p class="note" style="margin:0">Дар ин ҷузъҳо '+weak+' ҷойи суст ҳаст, онҳо бештар пурсида мешаванд.</p>':'')+'<button type="button" class="btn primary" id="dvStart" style="padding:15px;font-size:16px">Сар кардан · '+DV_N+' савол</button></div>'+
+    (NATIVE?QRN:'<p class="note" style="margin-top:12px">Дар версияи веб микрофон кор намекунад: давомашро аз ёд хонед, баъд ҷавобро кушода, худатон баҳо диҳед. Дар APK барнома худаш гӯш карда месанҷад.</p>');
+  b.querySelectorAll('[data-dj]').forEach(x=>x.onclick=()=>{const j=+x.dataset.dj;DV.juz=DV.juz.includes(j)?DV.juz.length>1?DV.juz.filter(y=>y!==j):DV.juz:[...DV.juz,j].sort((p,q)=>p-q);dvSave();qrDraw()});
+  b.querySelectorAll('[data-dn]').forEach(x=>x.onclick=()=>{DV.n=+x.dataset.dn;dvSave();qrDraw()});$('dvH').onchange=e=>{DV.hard=e.target.checked;dvSave()};$('dvStart').onclick=()=>{dvRun={n:0,ok:0};dvAsk()}}
 function qrDraw(){const b=$('qrBody'),n=qrLen(QR.s);if($('v-qiroat').hidden)return;
+  const busy=qrSt==='rec'||qrSt==='load'||qrSt==='think'||qrSt==='ask'||qrSt==='self';$('qrTabs').hidden=busy;$('qrTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.qm===DV.mode)));
+  if(dvOn()&&(qrSt==='setup'||qrSt==='ask'||qrSt==='self')){dvDraw(b);return}
   if(!NATIVE){b.innerHTML='<div class="card"><p style="margin:0">Ин бахш микрофон лозим дорад ва танҳо дар APK кор мекунад. Дар версияи веб онро кушодан намешавад.</p></div>';return}
   if(qrSt==='load'){b.innerHTML='<div class="card" style="text-align:center"><b>'+(store.get('qrdl',0)?'Омода мешавад…':'Бори аввал: боргирӣ мешавад <span class="num" id="qrPc">'+qrPc+'%</span>')+'</b><div class="prog"><i id="qrBar" style="width:'+qrPc+'%"></i></div><p class="note" style="margin:10px 0 0">'+(store.get('qrdl',0)?'Якчанд сония.':'Тақрибан 27 МБ, танҳо як бор. Баъд бе интернет кор мекунад.')+'</p></div>';return}
-  if(qrSt==='rec'||qrSt==='think'){b.innerHTML='<div class="card" style="position:sticky;top:8px;z-index:3;background:#1A2F27"><b>'+(qrSt==='rec'?'Бихонед, гӯш мекунам':'Санҷида мешавад…')+'</b><div class="qr-lv"><i id="qrLv"></i></div>'+(qrSt==='rec'?'<div id="qrBan" role="alert" hidden><b id="qrBanT"></b><div class="qr-two"><button type="button" class="btn" id="qrHint">Калимаро нишон деҳ</button><button type="button" class="btn" id="qrPassB">Гузаштан</button></div></div><button type="button" class="btn qr-stop" id="qrStop" style="width:100%;padding:14px;font-weight:800">Тамом кардан</button>':'<p class="note" style="margin:0">Лаҳзае сабр кунед.</p>')+'</div>'+qrHtml();
+  if(qrSt==='rec'||qrSt==='think'){b.innerHTML='<div class="card" style="position:sticky;top:8px;z-index:3;background:#1A2F27"><b>'+(qrSt==='rec'?'Бихонед, гӯш мекунам':'Санҷида мешавад…')+'</b><div class="qr-lv"><i id="qrLv"></i></div>'+(qrSt==='rec'?'<div id="qrBan" role="alert" hidden><b id="qrBanT"></b><div class="qr-two"><button type="button" class="btn" id="qrHint">Калимаро нишон деҳ</button><button type="button" class="btn" id="qrPassB">Гузаштан</button></div></div><button type="button" class="btn qr-stop" id="qrStop" style="width:100%;padding:14px;font-weight:800">Тамом кардан</button>':'<p class="note" style="margin:0">Лаҳзае сабр кунед.</p>')+'</div>'+(dvBak?'<div style="margin-top:12px">'+dvCard()+'</div>':'')+qrHtml();
     if(qrRead)qrRead.forEach(k=>{const e=document.querySelector('#qrTxt [data-w="'+k+'"]');if(e)e.classList.add('rd')});const x=$('qrStop');if(x)x.onclick=qrStop;
-    if($('qrHint')){$('qrHint').onclick=()=>{const e=document.querySelector('#qrTxt .owe');if(e)e.classList.add('hint')};$('qrPassB').onclick=()=>{const id=qrHid,i=qrHold;qrEv.forEach(e=>{if(qrIs(e)&&qrIx[e.location.ayah+':'+e.location.word]===i)qrPass.add(e.id)});qrPass.add(id);qrGo();const o=qrOwed(qrRaw);if(o)qrStopAt(o);else{qrTo(Math.max(qrRaw,i));qrEndSoon()}};qrBan()}return}
+    if($('qrHint')){$('qrHint').onclick=()=>{const e=document.querySelector('#qrTxt .owe');if(e)e.classList.add('hint');dvHelp=true};$('qrPassB').onclick=()=>{const id=qrHid,i=qrHold;qrEv.forEach(e=>{if(qrIs(e)&&qrIx[e.location.ayah+':'+e.location.word]===i)qrPass.add(e.id)});qrPass.add(id);qrGo();const o=qrOwed(qrRaw);if(o)qrStopAt(o);else{qrTo(Math.max(qrRaw,i));qrEndSoon()}};qrBan()}return}
   if(qrSt==='done'){const er0=qrFinds('confirmed'),sk=er0.filter(e=>e.errorClass==='skipped_passage'),skw=new Set(sk.flatMap(qrSkip)),inSk=e=>e.errorClass!=='skipped_passage'&&skw.has(e.location.ayah+':'+e.location.word),
       /* qalqalah is the weakest check: on master reciters it still raises doubts, so it is never given as a sure mistake */
       er=er0.filter(e=>!inSk(e)&&e.errorClass!=='qalqalah'),un=[...er0.filter(e=>!inSk(e)&&e.errorClass==='qalqalah'),...qrFinds('uncertain').filter(e=>!inSk(e))],mk={},all=[];for(let a=QR.a;a<=QR.b;a++)qrWords(QS[QR.s]+a-1).forEach((w,i)=>all.push(a+':'+(i+1)));
     const set=(k,c)=>{if(!mk[k]||mk[k]>c)mk[k]=c};skw.forEach(k=>set(k,'e1'));er.forEach(e=>set(e.location.ayah+':'+e.location.word,qrSay(e)[2]?'e2':'e1'));un.forEach(e=>set(e.location.ayah+':'+e.location.word,'e3'));
     const w1=er.filter(e=>!qrSay(e)[2]),w2=er.filter(e=>qrSay(e)[2]),last=all.reduce((m,k,i)=>qrRead.has(k)?i:m,-1),row=(e,c)=>{const t=qrSay(e),l=e.location,ws=qrWords(QS[QR.s]+l.ayah-1);return'<div class="qr-er '+c+'"><b>Ояти '+l.ayah+', калимаи '+l.word+' · '+t[0]+'</b><p>'+t[1]+'</p><span class="w" lang="ar">'+escapeHTML(ws[l.word-1]||'')+'</span></div>'};
+    if(dvBak&&last>=0)dvMark(last===all.length-1&&!w1.length&&!dvHelp);
     const noTaj=QR.taj&&qrEng&&!(qrEng.model&&qrEng.model.wordVerifier);
     b.innerHTML=last<0?'<div class="card"><b>Қироат шинохта нашуд</b><p class="note" style="margin:6px 0 0">Телефонро наздиктар гиред, дар ҷои ором бихонед ва санҷед, ки ҳамин сураро интихоб кардаед.</p></div>':
       '<div class="card"><div class="qr-sum"><div><b class="num" style="color:var(--ok)">'+Math.round((last+1)/all.length*100)+'%</b><span>то ояти '+all[last].split(':')[0]+'</span></div><div><b class="num" style="color:#FF9C80">'+w1.length+'</b><span>калима ва ҳарф</span></div><div><b class="num" style="color:#EBC66C">'+w2.length+'</b><span>таҷвид, эҳтимолӣ</span></div></div>'+
       (w1.length?'<b>'+[...new Set(w1.map(e=>e.location.ayah))].map((a,i)=>(i?', ':'Хато дар ояти ')+a).join('')+'</b>':'<b style="color:var(--ok)">Хатои равшан ёфт нашуд. Моша Аллоҳ!</b>')+(noTaj?'<p class="note" style="margin:6px 0 0">Ин дафъа таҷвид санҷида нашуд: файли он боргирӣ нашудааст. Бо интернет аз нав кӯшиш кунед.</p>':'')+
       w1.map(e=>row(e,'')).join('')+(w2.length?'<p class="note" style="margin:14px 0 6px"><b style="color:#EBC66C">Таҷвид: шояд хато бошад.</b> Ин ҷойҳоро бо диққат аз нав бихонед ё аз устод пурсед.</p>'+w2.map(e=>row(e,'t')).join(''):'')+(un.length?'<details style="margin-top:12px"><summary>Ҷойҳои шубҳанок: '+un.length+'</summary><p class="note">Барнома дар инҷо боварӣ надорад. Ин калимаҳоро аз нав, равшантар бихонед.</p>'+un.map(e=>row(e,'q')).join('')+'</details>':'')+'</div>'+qrHtml(mk);
+    if(dvBak){b.innerHTML=(dvRes?'<div class="dv-r'+(dvRes.ok?' ok':'')+'">'+(dvRes.ok?'Дуруст! Моша Аллоҳ':last<all.length-1?'То охир хонда нашуд':dvHelp&&!w1.length?'Бо ёрии барнома хонда шуд':'Хато ҳаст')+'<small>Савол '+dvRun.n+' аз '+DV_N+' · дуруст '+dvRun.ok+'</small></div>':'')+b.innerHTML+(dvRes?dvBtns():'<div class="qr-two" style="margin-top:12px"><button type="button" class="btn" id="dvSet">Танзим</button><button type="button" class="btn primary" id="dvNx">Аз нав хондан</button></div>');dvBind();if(!dvRes)$('dvNx').onclick=qrStart;return}
     b.innerHTML+='<div class="qr-two" style="margin-top:12px"><button type="button" class="btn" id="qrNew">Сураи дигар</button><button type="button" class="btn primary" id="qrAgain">Аз нав хондан</button></div>'+QRN;
     $('qrNew').onclick=()=>{qrSt='setup';qrDraw()};$('qrAgain').onclick=qrStart;return}
   b.innerHTML=(qrErr?'<div class="confirm" style="margin:0 0 12px">'+escapeHTML(qrErr)+'</div>':'')+'<div class="card stack"><button type="button" class="sp-btn" id="qrS" aria-haspopup="dialog"><span class="sp-no">'+(QR.s+1)+'</span><span class="sp-nm"><b>Сураи '+QN[QR.s]+'</b><small class="num">'+spInfo(QR.s)+'</small></span><span class="sp-ar" lang="ar">'+QA[QR.s]+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+
@@ -3198,10 +3250,10 @@ function chime(vol){try{AC=AC||new (window.AudioContext||window.webkitAudioConte
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,2600)}
 
 /* ---------- routing ---------- */
-const VIEWS=['today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats','khatm','read','weather','qiroat'];const UNDER_MORE=['hijri','month','asma','prefs','qibla','khushu','comp','stats','khatm','read','weather','qiroat'];
+const VIEWS=['today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats','khatm','read','weather','qiroat'];const UNDER_MORE=['duty','qaza','tasbeh','hijri','month','asma','prefs','qibla','khushu','stats','weather'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
   VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
-  const nv=UNDER_MORE.includes(v)?'more':v;document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const nv=UNDER_MORE.includes(v)?'more':v==='read'?'khatm':v;document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();document.body.classList.toggle('reading',v==='read');try{if(NATIVE&&NATIVE.keepOn)NATIVE.keepOn(v==='read'||v==='qiroat')}catch(e){}if(v==='read')rdOpen();if(v==='weather'){renderWx();wxLoad()}if(v==='qiroat')qrOpen();else{spClose();qrLeave()}slClose();wxAuto();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
