@@ -3,7 +3,7 @@ import { hb, HarfBuzzBuffer, HarfBuzzFont, getWidth } from "./hb";
 import { analyzeLineForJust, justifyLine, SpaceType } from "./just_old";
 import { NewMadinahQuranTextService as Q } from "./qt_old";
 import { TajweedService } from "./tj_old";
-const font = new HarfBuzzFont(import.meta.dir + "/oldmadina.otf"), T = new TajweedService(), W = +(process.env.W || 17200), sp = getWidth(" ", font, 1000, null);
+const font = new HarfBuzzFont(import.meta.dir + "/oldmadina.otf"), T = new TajweedService(), W = +(process.env.W || 18200), sp = getWidth(" ", font, 1000, null);
 const CL = ["", "green", "tafkim", "lgray", "lkalkala", "red1", "red2", "red3", "red4"];
 const pages: any[] = [], used = new Set<number>(); let nat: number[] = [], squeeze: any[] = [], n = 0;
 const only = process.argv[2] ? process.argv[2].split(",").map(Number) : null;

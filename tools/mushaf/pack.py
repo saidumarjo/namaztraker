@@ -11,7 +11,9 @@ for L in P:
         px=0;n=0;segs=[];cur=None;t=l['t'];text=l['text']
         for g in l['g']:
             gid,x,y,c,cl,x0,x1=g
-            if gid<0: continue
+            if gid<0: # a space, kept as colour 15 so that words can be moved to new lines: its right edge and width
+                if t==0: r=round(x0);buf+=struct.pack('<Hhh',15<<12,r-px,round(x0-x1));px=r;n+=1
+                continue
             if t==0:
                 if cur is None: cur=[v,x0,x1]
                 cur[2]=x1
@@ -38,7 +40,7 @@ for g in order:
     d=G[g]
     if g in aya: d=''.join(x+'Z' for x in [x for x in d.split('Z') if x][4:])
     paths.append(d.replace('M0 0Z',''))
-o={'v':1,'src':'DigitalKhatt Old Madina (OFL 1.1), page text and line rules: DigitalKhatt (MIT)','w':17200,'g':paths,'p':pages}
+o={'v':1,'src':'DigitalKhatt Old Madina (OFL 1.1), page text and line rules: DigitalKhatt (MIT)','w':18200,'g':paths,'p':pages}
 s=json.dumps(o,separators=(',',':'));open('mushaf.json','w').write(s)
 print('used',len(order),'aya',len(aya),'json',len(s),'deflated',len(zlib.compress(s.encode(),9)),'raw',len(raw))
 sj=sum(1 for p in pages for l in p[0] if len(l)>6);print('sajda lines',sj)
