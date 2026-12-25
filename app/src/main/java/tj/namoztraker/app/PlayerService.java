@@ -60,6 +60,11 @@ public class PlayerService extends Service {
     private static volatile PlayerService me;
     private static volatile String last = "{\"on\":false}";
 
+    static boolean playing() {
+        final PlayerService p = me;
+        return p != null && p.active && p.want;
+    }
+
     static String state() {
         return last;
     }
@@ -596,9 +601,14 @@ public class PlayerService extends Service {
     }
 
     private void tell() {
+        int pos = 0, dur = 0;
+        if (mp != null && ready) {
+            pos = mp.getCurrentPosition();
+            dur = Math.max(0, mp.getDuration());
+        }
         try {
             last = new JSONObject().put("on", active).put("pl", want).put("ld", loading && want).put("s", s)
-                    .put("a", a).put("rk", rk).put("err", err).toString();
+                    .put("a", a).put("rk", rk).put("err", err).put("p", pos).put("d", dur).toString();
         } catch (Exception ignored) { }
         Listener l = listener;
         if (l != null) l.on(last);

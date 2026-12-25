@@ -11,5 +11,6 @@ public class BootReceiver extends BroadcastReceiver {
         Widgets.updateAll(c);
         Block.scheduleSleep(c);
         Hadith.schedule(c);
+        Salavot.schedule(c);
     }
 }

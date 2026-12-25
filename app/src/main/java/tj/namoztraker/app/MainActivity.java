@@ -35,6 +35,10 @@ public class MainActivity extends Activity implements SensorEventListener {
     private static final int REQ_FILE = 13;
     private static final int REQ_AUDIO = 14;
     private static final int REQ_MIC = 15;
+    private static final int REQ_SALAVOT = 16;
+    private static final int REQ_VOICE = 17;
+    private Voice voice;
+    private String listenLang = "";
     private android.webkit.PermissionRequest micRequest;
     private android.webkit.ValueCallback<Uri[]> fileCallback;
 
@@ -141,6 +145,12 @@ public class MainActivity extends Activity implements SensorEventListener {
         });
 
         web.addJavascriptInterface(new Bridge(), "NT");
+        voice = new Voice(this, (f, j) -> runOnUiThread(() -> {
+            if (web != null) web.evaluateJavascript("window." + f + "&&window." + f + "(" + j + ")", null);
+        }));
+        Salavot.changed = () -> runOnUiThread(() -> {
+            if (web != null) web.evaluateJavascript("window.ntSalavot&&window.ntSalavot()", null);
+        });
         PlayerService.listener = j -> runOnUiThread(() -> {
             if (web != null) web.evaluateJavascript("window.ntPl&&window.ntPl(" + j + ")", null);
         });
@@ -171,6 +181,9 @@ public class MainActivity extends Activity implements SensorEventListener {
             geoCallback.invoke(geoOrigin, hasLocation(), false);
             geoCallback = null;
         }
+        if (requestCode == REQ_VOICE && voice != null) {
+            if (hasMic()) voice.listen(listenLang); else voice.error("perm");
+        }
         if (requestCode == REQ_MIC && micRequest != null) {
             if (hasMic()) grantMic(micRequest); else micRequest.deny();
             micRequest = null;
@@ -188,6 +201,11 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_SALAVOT) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null)
+                Salavot.setFile(this, data.getData(), fileName(data.getData(), "овоз"));
+            return;
+        }
         if (requestCode == REQ_AUDIO) {
             if (resultCode == RESULT_OK && data != null && data.getData() != null) {
                 Uri u = data.getData();
@@ -365,11 +383,77 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     protected void onDestroy() {
         // the recitation itself goes on; only this screen stops listening to it
-        if (isFinishing()) PlayerService.listener = null;
+        if (isFinishing()) {
+            PlayerService.listener = null;
+            Salavot.changed = null;
+        }
+        if (voice != null) voice.close();
         super.onDestroy();
     }
 
+    private String fileName(Uri u, String or) {
+        try (android.database.Cursor cur = getContentResolver().query(u, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (cur != null && cur.moveToFirst() && cur.getString(0) != null) return cur.getString(0);
+        } catch (Exception ignored) { }
+        return or;
+    }
+
     private class Bridge {
+        /** Listens to a few words for the search in the Quran; the answer comes through window.ntVoice. */
+        @JavascriptInterface
+        public void listen(String lang) {
+            runOnUiThread(() -> {
+                listenLang = lang == null ? "" : lang;
+                if (hasMic()) voice.listen(listenLang);
+                else requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_VOICE);
+            });
+        }
+
+        @JavascriptInterface
+        public void listenStop() {
+            runOnUiThread(() -> voice.stopListening());
+        }
+
+        /** Reads a translation aloud; the end comes through window.ntSay. */
+        @JavascriptInterface
+        public void say(String text) {
+            runOnUiThread(() -> voice.say(text == null ? "" : text));
+        }
+
+        @JavascriptInterface
+        public void sayStop() {
+            runOnUiThread(() -> voice.stopSaying());
+        }
+
+        @JavascriptInterface
+        public void setSalavot(String json) {
+            Salavot.save(getApplicationContext(), json);
+        }
+
+        @JavascriptInterface
+        public String salavotInfo() {
+            return Salavot.info(getApplicationContext());
+        }
+
+        @JavascriptInterface
+        public void testSalavot() {
+            Salavot.play(getApplicationContext(), null);
+        }
+
+        @JavascriptInterface
+        public void pickSalavot() {
+            runOnUiThread(() -> {
+                try {
+                    startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*"), REQ_SALAVOT);
+                } catch (Exception ignored) { }
+            });
+        }
+
+        @JavascriptInterface
+        public void clearSalavot() {
+            Salavot.clearFile(getApplicationContext());
+        }
+
         /** Plays the Quran from the given ayah; the state comes back through window.ntPl. */
         @JavascriptInterface
         public void qPlay(String json) {

@@ -61,6 +61,10 @@ public class AlarmReceiver extends BroadcastReceiver {
             Hadith.fire(c);
             return;
         }
+        if (Salavot.ACTION.equals(in.getAction())) {
+            Salavot.fire(c, goAsync());
+            return;
+        }
         if (Notif.ACTION_STOP_ADHAN.equals(in.getAction())) {
             long to = in.getLongExtra("timeout", 0L);
             if (to > 0 && System.currentTimeMillis() >= to - 2000L) return;
