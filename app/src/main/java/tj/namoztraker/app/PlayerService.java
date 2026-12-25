@@ -65,8 +65,24 @@ public class PlayerService extends Service {
         return p != null && p.active && p.want;
     }
 
+    /** The player is on the screen or in the notifications, playing or paused. */
+    static boolean isOpen() {
+        final PlayerService p = me;
+        return p != null && p.active;
+    }
+
     static String state() {
         return last;
+    }
+
+    private static float vol = 1f;
+
+    /** Loudness of the recitation alone, 0..1; main thread only. */
+    static void volume(float v) {
+        if (Math.abs(v - vol) < .001f) return;
+        vol = v;
+        final PlayerService p = me;
+        if (p != null && p.mp != null) p.mp.setVolume(v, v);
     }
 
     /** Starts a sura; only addresses of the two known sources are accepted. */
@@ -116,7 +132,10 @@ public class PlayerService extends Service {
             pause(false);
         }
     };
-    private final Runnable idle = this::quit;
+    private final Runnable idle = () -> {
+        Ambient.hush();
+        quit();
+    };
     private final Runnable follow = new Runnable() {
         @Override
         public void run() {
@@ -325,6 +344,7 @@ public class PlayerService extends Service {
         try {
             mp = new MediaPlayer();
             mp.setAudioAttributes(attrs());
+            mp.setVolume(vol, vol);
             mp.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
             mp.setOnPreparedListener(p -> {
                 if (g != gen) return;
@@ -612,6 +632,7 @@ public class PlayerService extends Service {
         } catch (Exception ignored) { }
         Listener l = listener;
         if (l != null) l.on(last);
+        Ambient.poke();
     }
 
     private Notification.Action act(int icon, String label, String c, int code) {

@@ -345,6 +345,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         super.onResume();
         checkLock();
         web.onResume();
+        Ambient.visible(true);
         if (rotation != null) sensors.registerListener(this, rotation, SensorManager.SENSOR_DELAY_UI);
         web.evaluateJavascript("window.dispatchEvent&&window.dispatchEvent(new Event('focus'))", null);
     }
@@ -353,6 +354,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     protected void onPause() {
         if (sensors != null) sensors.unregisterListener(this);
         web.onPause();
+        Ambient.visible(false);
         super.onPause();
     }
 
@@ -452,6 +454,12 @@ public class MainActivity extends Activity implements SensorEventListener {
         @JavascriptInterface
         public void clearSalavot() {
             Salavot.clearFile(getApplicationContext());
+        }
+
+        /** The sound under the recitation, both volumes and the sleep timer. */
+        @JavascriptInterface
+        public void amb(String json) {
+            Ambient.apply(getApplicationContext(), json);
         }
 
         /** Plays the Quran from the given ayah; the state comes back through window.ntPl. */
