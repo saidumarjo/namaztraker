@@ -8,7 +8,7 @@ for p,L in enumerate(P):
     for li,l in enumerate(L):
         t=l['text']
         if l['t']==1: snames.append((p+1,t));continue
-        if l['t']==2: continue
+        if l['t']==2 and '\u06dd' not in t: continue
         parts=re.split(r'(\u06dd[\u0660-\u0669]+)',t)
         for x in parts:
             if re.match(r'\u06dd',x):

@@ -12,7 +12,9 @@ for (let p = 0; p < 604; p++) {
   const tj = T.applyTajweedByPage(Q, p), lines: any[] = [];
   Q.quranText[p].forEach((text, l) => {
     const info = Q.getLineInfo(p, l), an = analyzeLineForJust(Q, p, l); let feats: any[] = an.features ? [...an.features] : [], simple = sp, aya = sp, xs = 1, type = info.lineType;
-    if (type === 2 && p < 2) type = 0;
+    // the basmala always has a line of its own; on page 1 it is also the first ayah
+    if (p === 0 && l === 1) type = 2;
+    if (type === 2) feats = [];
     if (type === 0) {
       const r = justifyLine(an, font, 1000 / (W * info.lineWidthRatio), sp, 2 as any); xs = info.lineWidthRatio < 1 ? Math.max(r.xScale, .97) : r.xScale; simple = r.simpleSpacing; aya = r.ayaSpacing; nat.push(getWidth(text, font, 1000, an.features) / (W * info.lineWidthRatio)); if (xs < .9) squeeze.push([p + 1, l + 1, +xs.toFixed(3)]);
       for (const [i, fs] of r.fontFeatures) for (const f of fs) feats.push({ tag: f.name, value: f.value, start: i, end: i + 1 });

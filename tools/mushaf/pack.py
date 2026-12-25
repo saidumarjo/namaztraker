@@ -14,7 +14,7 @@ for L in P:
             if gid<0: # a space, kept as colour 15 so that words can be moved to new lines: its right edge and width
                 if t==0: r=round(x0);buf+=struct.pack('<Hhh',15<<12,r-px,round(x0-x1));px=r;n+=1
                 continue
-            if t==0:
+            if t==0 or t==2 and '\u06dd' in text: # the basmala of al-Fatiha is an ayah too
                 if cur is None: cur=[v,x0,x1]
                 cur[2]=x1
                 if text[cl]=='\u06dd': aya.add(gid);c=9;segs.append(cur);cur=None;v+=1
@@ -30,7 +30,7 @@ for L in P:
         e=[t,n,round(l['xs']*1000),round(l['w']),round(l['r']*1000)]
         if t==1: e.append(su);su+=1
         elif t==0: e.append([[a,round(b),round(c)] for a,b,c in segs])
-        else: e.append(0)
+        else: e.append([[a,round(b),round(c)] for a,b,c in segs] if segs else 0)
         if sj: e.append(sj)
         lines.append(e)
     raw+=bytes(buf);pages.append([lines,base64.b64encode(bytes(buf)).decode()])
