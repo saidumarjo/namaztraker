@@ -61,6 +61,27 @@ for (const [name, [s, a, z], play, want] of cases) {
   if (!ok) bad++;
   lines.push(`| ${name} | ${ok ? "OK" : "DIFFERENT"} | ${r.f.map((e) => e.map((v) => String(v ?? "").replaceAll("|", "/")).join(" ")).join("; ") || "nothing"} | ${r.x.toFixed(2)}x |`);
 }
+// Finding the place by reciting, with no passage given: [name, clip, from second, to second, the ayah it must find]
+const places = [
+  ["Whole ayah 18:10, Husary", [R1, 18, 10]], ["Whole ayah 67:1, Minshawi", [R2, 67, 1]], ["Whole ayah 112:1, Husary", [R1, 112, 1]],
+  ["Whole ayah 3:26, Minshawi", [R2, 3, 26]], ["Said 31 times, 55:13, Husary", [R1, 55, 13]], ["Whole ayah 94:5, Minshawi", [R2, 94, 5]],
+  ["2:255, first 4 s, Husary", [R1, 2, 255], 0, 4], ["2:255, seconds 12-18, Husary", [R1, 2, 255], 12, 18], ["2:255, seconds 20-25, Minshawi", [R2, 2, 255], 20, 25],
+  ["24:35, seconds 10-15, Minshawi", [R2, 24, 35], 10, 15], ["12:4, first 3 s, Husary", [R1, 12, 4], 0, 3], ["2:153, last 5 s, Husary", [R1, 2, 153], -5],
+];
+lines.push("", "## Ҷустуҷӯ бо хондан", "", "| Case | Result | Page opens after | Places at the end |", "|---|---|---|---|");
+for (const [name, c, from = 0, to] of places) {
+  const all = await clip(...c), sec = 16000 * 4, start = from < 0 ? Math.max(0, all.length + from * sec) : from * sec,
+    pcm = Buffer.concat([Buffer.alloc(sec * 0.4), all.subarray(start - (start % 4), to ? to * sec : undefined), Buffer.alloc(sec * 1.2)]);
+  const r = await p.evaluate(async (b64) => {
+    const u = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), x = new Float32Array(u.buffer), ses = window.T.startFreeRecitation();
+    let at = 0, lock = null, last = null; ses.subscribe((e) => { if (e.type !== "position") return; last = e; if (e.state === "locked" && !lock) lock = { t: at / 16000, w: e.observed[0].word }; });
+    for (let i = 0; i < x.length; i += 3200) { at = i + 3200; await ses.pushAudio(x.subarray(i, i + 3200), 16000); } await ses.end(); ses.dispose();
+    return { lock, state: last?.state, n: last?.observed.length ?? 0, ob: (last?.observed ?? []).map((o) => [o.word.surah, o.word.ayah]) };
+  }, pcm.toString("base64"));
+  const is = (s, a) => s === c[1] && a === c[2], ok = r.lock ? is(r.lock.w.surah, r.lock.w.ayah) : r.ob.some(([s, a]) => is(s, a));
+  if (!ok) bad++;
+  lines.push(`| ${name} | ${ok ? "OK" : "DIFFERENT"} | ${r.lock ? `${r.lock.t.toFixed(1)} s, ${r.lock.w.surah}:${r.lock.w.ayah}` : "list"} | ${r.state} ${r.n}: ${r.ob.slice(0, 4).map((x) => x.join(":")).join(", ")} |`);
+}
 await b.close(); srv.close();
 console.log(lines.join("\n"));
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
