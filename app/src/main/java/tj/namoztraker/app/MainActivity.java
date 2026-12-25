@@ -95,9 +95,12 @@ public class MainActivity extends Activity implements SensorEventListener {
             public boolean onShowFileChooser(WebView view, android.webkit.ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = callback;
-                Intent pick = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                // a picture for a reciter, or a saved copy of the marks
+                String[] types = params == null ? null : params.getAcceptTypes();
+                boolean image = types != null && types.length > 0 && types[0] != null && types[0].startsWith("image/");
+                Intent pick = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(image ? "image/*" : "*/*");
                 try {
-                    startActivityForResult(Intent.createChooser(pick, "Файли нусхаро интихоб кунед"), REQ_FILE);
+                    startActivityForResult(Intent.createChooser(pick, image ? "Аксро интихоб кунед" : "Файли нусхаро интихоб кунед"), REQ_FILE);
                 } catch (Exception e) {
                     fileCallback = null;
                     callback.onReceiveValue(null);
@@ -471,6 +474,18 @@ public class MainActivity extends Activity implements SensorEventListener {
         @JavascriptInterface
         public void qCmd(String what) {
             PlayerService.cmd(what);
+        }
+
+        /** An ayah as plain text, to any app the person picks. */
+        @JavascriptInterface
+        public void share(String text) {
+            if (text == null || text.isEmpty() || text.length() > 20000) return;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+                            .putExtra(Intent.EXTRA_TEXT, text), "Фиристодани оят"));
+                } catch (Exception ignored) { }
+            });
         }
 
         @JavascriptInterface

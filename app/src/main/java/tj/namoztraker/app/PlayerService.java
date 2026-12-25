@@ -16,6 +16,7 @@ import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.media.MediaMetadata;
 import android.media.MediaPlayer;
+import android.media.PlaybackParams;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.Build;
@@ -76,6 +77,8 @@ public class PlayerService extends Service {
     }
 
     private static float vol = 1f;
+    /** How fast the recitation goes, 0.5..2; the voice keeps its height. */
+    private float speed = 1f, speedSet = 1f;
 
     /** Loudness of the recitation alone, 0..1; main thread only. */
     static void volume(float v) {
@@ -168,11 +171,7 @@ public class PlayerService extends Service {
             @Override public void onSkipToNext() { PlayerService.this.run("next"); }
             @Override public void onSkipToPrevious() { PlayerService.this.run("prev"); }
             @Override public void onSeekTo(long pos) {
-                if (mp != null && ready) {
-                    mp.seekTo((int) pos);
-                    if (!perAyah && marks != null) a = at(pos);
-                    h.postDelayed(PlayerService.this::show, 150L);
-                }
+                seek(pos);
             }
             @Override public void onCustomAction(String action, Bundle extras) { PlayerService.this.run(action); }
         }, h);
@@ -229,6 +228,7 @@ public class PlayerService extends Service {
             rn = o.getString("rn");
             perAyah = "a".equals(o.getString("t"));
             read = o.optInt("rd", 0);
+            speed = pace((float) o.optDouble("sp", 1));
             s = Math.max(1, Math.min(114, o.getInt("s")));
             a = Math.max(1, Math.min(len[s - 1], o.getInt("a")));
             if (a == 1) a = first();
@@ -245,6 +245,20 @@ public class PlayerService extends Service {
 
     private void run(String c) {
         if (c == null || !active) return;
+        try {
+            if (c.startsWith("speed:")) {
+                speed = pace(Float.parseFloat(c.substring(6)));
+                pace();
+                show();
+                return;
+            }
+            if (c.startsWith("seek:")) {
+                seek(Long.parseLong(c.substring(5)));
+                return;
+            }
+        } catch (NumberFormatException x) {
+            return;
+        }
         switch (c) {
             case "play": resume(); break;
             case "pause": pause(false); break;
@@ -253,6 +267,28 @@ public class PlayerService extends Service {
             case "stop": quit(); break;
             default: break;
         }
+    }
+
+    private static float pace(float f) {
+        return f >= .5f && f <= 2f ? f : 1f;
+    }
+
+    /** Only while it plays: setting a speed would start a paused player. */
+    private void pace() {
+        if (mp == null || !ready || !want || speed == speedSet) return;
+        try {
+            if (!mp.isPlaying()) return;
+            mp.setPlaybackParams(new PlaybackParams().setPitch(1f).setSpeed(speed));
+            speedSet = speed;
+        } catch (Exception ignored) { }
+    }
+
+    private void seek(long pos) {
+        if (mp == null || !ready) return;
+        pos = Math.max(0, Math.min(pos, Math.max(0, mp.getDuration() - 300)));
+        mp.seekTo((int) pos);
+        if (!perAyah && marks != null && marksOf == s) a = at(pos);
+        h.postDelayed(this::show, 150L);
     }
 
     private void step(int d) {
@@ -343,6 +379,7 @@ public class PlayerService extends Service {
     private void open(int g, String src) {
         try {
             mp = new MediaPlayer();
+            speedSet = 1f;
             mp.setAudioAttributes(attrs());
             mp.setVolume(vol, vol);
             mp.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
@@ -411,6 +448,7 @@ public class PlayerService extends Service {
         h.removeCallbacks(idle);
         hold(true);
         mp.start();
+        pace();
         h.removeCallbacks(follow);
         h.post(follow);
         show();
@@ -613,7 +651,7 @@ public class PlayerService extends Service {
                         | PlaybackState.ACTION_STOP | PlaybackState.ACTION_SKIP_TO_NEXT
                         | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_SEEK_TO)
                 .addCustomAction("stop", "Қатъ", R.drawable.p_stop)
-                .setState(st, pos, st == PlaybackState.STATE_PLAYING ? 1f : 0f).build());
+                .setState(st, pos, st == PlaybackState.STATE_PLAYING ? speed : 0f).build());
         session.setActive(true);
         NotificationManager nm = getSystemService(NotificationManager.class);
         if (nm != null) nm.notify(NOTE_ID, note());
