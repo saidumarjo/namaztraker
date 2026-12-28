@@ -502,6 +502,25 @@ public class MainActivity extends Activity implements SensorEventListener {
             return PlayerService.state();
         }
 
+        /** The phone's model and a number only this app can make for this phone (it stays after a new installation). */
+        @JavascriptInterface
+        public String device() {
+            org.json.JSONObject o = new org.json.JSONObject();
+            try {
+                String a = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
+                if (a != null && !a.isEmpty()) {
+                    byte[] h = java.security.MessageDigest.getInstance("SHA-256")
+                            .digest(("namozkhon:" + a).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    StringBuilder b = new StringBuilder();
+                    for (int i = 0; i < 16; i++) b.append(String.format(java.util.Locale.US, "%02x", h[i] & 0xff));
+                    o.put("id", b.toString());
+                }
+                String m = String.valueOf(Build.MODEL), k = String.valueOf(Build.MANUFACTURER);
+                o.put("phone", m.toLowerCase(java.util.Locale.US).startsWith(k.toLowerCase(java.util.Locale.US)) ? m : k + " " + m);
+            } catch (Exception ignored) { }
+            return o.toString();
+        }
+
         @JavascriptInterface
         public int versionCode() {
             return Updater.versionCode(MainActivity.this);
