@@ -219,7 +219,7 @@ public class OverlayService extends Service {
                 hadithBar = fill;
 
                 Button ok = new Button(c);
-                ok.setText("Ҷазокаллоҳу хайран");
+                ok.setText(L.t("Ҷазокаллоҳу хайран", "Jazakallahu khayran"));
                 ok.setAllCaps(false);
                 ok.setTextSize(15);
                 ok.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -332,10 +332,10 @@ public class OverlayService extends Service {
     }
 
     private static void ensureChannels(NotificationManager nm) {
-        NotificationChannel ch = new NotificationChannel(CH, "Ҳисоби қомат ва вақти хоб", NotificationManager.IMPORTANCE_MIN);
+        NotificationChannel ch = new NotificationChannel(CH, L.t("Ҳисоби қомат ва вақти хоб", "Iqamah countdown and sleep time"), NotificationManager.IMPORTANCE_MIN);
         ch.setShowBadge(false);
         nm.createNotificationChannel(ch);
-        NotificationChannel az = new NotificationChannel(CH_AZ, "Садои азон", NotificationManager.IMPORTANCE_LOW);
+        NotificationChannel az = new NotificationChannel(CH_AZ, L.t("Садои азон", "Adhan sound"), NotificationManager.IMPORTANCE_LOW);
         az.setShowBadge(false);
         az.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         nm.createNotificationChannel(az);
@@ -352,12 +352,12 @@ public class OverlayService extends Service {
                 .setOngoing(true)
                 .setVisibility(Notification.VISIBILITY_PUBLIC);
         if (az) {
-            b.setContentTitle("Азон · " + (adhanName.isEmpty() ? "вақти намоз" : adhanName))
-                    .setContentText("Садои азон садо медиҳад")
+            b.setContentTitle(L.t("Азон · ", "Adhan · ") + (adhanName.isEmpty() ? L.t("вақти намоз", "prayer time") : adhanName))
+                    .setContentText(L.t("Садои азон садо медиҳад", "The adhan is playing"))
                     .addAction(Notif.stopAdhanAction(c))
                     .setDeleteIntent(Notif.stopAdhanIntent(c));
         } else {
-            b.setContentTitle(sleep != null || sleepEnd > System.currentTimeMillis() ? "Вақти хоб" : "Ҳисоби баръакс то қомат");
+            b.setContentTitle(sleep != null || sleepEnd > System.currentTimeMillis() ? L.t("Вақти хоб", "Sleep time") : L.t("Ҳисоби баръакс то қомат", "Countdown to iqamah"));
         }
         return b.build();
     }
@@ -413,9 +413,9 @@ public class OverlayService extends Service {
                     box.setElevation(dp(c, 8));
                     LinearLayout col = new LinearLayout(c);
                     col.setOrientation(LinearLayout.VERTICAL);
-                    TextView t1 = text(c, "Азони " + (name == null || name.isEmpty() ? "намоз" : name), 12, 0xFFE6BC5E, true);
+                    TextView t1 = text(c, L.t("Азони ", "Adhan · ") + (name == null || name.isEmpty() ? L.t("намоз", "prayer") : name), 12, 0xFFE6BC5E, true);
                     t1.setGravity(Gravity.START);
-                    TextView t2 = text(c, "то қомат · " + new SimpleDateFormat("HH:mm", Locale.US).format(new Date(until)), 11, 0xBFF2F7F4, false);
+                    TextView t2 = text(c, L.t("то қомат · ", "until iqamah · ") + new SimpleDateFormat("HH:mm", Locale.US).format(new Date(until)), 11, 0xBFF2F7F4, false);
                     t2.setGravity(Gravity.START);
                     col.addView(t1);
                     col.addView(t2);
@@ -482,13 +482,13 @@ public class OverlayService extends Service {
         TextView moon = text(c, "☾", 52, 0xFFE6BC5E, false);
         moon.setShadowLayer(dp(c, 14), 0, 0, 0x99E6BC5E);
         root.addView(moon);
-        TextView pre = text(c, "НАМОЗХОН TJ", 12, 0xFFE6BC5E, true);
+        TextView pre = text(c, L.t("НАМОЗХОН TJ", "NAMOZKHON TJ"), 12, 0xFFE6BC5E, true);
         pre.setLetterSpacing(0.14f);
         root.addView(pre);
-        TextView title = text(c, "Алон вақти хоб аст", 30, 0xFFF2F7F4, true);
+        TextView title = text(c, L.t("Алон вақти хоб аст", "It is time to sleep"), 30, 0xFFF2F7F4, true);
         title.setPadding(0, (int) dp(c, 6), 0, (int) dp(c, 6));
         root.addView(title);
-        root.addView(text(c, "Хоб кун то субҳ, то барои намози Бомдод бедор шуда тавонӣ.", 16, 0xCCF2F7F4, false));
+        root.addView(text(c, L.t("Хоб кун то субҳ, то барои намози Бомдод бедор шуда тавонӣ.", "Sleep until morning so you can wake up for Fajr."), 16, 0xCCF2F7F4, false));
 
         FrameLayout rf = new FrameLayout(c);
         sleepRing = new SleepActivity.Ring(c);
@@ -508,13 +508,13 @@ public class OverlayService extends Service {
         root.addView(rf, rp);
         sleepFajr = text(c, "", 15, 0xFFE6BC5E, true);
         root.addView(sleepFajr);
-        TextView hd = text(c, "«Ҳар кӣ намози Бомдодро бихонад, дар паноҳи Аллоҳ аст.» (Муслим)", 14, 0xBFF2F7F4, false);
+        TextView hd = text(c, L.t("«Ҳар кӣ намози Бомдодро бихонад, дар паноҳи Аллоҳ аст.» (Муслим)", "“Whoever prays Fajr is under the protection of Allah.” (Muslim)"), 14, 0xBFF2F7F4, false);
         hd.setTypeface(Typeface.SERIF);
         hd.setPadding((int) dp(c, 10), (int) dp(c, 14), (int) dp(c, 10), (int) dp(c, 22));
         root.addView(hd);
 
         Button call = new Button(c);
-        call.setText("☎  Занги фавқулода ё будилник (3 дақиқа)");
+        call.setText(L.t("☎  Занги фавқулода ё будилник (3 дақиқа)", "☎  Emergency call or alarm (3 minutes)"));
         call.setAllCaps(false);
         call.setTextSize(14);
         call.setTextColor(0xD9F2F7F4);
@@ -577,9 +577,9 @@ public class OverlayService extends Service {
                         long l = sleepEnd - now, s = l / 1000;
                         sleepCount.setText(String.format(Locale.US, "%d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60));
                         SimpleDateFormat f = new SimpleDateFormat("HH:mm", Locale.US);
-                        sleepUntil.setText("то бедор шудан · " + f.format(new Date(sleepEnd)));
+                        sleepUntil.setText(L.t("то бедор шудан · ", "until you wake up · ") + f.format(new Date(sleepEnd)));
                         long fj = Block.nextFajr(c, now);
-                        sleepFajr.setText(fj > 0 ? "Бомдод соати " + f.format(new Date(fj)) : "");
+                        sleepFajr.setText(fj > 0 ? L.t("Бомдод соати ", "Fajr at ") + f.format(new Date(fj)) : "");
                         sleepRing.setProgress((float) l / Math.max(1f, (float) (sleepEnd - sleepStart)));
                     }
                 } else if (sleep != null || sleepEnd != 0) {

@@ -65,7 +65,7 @@ final class Hadith {
                 int i = prefs(c).getInt("hadith_i", 0) % l.length();
                 prefs(c).edit().putInt("hadith_i", i + 1).apply();
                 JSONObject o = l.getJSONObject(i);
-                String t = o.optString("t", "Ҳадис"), x = o.optString("x", ""), s = o.optString("s", "");
+                String t = o.optString("t", L.t("Ҳадис", "Hadith")), x = o.optString("x", ""), s = o.optString("s", "");
                 if (!OverlayService.showHadith(c, t, x, s)) show(c, t, s.isEmpty() ? x : x + "\n— " + s);
             }
         } catch (Exception ignored) { }
@@ -91,8 +91,8 @@ final class Hadith {
     static void show(Context c, String title, String text) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm == null) return;
-        NotificationChannel ch = new NotificationChannel(CH, "Ҳадиси кӯтоҳ", NotificationManager.IMPORTANCE_HIGH);
-        ch.setDescription("Ҳар чанд дақиқа як ҳадис; пас аз 3 дақиқа худаш нест мешавад");
+        NotificationChannel ch = new NotificationChannel(CH, L.t("Ҳадиси кӯтоҳ", "Short hadith"), NotificationManager.IMPORTANCE_HIGH);
+        ch.setDescription(L.t("Ҳар чанд дақиқа як ҳадис; пас аз 3 дақиқа худаш нест мешавад", "A hadith every few minutes; it goes away by itself after 3 minutes"));
         ch.setSound(null, null);
         ch.enableVibration(false);
         ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);

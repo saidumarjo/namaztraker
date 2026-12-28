@@ -308,7 +308,7 @@ final class Salavot {
             if (ok) prefs(c).edit().putString("salavot_name", name).apply();
             final boolean good = ok;
             ui.post(() -> {
-                if (!good) android.widget.Toast.makeText(c, "Файл кушода нашуд ё аз 5 МБ калон аст", android.widget.Toast.LENGTH_LONG).show();
+                if (!good) android.widget.Toast.makeText(c, L.t("Файл кушода нашуд ё аз 5 МБ калон аст", "The file did not open or is bigger than 5 MB"), android.widget.Toast.LENGTH_LONG).show();
                 tell();
             });
         }).start();
@@ -321,7 +321,7 @@ final class Salavot {
 
     static String info(Context c) {
         try {
-            return new JSONObject().put("file", own(c).length() > 0 ? prefs(c).getString("salavot_name", "овоз") : "")
+            return new JSONObject().put("file", own(c).length() > 0 ? prefs(c).getString("salavot_name", L.t("овоз", "voice")) : "")
                     .put("tts", spoken(c).length() > 0 ? "ok" : prefs(c).getBoolean("salavot_novoice", false) ? "none" : "wait").toString();
         } catch (Exception e) {
             return "{}";

@@ -23,13 +23,15 @@ import java.util.Locale;
 /** Full-screen "prayer time" page shown instead of a blocked app. */
 public class BlockActivity extends Activity {
 
-    private static final String[] HADITH = {
-            "«Аввалин чизе, ки рӯзи қиёмат аз банда ҳисоб гирифта мешавад, намоз аст.» (Тирмизӣ)",
-            "«Намоз сутуни дин аст.» (Байҳақӣ)",
-            "«Намози ҷамоат аз намози танҳо 27 дараҷа афзалтар аст.» (Бухорӣ, Муслим)",
-            "«Фарқи байни мусалмон ва кофир тарки намоз аст.» (Муслим)",
-            "«Беҳтарин амал намоз дар аввали вақти он аст.» (Тирмизӣ)",
-    };
+    private static String[] hadith() {
+        return new String[]{
+            L.t("«Аввалин чизе, ки рӯзи қиёмат аз банда ҳисоб гирифта мешавад, намоз аст.» (Тирмизӣ)", "“The first thing a servant is held to account for on the Day of Judgment is prayer.” (Tirmidhi)"),
+            L.t("«Намоз сутуни дин аст.» (Байҳақӣ)", "“Prayer is the pillar of the religion.” (Bayhaqi)"),
+            L.t("«Намози ҷамоат аз намози танҳо 27 дараҷа афзалтар аст.» (Бухорӣ, Муслим)", "“Prayer in jamaah is 27 degrees better than prayer alone.” (Bukhari, Muslim)"),
+            L.t("«Фарқи байни мусалмон ва кофир тарки намоз аст.» (Муслим)", "“Between a man and disbelief stands the abandoning of prayer.” (Muslim)"),
+            L.t("«Беҳтарин амал намоз дар аввали вақти он аст.» (Тирмизӣ)", "“The best deed is prayer at the start of its time.” (Tirmidhi)"),
+        };
+    }
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private TextView count, sub, title, cntLbl;
@@ -104,11 +106,11 @@ public class BlockActivity extends Activity {
         ip.bottomMargin = (int) dp(18);
         root.addView(icon, ip);
 
-        TextView pre = text("НАМОЗХОН TJ", 13, 0xFFE6BC5E, true);
+        TextView pre = text(L.t("НАМОЗХОН TJ", "NAMOZKHON TJ"), 13, 0xFFE6BC5E, true);
         pre.setLetterSpacing(0.12f);
         root.addView(pre);
 
-        title = text("Вақти намоз!", 34, 0xFFF2F7F4, true);
+        title = text(L.t("Вақти намоз!", "Prayer time!"), 34, 0xFFF2F7F4, true);
         title.setPadding(0, (int) dp(6), 0, (int) dp(6));
         root.addView(title);
 
@@ -119,17 +121,18 @@ public class BlockActivity extends Activity {
         count = text("--:--", 64, 0xFFB8F07E, true);
         count.setPadding(0, (int) dp(18), 0, 0);
         root.addView(count);
-        cntLbl = text("то кушода шудан", 13, 0x99F2F7F4, false);
+        cntLbl = text(L.t("то кушода шудан", "until it opens"), 13, 0x99F2F7F4, false);
         root.addView(cntLbl);
 
         TextView hd = text("", 15, 0xD9F2F7F4, false);
         hd.setTypeface(Typeface.SERIF);
         hd.setLineSpacing(0, 1.3f);
         hd.setPadding((int) dp(8), (int) dp(26), (int) dp(8), (int) dp(28));
-        hd.setText(HADITH[(int) ((System.currentTimeMillis() / 60000) % HADITH.length)]);
+        String[] all = hadith();
+        hd.setText(all[(int) ((System.currentTimeMillis() / 60000) % all.length)]);
         root.addView(hd);
 
-        go = button("Ба намоз меравам", true);
+        go = button(L.t("Ба намоз меравам", "I am going to pray"), true);
         go.setOnClickListener(v -> {
             if (qaza && day != null && key != null && !Widgets.isMarked(this, day + "|" + key)) {
                 Widgets.mark(getApplicationContext(), day, key);
@@ -138,7 +141,7 @@ public class BlockActivity extends Activity {
         });
         root.addView(go, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        Button open = button("НАМОЗХОН TJ-ро кушодан", false);
+        Button open = button(L.t("НАМОЗХОН TJ-ро кушодан", "Open NAMOZKHON TJ"), false);
         open.setOnClickListener(v -> {
             startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
             finish();
@@ -163,24 +166,24 @@ public class BlockActivity extends Activity {
         long mins = Math.max(1, Math.round((until - start) / 60000.0));
         String hm = new SimpleDateFormat("HH:mm", Locale.US).format(new Date(until));
         if (qaza) {
-            title.setText("Намоз қазо шуда истодааст!");
+            title.setText(L.t("Намоз қазо шуда истодааст!", "You are about to miss the prayer!"));
             title.setTextColor(0xFFFFB59A);
             count.setTextColor(0xFFFFB59A);
-            cntLbl.setText("то қазо шудан (соати " + hm + ")");
-            go.setText("Намозро хондам ✓");
-            sub.setText("Ту " + (name == null ? "намоз" : name) + "-ро ҳанӯз нахондаӣ.\n"
-                    + (app == null ? "Ин барнома" : app) + " то вақте намоз хонда нашавад, кушода намешавад.");
+            cntLbl.setText(L.t("то қазо шудан (соати ", "until it is missed (at ") + hm + ")");
+            go.setText(L.t("Намозро хондам ✓", "I prayed ✓"));
+            sub.setText(L.t("Ту ", "You have not prayed ") + (name == null ? L.t("намоз", "prayer") : name) + L.t("-ро ҳанӯз нахондаӣ.\n", " yet.\n")
+                    + (app == null ? L.t("Ин барнома", "This app") : app) + L.t(" то вақте намоз хонда нашавад, кушода намешавад.", " does not open until you pray."));
             ui.removeCallbacks(tick);
             ui.post(tick);
             return;
         }
-        title.setText("Вақти намоз!");
+        title.setText(L.t("Вақти намоз!", "Prayer time!"));
         title.setTextColor(0xFFF2F7F4);
         count.setTextColor(0xFFB8F07E);
-        cntLbl.setText("то кушода шудан");
-        go.setText("Ба намоз меравам");
-        sub.setText("Азони " + (name == null ? "намоз" : name) + " шуд. Аз азон то ҷамоат " + mins + " дақиқа вақти намоз аст.\n"
-                + (app == null ? "Ин барнома" : app) + " то соати " + hm + " кушода намешавад.");
+        cntLbl.setText(L.t("то кушода шудан", "until it opens"));
+        go.setText(L.t("Ба намоз меравам", "I am going to pray"));
+        sub.setText(L.t("Азони ", "Adhan · ") + (name == null ? L.t("намоз", "prayer") : name) + L.t(" шуд. Аз азон то ҷамоат ", ". From adhan until jamaah there are ") + mins + L.t(" дақиқа вақти намоз аст.\n", " minutes for prayer.\n")
+                + (app == null ? L.t("Ин барнома", "This app") : app) + L.t(" то соати ", " stays closed until ") + hm + L.t(" кушода намешавад.", "."));
         ui.removeCallbacks(tick);
         ui.post(tick);
     }

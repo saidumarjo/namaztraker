@@ -14,7 +14,7 @@ public class AlarmReceiver extends BroadcastReceiver {
     static boolean askDuty(Context c, String dq, String day, String question) {
         final Context a = c.getApplicationContext();
         boolean lvl = dq.startsWith("lvl:");
-        String[] labels = lvl ? new String[]{"Ҳа, пурра", "Қисман", "Не"} : new String[]{"Ҳа, кардам ✓", "Ҳоло не"};
+        String[] labels = lvl ? new String[]{L.t("Ҳа, пурра", "Yes, fully"), L.t("Қисман", "Partly"), L.t("Не", "No")} : new String[]{L.t("Ҳа, кардам ✓", "Yes, I did ✓"), L.t("Ҳоло не", "Not now")};
         int[] vals = lvl ? new int[]{100, 50, 10} : new int[]{1, -1};
         Runnable[] acts = new Runnable[labels.length];
         for (int i = 0; i < labels.length; i++) {
@@ -26,10 +26,10 @@ public class AlarmReceiver extends BroadcastReceiver {
                     o.put(day + "|" + dq, v);
                     p.edit().putString("dmarks", o.toString()).apply();
                 } catch (Exception ignored) { }
-                android.widget.Toast.makeText(a, "Офарин! Қайд шуд ✓", android.widget.Toast.LENGTH_SHORT).show();
+                android.widget.Toast.makeText(a, L.t("Офарин! Қайд шуд ✓", "Well done! Marked ✓"), android.widget.Toast.LENGTH_SHORT).show();
             };
         }
-        return OverlayService.showAsk(a, "🤲", "Ӯҳдадорӣ", question, labels, acts);
+        return OverlayService.showAsk(a, "🤲", L.t("Ӯҳдадорӣ", "Duties"), question, labels, acts);
     }
 
     /** "Оё таҳорат доред?" as a popup over other apps; answers go through the same logic as the notification buttons. */
@@ -51,8 +51,8 @@ public class AlarmReceiver extends BroadcastReceiver {
                 }
             };
         }
-        OverlayService.showAsk(a, "💧", "Азони " + (name.isEmpty() ? "намоз" : name), "Оё таҳорат доред?",
-                new String[]{"Ҳа", "Не", "3 дақиқа пас"}, acts);
+        OverlayService.showAsk(a, "💧", L.t("Азони ", "Adhan · ") + (name.isEmpty() ? L.t("намоз", "prayer") : name), L.t("Оё таҳорат доред?", "Do you have wudu?"),
+                new String[]{L.t("Ҳа", "Yes"), L.t("Не", "No"), L.t("3 дақиқа пас", "In 3 minutes")}, acts);
     }
     @Override
     public void onReceive(Context c, Intent in) {
@@ -87,7 +87,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         String key = in.getStringExtra("key");
         String name = in.getStringExtra("name");
         boolean ask = in.getBooleanExtra("ask", false);
-        if (title == null) title = "НАМОЗХОН TJ";
+        if (title == null) title = L.t("НАМОЗХОН TJ", "NAMOZKHON TJ");
         if (text == null) text = "";
         String dq = in.getStringExtra("dq");
         if (dq != null && !dq.isEmpty()) {
@@ -99,8 +99,8 @@ public class AlarmReceiver extends BroadcastReceiver {
             final String k = key == null ? "" : key;
             int bar = k.indexOf('|');
             final String day = bar > 0 ? k.substring(0, bar) : "", pk = bar > 0 ? k.substring(bar + 1) : "";
-            if (!OverlayService.showAsk(c, "⏳", title, text + "\n\nНамозро хондӣ?",
-                    new String[]{"Хондам ✓", "Ҳозир мехонам"},
+            if (!OverlayService.showAsk(c, "⏳", title, text + L.t("\n\nНамозро хондӣ?", "\n\nDid you pray?"),
+                    new String[]{L.t("Хондам ✓", "I prayed ✓"), L.t("Ҳозир мехонам", "I will pray now")},
                     new Runnable[]{() -> { if (!day.isEmpty()) Widgets.mark(c.getApplicationContext(), day, pk); }, null}))
                 Notif.showUrgent(c, title, text, k);
         } else if (iq > 0 || ask) {

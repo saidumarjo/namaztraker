@@ -130,13 +130,13 @@ public class SleepActivity extends Activity {
         TextView moon = text("☾", 52, 0xFFE6BC5E, false);
         moon.setShadowLayer(dp(14), 0, 0, 0x99E6BC5E);
         root.addView(moon);
-        TextView pre = text("НАМОЗХОН TJ", 12, 0xFFE6BC5E, true);
+        TextView pre = text(L.t("НАМОЗХОН TJ", "NAMOZKHON TJ"), 12, 0xFFE6BC5E, true);
         pre.setLetterSpacing(0.14f);
         root.addView(pre);
-        TextView title = text("Алон вақти хоб аст", 30, 0xFFF2F7F4, true);
+        TextView title = text(L.t("Алон вақти хоб аст", "It is time to sleep"), 30, 0xFFF2F7F4, true);
         title.setPadding(0, (int) dp(6), 0, (int) dp(6));
         root.addView(title);
-        TextView sub = text("Хоб кун то субҳ, то барои намози Бомдод бедор шуда тавонӣ.", 16, 0xCCF2F7F4, false);
+        TextView sub = text(L.t("Хоб кун то субҳ, то барои намози Бомдод бедор шуда тавонӣ.", "Sleep until morning so you can wake up for Fajr."), 16, 0xCCF2F7F4, false);
         sub.setLineSpacing(0, 1.25f);
         root.addView(sub);
 
@@ -159,18 +159,18 @@ public class SleepActivity extends Activity {
 
         fajrTv = text("", 15, 0xFFE6BC5E, true);
         root.addView(fajrTv);
-        TextView hd = text("«Ҳар кӣ намози Бомдодро бихонад, дар паноҳи Аллоҳ аст.» (Муслим)", 14, 0xBFF2F7F4, false);
+        TextView hd = text(L.t("«Ҳар кӣ намози Бомдодро бихонад, дар паноҳи Аллоҳ аст.» (Муслим)", "“Whoever prays Fajr is under the protection of Allah.” (Muslim)"), 14, 0xBFF2F7F4, false);
         hd.setTypeface(Typeface.SERIF);
         hd.setPadding((int) dp(10), (int) dp(14), (int) dp(10), (int) dp(22));
         root.addView(hd);
 
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        Button call = button("☎  Занги фавқулода");
+        Button call = button(L.t("☎  Занги фавқулода", "☎  Emergency call"));
         call.setOnClickListener(v -> {
             try { startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
         });
-        Button hold = button("Пӯшидани намуна");
+        Button hold = button(L.t("Пӯшидани намуна", "Close the preview"));
         holdBtnLabel = hold;
         hold.setOnClickListener(v -> { if (preview) finish(); });
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(0, -2, 1f);
@@ -196,9 +196,9 @@ public class SleepActivity extends Activity {
         start = in.getLongExtra("start", now);
         until = in.getLongExtra("until", now + 60_000L);
         SimpleDateFormat f = new SimpleDateFormat("HH:mm", Locale.US);
-        untilTv.setText("то бедор шудан · " + f.format(new Date(until)));
+        untilTv.setText(L.t("то бедор шудан · ", "until you wake up · ") + f.format(new Date(until)));
         long fj = Block.nextFajr(this, now);
-        fajrTv.setText(fj > 0 ? "Бомдод соати " + f.format(new Date(fj)) : "");
+        fajrTv.setText(fj > 0 ? L.t("Бомдод соати ", "Fajr at ") + f.format(new Date(fj)) : "");
         ui.removeCallbacks(tick);
         ui.post(tick);
     }

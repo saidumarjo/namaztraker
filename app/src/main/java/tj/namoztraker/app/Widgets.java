@@ -101,7 +101,7 @@ final class Widgets {
                         case "jamaat": bg = R.drawable.w_st_jamaat; mark = "✓"; done++; break;
                         case "late": bg = R.drawable.w_st_late; mark = "!"; break;
                         case "missed": bg = R.drawable.w_st_missed; mark = "✕"; break;
-                        case "ex": bg = R.drawable.w_st_late; mark = "У"; done++; break;
+                        case "ex": bg = R.drawable.w_st_late; mark = L.t("У", "E"); done++; break;
                         default: bg = R.drawable.w_st_none; mark = ""; break;
                     }
                     vb.setInt(STAT[j], "setBackgroundResource", bg);
@@ -125,30 +125,30 @@ final class Widgets {
                 if (iqP != null) {
                     long iqt = iqP.getLong("iq");
                     long base = SystemClock.elapsedRealtime() + (iqt - now);
-                    String at = "Қомат соати " + iqP.optString("qh") + (city.isEmpty() ? "" : " · " + city);
+                    String at = L.t("Қомат соати ", "Iqamah at ") + iqP.optString("qh") + (city.isEmpty() ? "" : " · " + city);
                     for (RemoteViews v : new RemoteViews[]{vb, vs}) {
-                        v.setTextViewText(R.id.w_next, "Азон шуд · " + iqP.optString("n"));
+                        v.setTextViewText(R.id.w_next, L.t("Азон шуд · ", "Adhan · ") + iqP.optString("n"));
                         v.setTextViewText(R.id.w_next_at, at);
-                        v.setTextViewText(R.id.w_cnt_lbl, "то қомат");
+                        v.setTextViewText(R.id.w_cnt_lbl, L.t("то қомат", "until iqamah"));
                         v.setTextColor(R.id.w_count, 0xFFB8F07E);
                         v.setChronometer(R.id.w_count, base, null, true);
                         v.setChronometerCountDown(R.id.w_count, true);
                     }
-                    vb.setTextViewText(R.id.w_head, "Вақти намоз расид");
+                    vb.setTextViewText(R.id.w_head, L.t("Вақти намоз расид", "It is prayer time"));
                     vb.setTextViewTextSize(R.id.w_next, android.util.TypedValue.COMPLEX_UNIT_SP, 20f);
                     vs.setTextViewTextSize(R.id.w_next, android.util.TypedValue.COMPLEX_UNIT_SP, 16f);
                 } else if (next != null) {
                     long s = next.getLong("s");
                     String nm = next.optString("n");
-                    String at = "Оғоз " + next.optString("h") + (city.isEmpty() ? "" : " · " + city);
+                    String at = L.t("Оғоз ", "Starts ") + next.optString("h") + (city.isEmpty() ? "" : " · " + city);
                     long base = SystemClock.elapsedRealtime() + (s - now);
-                    vb.setTextViewText(R.id.w_head, "Намози навбатӣ");
+                    vb.setTextViewText(R.id.w_head, L.t("Намози навбатӣ", "Next prayer"));
                     vb.setTextViewTextSize(R.id.w_next, android.util.TypedValue.COMPLEX_UNIT_SP, 24f);
                     vs.setTextViewTextSize(R.id.w_next, android.util.TypedValue.COMPLEX_UNIT_SP, 18f);
                     vb.setTextColor(R.id.w_count, 0xFFB8F07E);
                     vs.setTextColor(R.id.w_count, 0xFFFFFFFF);
                     for (RemoteViews v : new RemoteViews[]{vb, vs}) {
-                        v.setTextViewText(R.id.w_cnt_lbl, "то оғоз");
+                        v.setTextViewText(R.id.w_cnt_lbl, L.t("то оғоз", "until it starts"));
                         v.setTextViewText(R.id.w_next, nm);
                         v.setTextViewText(R.id.w_next_at, at);
                         v.setChronometer(R.id.w_count, base, null, true);
@@ -160,16 +160,17 @@ final class Widgets {
             RakatTimer.State rt = RakatTimer.state(c);
             for (int j = 0; j < RAKAT.length; j++) {
                 boolean on = rt != null && rt.prayer == j;
+                vb.setTextViewText(RAKAT[j], RakatTimer.name(j));
                 vb.setInt(RAKAT[j], "setBackgroundResource", on ? R.drawable.w_btn_on : R.drawable.w_btn);
                 vb.setTextColor(RAKAT[j], on ? 0xFF0F1F0B : 0xFFDCEBE3);
                 vb.setOnClickPendingIntent(RAKAT[j], RakatTimer.toggleIntent(c, j));
             }
             if (rt != null) {
-                vb.setTextViewText(R.id.w_head, "Таймери намоз");
+                vb.setTextViewText(R.id.w_head, L.t("Таймери намоз", "Prayer timer"));
                 vb.setTextViewTextSize(R.id.w_next, android.util.TypedValue.COMPLEX_UNIT_SP, 24f);
-                vb.setTextViewText(R.id.w_next, RakatTimer.NAMES[rt.prayer]);
+                vb.setTextViewText(R.id.w_next, RakatTimer.name(rt.prayer));
                 vb.setTextViewText(R.id.w_next_at, RakatTimer.label(rt));
-                vb.setTextViewText(R.id.w_cnt_lbl, "то анҷоми қисм");
+                vb.setTextViewText(R.id.w_cnt_lbl, L.t("то анҷоми қисм", "until the part ends"));
                 vb.setTextColor(R.id.w_count, 0xFFEBC66C);
                 vb.setChronometer(R.id.w_count, SystemClock.elapsedRealtime() + (rt.partEnd - now), null, true);
                 vb.setChronometerCountDown(R.id.w_count, true);
@@ -203,15 +204,15 @@ final class Widgets {
                     marks.remove(key);
                     o.put("st", "");
                     sp.edit().putString("wmarks", marks.toString()).putString("widget", w.toString()).apply();
-                    toast(c, nm + ": қайд бекор шуд");
+                    toast(c, nm + L.t(": қайд бекор шуд", ": mark removed"));
                 } else {
-                    toast(c, nm + " аллакай қайд шудааст ва иваз намешавад");
+                    toast(c, nm + L.t(" аллакай қайд шудааст ва иваз намешавад", " is already marked and cannot be changed"));
                 }
                 updateAll(c);
                 return;
             }
-            if (now < s) { toast(c, "Вақти " + nm + " ҳанӯз нарасидааст"); return; }
-            if (now >= e) { toast(c, "Вақти " + nm + " гузаштааст"); return; }
+            if (now < s) { toast(c, L.t("Вақти ", "The time of ") + nm + L.t(" ҳанӯз нарасидааст", " has not come yet")); return; }
+            if (now >= e) { toast(c, L.t("Вақти ", "The time of ") + nm + L.t(" гузаштааст", " has passed")); return; }
             String ns = now < e - MIN30 ? "ontime" : "late";
             JSONObject m = new JSONObject();
             m.put("s", ns);
@@ -221,7 +222,7 @@ final class Widgets {
             sp.edit().putString("wmarks", marks.toString()).putString("widget", w.toString()).apply();
             Notif.cancelUrgent(c);
             Notif.cancelAdhan(c);
-            toast(c, nm + (ns.equals("ontime") ? " · ба вақт" : " · дер") + " қайд шуд ✓\nХато бошад, дар 5 сония боз зер кунед");
+            toast(c, nm + (ns.equals("ontime") ? L.t(" · ба вақт", " · on time") : L.t(" · дер", " · late")) + L.t(" қайд шуд ✓\nХато бошад, дар 5 сония боз зер кунед", " marked ✓\nIf it is a mistake, tap again within 5 seconds"));
             updateAll(c);
         } catch (Exception ignored) { }
     }

@@ -30,6 +30,7 @@
     </queries>
 
     <application
+        android:name=".App"
         android:label="НАМОЗХОН TJ"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"

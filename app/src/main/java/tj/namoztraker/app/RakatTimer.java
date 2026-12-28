@@ -31,7 +31,12 @@ public class RakatTimer extends Service {
     private static final int NOTE_ID = 83;
     private static final long MIN = 60_000L;
 
-    static final String[] NAMES = {"Бомдод", "Пешин", "Аср", "Шом", "Хуфтан", "Витр"};
+    private static final String[] NAMES = {"Бомдод", "Пешин", "Аср", "Шом", "Хуфтан", "Витр"};
+    private static final String[] NAMES_EN = {"Fajr", "Dhuhr", "Asr", "Maghrib", "Isha", "Witr"};
+
+    static String name(int prayer) {
+        return (L.en() ? NAMES_EN : NAMES)[prayer];
+    }
     /** {rakats, minutes} of every part. */
     private static final int[][][] PARTS = {
             {{2, 2}, {2, 2}},
@@ -157,7 +162,7 @@ public class RakatTimer extends Service {
     private Notification note(State s) {
         NotificationManager nm = getSystemService(NotificationManager.class);
         if (nm != null) {
-            NotificationChannel ch = new NotificationChannel(CH, "Таймери ракъатҳо", NotificationManager.IMPORTANCE_LOW);
+            NotificationChannel ch = new NotificationChannel(CH, L.t("Таймери ракъатҳо", "Rakah timer"), NotificationManager.IMPORTANCE_LOW);
             ch.setSound(null, null);
             ch.setShowBadge(false);
             nm.createNotificationChannel(ch);
@@ -167,7 +172,7 @@ public class RakatTimer extends Service {
                 .setColor(0xFF93D45C)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .setContentTitle(s == null ? "Таймери намоз" : NAMES[s.prayer]);
+                .setContentTitle(s == null ? L.t("Таймери намоз", "Prayer timer") : name(s.prayer));
         if (s != null) {
             PendingIntent stop = PendingIntent.getService(this, 939,
                     new Intent(this, RakatTimer.class).setAction(ACTION_STOP),
@@ -175,13 +180,13 @@ public class RakatTimer extends Service {
             b.setContentText(label(s))
                     .setWhen(s.partEnd).setShowWhen(true)
                     .setUsesChronometer(true).setChronometerCountDown(true)
-                    .addAction(new Notification.Action.Builder(null, "Қатъ кардан", stop).build());
+                    .addAction(new Notification.Action.Builder(null, L.t("Қатъ кардан", "Stop"), stop).build());
         }
         return b.build();
     }
 
     static String label(State s) {
-        return s.rakats + " ракъат" + (s.parts > 1 ? " · қисми " + (s.part + 1) + " аз " + s.parts : "");
+        return s.rakats + L.t(" ракъат", " rakahs") + (s.parts > 1 ? L.t(" · қисми ", " · part ") + (s.part + 1) + L.t(" аз ", " of ") + s.parts : "");
     }
 
     /** Very quiet soft tones on the alarm stream, so they are heard in silent mode too. */

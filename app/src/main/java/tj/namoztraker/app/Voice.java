@@ -50,7 +50,8 @@ final class Voice {
             error("none");
             return;
         }
-        if ("ru".equals(lang)) start(my, "ru-RU");
+        if ("en".equals(lang)) start(my, "en-US");
+        else if ("ru".equals(lang)) start(my, "ru-RU");
         else if ("ar".equals(lang)) start(my, "ar-SA");
         else if (tajik != null) start(my, tajik ? "tg-TJ" : "fa-IR");
         else askLanguages(my);
@@ -181,7 +182,8 @@ final class Voice {
         t[0] = new TextToSpeech(act.getApplicationContext(), st -> h.post(() -> {
             final TextToSpeech e = t[0];
             if (e == null) return;
-            Locale tg = new Locale("tg", "TJ");
+            // the voice of the language that is chosen in the app
+            Locale tg = L.en() ? Locale.US : new Locale("tg", "TJ");
             boolean ok = false;
             try {
                 ok = st == TextToSpeech.SUCCESS && e.isLanguageAvailable(tg) >= TextToSpeech.LANG_AVAILABLE

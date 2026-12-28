@@ -39,8 +39,8 @@ final class Notif {
     static void createChannels(Context c) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm == null) return;
-        NotificationChannel ch = new NotificationChannel(CHANNEL, "Вақти намоз", NotificationManager.IMPORTANCE_HIGH);
-        ch.setDescription("Азон, саволи таҳорат, ҳисоби баръакс то қомат ва ёдрасҳо");
+        NotificationChannel ch = new NotificationChannel(CHANNEL, L.t("Вақти намоз", "Prayer time"), NotificationManager.IMPORTANCE_HIGH);
+        ch.setDescription(L.t("Азон, саволи таҳорат, ҳисоби баръакс то қомат ва ёдрасҳо", "Adhan, the wudu question, the countdown to iqamah and reminders"));
         ch.enableVibration(true);
         ch.setVibrationPattern(new long[]{0, 400, 200, 400});
         ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
@@ -50,8 +50,8 @@ final class Notif {
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .build());
         nm.createNotificationChannel(ch);
-        NotificationChannel u = new NotificationChannel(CH_URGENT, "Намоз қазо шуда истодааст", NotificationManager.IMPORTANCE_HIGH);
-        u.setDescription("1 соат ва 30 дақиқа пеш аз қазо шудани намози нахонда, дар экран равзана мекушояд");
+        NotificationChannel u = new NotificationChannel(CH_URGENT, L.t("Намоз қазо шуда истодааст", "A prayer is about to be missed"), NotificationManager.IMPORTANCE_HIGH);
+        u.setDescription(L.t("1 соат ва 30 дақиқа пеш аз қазо шудани намози нахонда, дар экран равзана мекушояд", "1 hour and 30 minutes before an unprayed prayer is missed, a window opens on the screen"));
         u.enableVibration(true);
         u.setVibrationPattern(new long[]{0, 600, 250, 600, 250, 900});
         u.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
@@ -82,7 +82,7 @@ final class Notif {
                 .setFullScreenIntent(pi, true)
                 .setAutoCancel(true)
                 .setTimeoutAfter(30 * 60_000L)
-                .addAction(new Notification.Action.Builder(null, "Кушодан", pi).build())
+                .addAction(new Notification.Action.Builder(null, L.t("Кушодан", "Open"), pi).build())
                 .build();
         nm.notify(URGENT_ID, n);
     }
@@ -185,7 +185,7 @@ final class Notif {
         long now = System.currentTimeMillis();
         String answer = key.isEmpty() ? "" : prefs(c).getString("wudu_" + key, "");
         if (!answer.isEmpty()) ask = false;
-        String body = ask ? "Оё таҳорат доред?" + (text.isEmpty() ? "" : "\n" + text) : text;
+        String body = ask ? L.t("Оё таҳорат доред?", "Do you have wudu?") + (text.isEmpty() ? "" : "\n" + text) : text;
         Notification.Builder b = base(c, title, body);
         if (iqama > now) {
             b.setUsesChronometer(true)
@@ -194,7 +194,7 @@ final class Notif {
                     .setShowWhen(true)
                     .setOngoing(ask)
                     .setTimeoutAfter(Math.min(KEEP_MS, iqama - now))
-                    .setSubText("то қомат");
+                    .setSubText(L.t("то қомат", "until iqamah"));
         } else {
             b.setAutoCancel(true).setTimeoutAfter(KEEP_MS);
         }
@@ -204,9 +204,9 @@ final class Notif {
             b.setDeleteIntent(swipeIntent(c));
         }
         if (ask) {
-            b.addAction(action(c, "yes", "Ҳа", title, text, iqama, key, name, 1));
-            b.addAction(action(c, "no", "Не", title, text, iqama, key, name, 2));
-            b.addAction(action(c, "later", "3 дақиқа пас", title, text, iqama, key, name, 3));
+            b.addAction(action(c, "yes", L.t("Ҳа", "Yes"), title, text, iqama, key, name, 1));
+            b.addAction(action(c, "no", L.t("Не", "No"), title, text, iqama, key, name, 2));
+            b.addAction(action(c, "later", L.t("3 дақиқа пас", "In 3 minutes"), title, text, iqama, key, name, 3));
         }
         nm.notify(IQAMA_ID, b.build());
     }
@@ -220,16 +220,16 @@ final class Notif {
         String name = str(in.getStringExtra("name"));
         long iq = in.getLongExtra("iq", 0L);
         long now = System.currentTimeMillis();
-        String q = iq > now ? "Қомат соати " + hm(iq) + "." : "";
+        String q = iq > now ? L.t("Қомат соати ", "Iqamah at ") + hm(iq) + "." : "";
         if ("yes".equals(ans)) {
             if (!key.isEmpty()) saveAnswer(c, key, "yes");
-            showAdhan(c, title, "Офарин! Ба намоз омода шавед. " + q, iq, key, name, false, false);
+            showAdhan(c, title, L.t("Офарин! Ба намоз омода шавед. ", "Well done! Get ready for prayer. ") + q, iq, key, name, false, false);
         } else if ("no".equals(ans)) {
             if (!key.isEmpty()) saveAnswer(c, key, "no");
-            showAdhan(c, title, "Ҳозир таҳорат гиред: рӯй, ду даст то оринҷ, масҳи сар, ду пой то буҷулак. " + q, iq, key, name, false, false);
+            showAdhan(c, title, L.t("Ҳозир таҳорат гиред: рӯй, ду даст то оринҷ, масҳи сар, ду пой то буҷулак. ", "Make wudu now: the face, both arms to the elbows, wipe the head, both feet to the ankles. ") + q, iq, key, name, false, false);
             reask(c, title, text, iq, key, name, now + 5 * 60_000L);
         } else {
-            showAdhan(c, title, "Пас аз 3 дақиқа боз мепурсам. " + q, iq, key, name, false, false);
+            showAdhan(c, title, L.t("Пас аз 3 дақиқа боз мепурсам. ", "I will ask again in 3 minutes. ") + q, iq, key, name, false, false);
             reask(c, title, text, iq, key, name, now + 3 * 60_000L);
         }
     }
@@ -240,7 +240,7 @@ final class Notif {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         if (am == null) return;
         Intent in = new Intent(c, AlarmReceiver.class);
-        in.putExtra("title", title.startsWith("Таҳорат") ? title : "Таҳорат гирифтед? · " + name);
+        in.putExtra("title", title.startsWith("Таҳорат") || title.startsWith("Did you make wudu") ? title : L.t("Таҳорат гирифтед? · ", "Did you make wudu? · ") + name);
         in.putExtra("text", text);
         in.putExtra("id", REASK_CODE);
         in.putExtra("iq", iq);
@@ -267,7 +267,7 @@ final class Notif {
     }
 
     static Notification.Action stopAdhanAction(Context c) {
-        return new Notification.Action.Builder(null, "🔇 Хомӯш кардани азон", stopAdhanIntent(c)).build();
+        return new Notification.Action.Builder(null, L.t("🔇 Хомӯш кардани азон", "🔇 Turn off the adhan"), stopAdhanIntent(c)).build();
     }
 
     private static Notification.Action action(Context c, String ans, String label, String title, String text,

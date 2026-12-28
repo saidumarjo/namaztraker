@@ -100,7 +100,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                 boolean image = types != null && types.length > 0 && types[0] != null && types[0].startsWith("image/");
                 Intent pick = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(image ? "image/*" : "*/*");
                 try {
-                    startActivityForResult(Intent.createChooser(pick, image ? "Аксро интихоб кунед" : "Файли нусхаро интихоб кунед"), REQ_FILE);
+                    startActivityForResult(Intent.createChooser(pick, image ? L.t("Аксро интихоб кунед", "Choose a picture") : L.t("Файли нусхаро интихоб кунед", "Choose the backup file")), REQ_FILE);
                 } catch (Exception e) {
                     fileCallback = null;
                     callback.onReceiveValue(null);
@@ -206,14 +206,14 @@ public class MainActivity extends Activity implements SensorEventListener {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_SALAVOT) {
             if (resultCode == RESULT_OK && data != null && data.getData() != null)
-                Salavot.setFile(this, data.getData(), fileName(data.getData(), "овоз"));
+                Salavot.setFile(this, data.getData(), fileName(data.getData(), L.t("овоз", "voice")));
             return;
         }
         if (requestCode == REQ_AUDIO) {
             if (resultCode == RESULT_OK && data != null && data.getData() != null) {
                 Uri u = data.getData();
                 try { getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION); } catch (Exception ignored) { }
-                String name = "Азон";
+                String name = L.t("Азон", "Adhan");
                 try (android.database.Cursor cur = getContentResolver().query(u, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
                     if (cur != null && cur.moveToFirst()) name = cur.getString(0);
                 } catch (Exception ignored) { }
@@ -414,6 +414,15 @@ public class MainActivity extends Activity implements SensorEventListener {
             });
         }
 
+        /** "tg" or "en": notifications, widgets and windows speak the same language as the page. */
+        @JavascriptInterface
+        public void setLang(String lang) {
+            if (!L.set(getApplicationContext(), lang)) return;
+            runOnUiThread(() -> voice.close());
+            Notif.createChannels(getApplicationContext());
+            Widgets.updateAll(getApplicationContext());
+        }
+
         @JavascriptInterface
         public void listenStop() {
             runOnUiThread(() -> voice.stopListening());
@@ -483,7 +492,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             runOnUiThread(() -> {
                 try {
                     startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
-                            .putExtra(Intent.EXTRA_TEXT, text), "Фиристодани оят"));
+                            .putExtra(Intent.EXTRA_TEXT, text), L.t("Фиристодани оят", "Share the ayah")));
                 } catch (Exception ignored) { }
             });
         }
@@ -604,7 +613,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         @JavascriptInterface
         public String adhanName() {
-            return ntPrefs().getString("adhan_uri", "").isEmpty() ? "" : ntPrefs().getString("adhan_name", "Азон");
+            return ntPrefs().getString("adhan_uri", "").isEmpty() ? "" : ntPrefs().getString("adhan_name", L.t("Азон", "Adhan"));
         }
 
         @JavascriptInterface
@@ -628,7 +637,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         public void testAdhan() {
             boolean was = ntPrefs().getBoolean("adhan_on", true);
             ntPrefs().edit().putBoolean("adhan_on", true).apply();
-            OverlayService.playAdhan(getApplicationContext(), "Санҷиш");
+            OverlayService.playAdhan(getApplicationContext(), L.t("Санҷиш", "Test"));
             if (!was) ui.postDelayed(() -> ntPrefs().edit().putBoolean("adhan_on", false).apply(), 1500);
         }
 
@@ -661,7 +670,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         @JavascriptInterface
         public void overlayTest() {
-            OverlayService.showIqama(getApplicationContext(), "Пешин", System.currentTimeMillis() + 60_000L);
+            OverlayService.showIqama(getApplicationContext(), L.t("Пешин", "Dhuhr"), System.currentTimeMillis() + 60_000L);
         }
 
         @JavascriptInterface
@@ -733,7 +742,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         @JavascriptInterface
         public void testNotify() {
-            Notif.show(getApplicationContext(), "НАМОЗХОН TJ", "Огоҳӣ кор мекунад.", 999);
+            Notif.show(getApplicationContext(), L.t("НАМОЗХОН TJ", "NAMOZKHON TJ"), L.t("Огоҳӣ кор мекунад.", "Notifications work."), 999);
         }
     }
 }

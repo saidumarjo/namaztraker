@@ -650,7 +650,7 @@ public class PlayerService extends Service {
                 .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
                         | PlaybackState.ACTION_STOP | PlaybackState.ACTION_SKIP_TO_NEXT
                         | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_SEEK_TO)
-                .addCustomAction("stop", "Қатъ", R.drawable.p_stop)
+                .addCustomAction("stop", L.t("Қатъ", "Stop"), R.drawable.p_stop)
                 .setState(st, pos, st == PlaybackState.STATE_PLAYING ? speed : 0f).build());
         session.setActive(true);
         NotificationManager nm = getSystemService(NotificationManager.class);
@@ -683,7 +683,7 @@ public class PlayerService extends Service {
     private Notification note() {
         NotificationManager nm = getSystemService(NotificationManager.class);
         if (nm != null) {
-            NotificationChannel ch = new NotificationChannel(CH, "Қироати Қуръон", NotificationManager.IMPORTANCE_LOW);
+            NotificationChannel ch = new NotificationChannel(CH, L.t("Қироати Қуръон", "Quran recitation"), NotificationManager.IMPORTANCE_LOW);
             ch.setSound(null, null);
             ch.setShowBadge(false);
             nm.createNotificationChannel(ch);
@@ -702,10 +702,10 @@ public class PlayerService extends Service {
                 .setOnlyAlertOnce(true)
                 .setShowWhen(false)
                 .setOngoing(want)
-                .addAction(act(R.drawable.p_stop, "Қатъ", "stop", 951))
-                .addAction(act(R.drawable.p_prev, "Қаблӣ", "prev", 952))
-                .addAction(want ? act(R.drawable.p_pause, "Ист", "pause", 953) : act(R.drawable.p_play, "Давом", "play", 954))
-                .addAction(act(R.drawable.p_next, "Баъдӣ", "next", 955))
+                .addAction(act(R.drawable.p_stop, L.t("Қатъ", "Stop"), "stop", 951))
+                .addAction(act(R.drawable.p_prev, L.t("Қаблӣ", "Previous"), "prev", 952))
+                .addAction(want ? act(R.drawable.p_pause, L.t("Ист", "Pause"), "pause", 953) : act(R.drawable.p_play, L.t("Давом", "Continue"), "play", 954))
+                .addAction(act(R.drawable.p_next, L.t("Баъдӣ", "Next"), "next", 955))
                 .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken())
                         .setShowActionsInCompactView(1, 2, 3))
                 .build();
