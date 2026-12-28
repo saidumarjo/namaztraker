@@ -37,6 +37,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     private static final int REQ_MIC = 15;
     private static final int REQ_SALAVOT = 16;
     private static final int REQ_VOICE = 17;
+    private static final int REQ_ACCOUNT = 18;
     private Voice voice;
     private String listenLang = "";
     private android.webkit.PermissionRequest micRequest;
@@ -204,6 +205,11 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_ACCOUNT) {
+            String mail = resultCode == RESULT_OK && data != null ? data.getStringExtra(android.accounts.AccountManager.KEY_ACCOUNT_NAME) : null;
+            accountPicked(mail);
+            return;
+        }
         if (requestCode == REQ_SALAVOT) {
             if (resultCode == RESULT_OK && data != null && data.getData() != null)
                 Salavot.setFile(this, data.getData(), fileName(data.getData(), L.t("овоз", "voice")));
@@ -228,6 +234,11 @@ public class MainActivity extends Activity implements SensorEventListener {
             fileCallback.onReceiveValue(r);
             fileCallback = null;
         }
+    }
+
+    /** The address chosen in the phone's own account list ("" when nothing was chosen) goes to the page. */
+    private void accountPicked(String mail) {
+        if (web != null) web.evaluateJavascript("window.ntAcc&&window.ntAcc(" + org.json.JSONObject.quote(mail == null ? "" : mail) + ")", null);
     }
 
     /** Writes the backup into Downloads; returns a human-readable place or "" on failure. */
@@ -500,6 +511,19 @@ public class MainActivity extends Activity implements SensorEventListener {
         @JavascriptInterface
         public String qState() {
             return PlayerService.state();
+        }
+
+        /** Opens the phone's own list of Google accounts; only the chosen address comes back, never a password. */
+        @JavascriptInterface
+        public void pickAccount() {
+            runOnUiThread(() -> {
+                try {
+                    startActivityForResult(android.accounts.AccountManager.newChooseAccountIntent(
+                            null, null, new String[]{"com.google"}, null, null, null, null), REQ_ACCOUNT);
+                } catch (Exception e) {
+                    accountPicked(null);
+                }
+            });
         }
 
         /** The phone's model and a number only this app can make for this phone (it stays after a new installation). */

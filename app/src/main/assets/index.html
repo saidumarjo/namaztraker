@@ -1062,7 +1062,7 @@ body[data-qb="l"]{--qbg:transparent;--qtx:#FFFDF6;--qmu:#C3CEDC;--qln:rgba(255,2
 .us-a{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;background:var(--bgc)}.us-a.on::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#93D45C;border:2px solid #12241d}.us-r.off .us-a{filter:grayscale(1);opacity:.65}
 .us-r b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.us-r small{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}.us-r small.st{color:#FFB59A;font-weight:700}.us-r .btn{padding:9px 10px;font-size:13px}.us-r .us-x{color:#FFB59A;border-color:rgba(242,142,109,.5);background:none}.us-r .cb-ask{margin-top:2px}
 .us-ru{width:100%;height:150px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:inherit;font:12px/1.45 ui-monospace,monospace;padding:10px;white-space:pre;overflow:auto}.us-h ol{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.5}.us-h li{margin:0 0 9px}.us-h summary{font-weight:700;cursor:pointer}
-.me-s .wcard{text-align:left}.me-s h3{margin:0 0 8px;font-size:21px;line-height:1.25}.me-s p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:rgba(242,247,244,.86)}.me-s .field{margin:4px 0 14px}.me-s input{font-size:16px;padding:12px}.me-s .btn{width:100%;padding:14px}
+.me-s .wcard{text-align:left}.me-s h3{margin:0 0 8px;font-size:21px;line-height:1.25}.me-s p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:rgba(242,247,244,.86)}.me-s .field{margin:4px 0 14px}.me-s input{font-size:16px;padding:12px}.me-s .btn{width:100%;padding:14px}.me-s .wcard{max-height:100%;overflow:auto}.me-m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.me-s .me-m .btn,.me-m .btn{width:auto;padding:0 14px}.me-s p.me-e{margin:-6px 0 12px;font-size:13.5px;color:#FFB59A}.me-s #meNo{margin-top:8px;padding:12px}.us-r small.ml{color:rgba(242,247,244,.82)}
 .stp{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 26px calc(24px + env(safe-area-inset-bottom,0px));background:#0A1412;color:#F2F7F4}.stp svg{width:74px;height:74px;color:#FFB59A}.stp h2{margin:0;font-size:23px;line-height:1.3}.stp p{margin:0;max-width:340px;font-size:15px;line-height:1.55;color:rgba(242,247,244,.8)}.stp .btn{width:min(300px,100%);padding:14px}
 .wr p[lang=ar] mark{background:linear-gradient(transparent 36%,rgba(147,212,92,.24) 36%,rgba(147,212,92,.24) 86%,transparent 86%)}.vc-b:has(.wr){gap:9px;padding-top:14px}.vc-b:has(.wr)>.vc-m{width:58px;height:58px}.vc-b:has(.wr)>.vc-m svg{width:28px;height:28px}.vc-b:has(.wr)>#vcEx{display:none}
 /* ---------- urgent: prayer about to become qaza ---------- */
@@ -1203,9 +1203,12 @@ if(NT_EN)(function(){var C={},cy=/[\u0400-\u04FF]/;
   <div class="wcard">
     <h3 id="meQ">Худро муаррифӣ кунед</h3>
     <p>Соҳиби барнома мебинад, ки кӣ НАМОЗХОН TJ-ро истифода мебарад, ва метавонад истифодаро дар ягон телефон қатъ кунад.</p>
-    <p>Ба ӯ танҳо инҳо мераванд: номи шумо, модели телефон, рақами махсуси барнома дар ин телефон, версия, аввалин ва охирин кушодани барнома. <b>Намозҳо, макон ва садои шумо дар ин рӯйхат нестанд.</b></p>
-    <div class="field"><label for="meIn">Номи шумо (ихтиёрӣ)</label><input id="meIn" maxlength="30" autocomplete="off" placeholder="Масалан: Умарҷон"></div>
+    <p>Ба ӯ танҳо инҳо мераванд: ном, почтаи электронӣ, модели телефон, рақами махсуси барнома дар ин телефон, версия, аввалин ва охирин кушодани барнома. <b>Намозҳо, макон ва садои шумо дар ин рӯйхат нестанд.</b></p>
+    <div class="field"><label for="meIn">Номи шумо</label><input id="meIn" maxlength="30" autocomplete="off" placeholder="Масалан: Умарҷон"></div>
+    <div class="field"><label for="meMl">Почтаи электронӣ</label><div class="me-m"><input id="meMl" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="nom@gmail.com"><button class="btn" id="mePk" type="button">Интихоб</button></div></div>
+    <p class="me-e" id="meEr" role="alert" hidden></p>
     <button class="btn primary" id="meGo" type="button">Фаҳмидам, давом додан</button>
+    <button class="btn ghost" id="meNo" type="button">Бе почта давом додан</button>
   </div>
 </div>
 <div class="stp" id="stScr" hidden role="alertdialog" aria-modal="true" aria-labelledby="stQ">
@@ -1728,8 +1731,9 @@ if(NT_EN)(function(){var C={},cy=/[\u0400-\u04FF]/;
     <h2 class="sec">Маълумот</h2>
     <div class="card stack">
       <div class="note">Қайдҳои шумо дар ҳамин дастгоҳ нигоҳ дошта мешаванд. Агар дар мусобиқа бошед, натиҷаҳоятонро гурӯҳи шумо низ мебинад.</div>
-      <div class="note" id="meNote">Соҳиби барнома танҳо инҳоро мебинад: ном, модели телефон, рақами махсуси барнома дар ин телефон, версия, аввалин ва охирин кушодани барнома. Намозҳо, макон ва садои шумо дар ин рӯйхат нестанд.</div>
+      <div class="note" id="meNote">Соҳиби барнома танҳо инҳоро мебинад: ном, почтаи электронӣ, модели телефон, рақами махсуси барнома дар ин телефон, версия, аввалин ва охирин кушодани барнома. Намозҳо, макон ва садои шумо дар ин рӯйхат нестанд.</div>
       <div class="field"><label for="meName">Номи шумо барои соҳиби барнома</label><input id="meName" maxlength="30" autocomplete="off" placeholder="Масалан: Умарҷон"></div>
+      <div class="field"><label for="meMail">Почтаи шумо барои соҳиби барнома</label><div class="me-m"><input id="meMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="nom@gmail.com"><button class="btn" id="mePk2" type="button">Интихоб</button></div></div>
       <button class="btn ghost" id="wipe">Тоза кардани ҳамаи қайдҳо</button>
       <div id="wipeConfirm" hidden class="confirm">Ҳамаи қайдҳои намоз, қазо ва тасбеҳ пок мешаванд.
         <div class="row" style="margin-top:8px"><button class="btn" id="wipeYes">Ҳа, пок кун</button><button class="btn ghost" id="wipeNo">Не</button></div>
@@ -2958,19 +2962,26 @@ $('abVer').onclick=()=>{if(!NATIVE)return;clearTimeout(upTapT);upTapT=setTimeout
 if(UPV)$('abVer').textContent=$t('Версияи 1.0.')+UPV;
 
 /* ---------- who uses the app: the owner sees the list and can stop a phone (his Firebase, only in the APK) ---------- */
-let ME=store.get('me',{name:'',ok:0,first:0,last:0}),STP=store.get('stop',0),meLook=0,meBusy=false;const meSave=()=>store.set('me',ME);
+let ME=store.get('me',{name:'',mail:'',ok:0,first:0,last:0}),STP=store.get('stop',0),meLook=0,meBusy=false;const meSave=()=>store.set('me',ME);
 /* the phone's number is made by the app itself (a hash that only this app can make), so a new installation keeps it */
 const DEV=(()=>{let d=null;try{d=NATIVE&&NATIVE.device?JSON.parse(NATIVE.device()):null}catch(e){}
   let id=d&&/^[a-f0-9]{32}$/.test(d.id)?d.id:store.get('dev','');if(!id&&NATIVE){const b=new Uint8Array(16);crypto.getRandomValues(b);id=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');store.set('dev',id)}
   return{id,phone:String((d&&d.phone)||'').slice(0,60)}})();
-/* nothing is sent before the person has seen what goes to the owner */
-function meAsk(){if(!compLive()||ME.ok||STP||!$('meSheet').hidden||document.getElementById('splash')||['wsheet','usheet','wlock'].some(i=>!$(i).hidden))return;$('meIn').value=ME.name||CMP.name||'';$('meSheet').hidden=false}
-$('meGo').onclick=()=>{ME.name=$('meIn').value.trim().slice(0,30);$('meSheet').hidden=true;$('meName').value=ME.name;if(!NATIVE)return;ME.ok=1;meSave();meBeat(true)};
+/* asked once; nothing is sent before the person has seen what goes to the owner (ok 2 = the text that names the e-mail too) */
+function meAsk(){if(!compLive()||ME.ok>1||STP||!$('meSheet').hidden||document.getElementById('splash')||['wsheet','usheet','wlock'].some(i=>!$(i).hidden))return;$('meIn').value=ME.name||CMP.name||'';$('meMl').value=ME.mail||'';meEr('');$('meSheet').hidden=false}
+const meAddr=v=>{v=String(v||'').trim().toLowerCase();return v.length<=80&&/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]{2,}$/.test(v)?v:''},meEr=t=>{$('meEr').textContent=t;$('meEr').hidden=!t};
+const meDone=m=>{ME.name=$('meIn').value.trim().slice(0,30);ME.mail=m;$('meSheet').hidden=true;$('meName').value=ME.name;$('meMail').value=m;if(!NATIVE)return;ME.ok=2;ME.last=0;meSave();meBeat(true)};
+$('meGo').onclick=()=>{const v=$('meMl').value.trim(),m=meAddr(v);if(m)meDone(m);else meEr(v?$t('Почта нодуруст аст.'):$t('Почтаро интихоб кунед ё нависед.'))};$('meNo').onclick=()=>meDone('');
+/* the phone shows its own list of accounts, the app gets only the chosen address and never a password */
+let mePkTo='meMl';const mePick=to=>{mePkTo=to;if(NATIVE&&NATIVE.pickAccount)try{NATIVE.pickAccount();return}catch(e){}window.ntAcc('',1)};$('mePk').onclick=()=>mePick('meMl');$('mePk2').onclick=()=>mePick('meMail');
+window.ntAcc=(m,web)=>{m=meAddr(m);const inS=mePkTo==='meMl';if(!m){const t=web&&!NATIVE?$t('Дар APK ин ҷо рӯйхати ҳисобҳои телефон кушода мешавад.'):$t('Ҳисоб интихоб нашуд. Почтаро дастӣ нависед.');if(inS)meEr(t);else toast(t);return}$(mePkTo).value=m;if(inS)meEr('');else $('meMail').onchange()};
+$('meMail').value=ME.mail||'';$('meMail').onchange=()=>{const v=$('meMail').value.trim(),m=meAddr(v);if(v&&!m){toast($t('Почта нодуруст аст.'));return}ME.mail=m;ME.last=0;meSave();meBeat(true);toast(m?$t('Почта сабт шуд'):$t('Почта пок шуд'))};
 $('meName').value=ME.name||'';$('meName').onchange=()=>{ME.name=$('meName').value.trim().slice(0,30);ME.last=0;meSave();meBeat(true);toast($t('Ном сабт шуд'))};
-async function meBeat(now){if(!compLive()||!ME.ok||meBusy||document.hidden)return;const t=Date.now();if(!now&&t-meLook<4*6e4)return;meLook=t;meBusy=true;
+async function meBeat(now){if(!compLive()||!(ME.ok>1)||meBusy||document.hidden)return;const t=Date.now();if(!now&&t-meLook<4*6e4)return;meLook=t;meBusy=true;
   try{const st=await fsReq('GET','stops/'+DEV.id);if(!!st!==!!STP){stSet(!!st);return st}
     if(!STP&&t-(ME.last||0)>=10*6e4){const a=await fbToken();if(!ME.first)ME.first=t;
-      await fsReq('PATCH','users/'+a.uid,{fields:{name:sv(ME.name||''),phone:sv(DEV.phone),dev:sv(DEV.id),ver:iv(UPV),first:iv(ME.first),last:iv(t)}});ME.last=t;meSave()}
+      const f={name:sv(ME.name||''),mail:sv(ME.mail||''),phone:sv(DEV.phone),dev:sv(DEV.id),ver:iv(UPV),first:iv(ME.first),last:iv(t)},put=()=>fsReq('PATCH','users/'+a.uid,{fields:f});
+      try{await put()}catch(e){if(!/fs 403/.test(String(e)))throw e;delete f.mail;await put()/* rules from before the e-mail */}ME.last=t;meSave()}
     return st}
   catch(e){return undefined}finally{meBusy=false}}
 function stSet(on){STP=on?1:0;store.set('stop',STP);if(on)stShow();else location.reload()}
@@ -2986,27 +2997,27 @@ let OWN=store.get('own',null),US=null,usF='all',usQ='',usErr='',usBusy=false;
 async function owPost(u,b,form){const r=await fetch(u+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?b:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'http '+r.status);return j}
 async function owIn(m,p){const j=await owPost('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword',{email:m,password:p,returnSecureToken:true});OWN={uid:j.localId,mail:j.email||m,token:j.idToken,refresh:j.refreshToken,exp:Date.now()+(+j.expiresIn)*1000};store.set('own',OWN)}
 async function owTok(){if(OWN.exp>Date.now()+6e4)return OWN;const j=await owPost('https://securetoken.googleapis.com/v1/token','grant_type=refresh_token&refresh_token='+encodeURIComponent(OWN.refresh),true);OWN=Object.assign({},OWN,{token:j.id_token,refresh:j.refresh_token,exp:Date.now()+(+j.expires_in)*1000});store.set('own',OWN);return OWN}
-const usAll=async(c,t)=>{const o=[];let pg='';for(let i=0;i<20;i++){const j=await fsReq('GET',c,null,'pageSize=300'+(pg?'&pageToken='+encodeURIComponent(pg):''),t);((j&&j.documents)||[]).forEach(d=>{const f=d.fields||{},g=k=>f[k]?(f[k].stringValue!=null?f[k].stringValue:+f[k].integerValue||0):'';o.push({id:d.name.split('/').pop(),name:g('name'),phone:g('phone'),dev:g('dev'),ver:+g('ver')||0,first:+g('first')||0,last:+g('last')||0,at:+g('at')||0})});pg=j&&j.nextPageToken;if(!pg)break}return o};
+const usAll=async(c,t)=>{const o=[];let pg='';for(let i=0;i<20;i++){const j=await fsReq('GET',c,null,'pageSize=300'+(pg?'&pageToken='+encodeURIComponent(pg):''),t);((j&&j.documents)||[]).forEach(d=>{const f=d.fields||{},g=k=>f[k]?(f[k].stringValue!=null?f[k].stringValue:+f[k].integerValue||0):'';o.push({id:d.name.split('/').pop(),name:g('name'),mail:g('mail'),phone:g('phone'),dev:g('dev'),ver:+g('ver')||0,first:+g('first')||0,last:+g('last')||0,at:+g('at')||0})});pg=j&&j.nextPageToken;if(!pg)break}return o};
 /* one phone is one line, also after it was installed again */
-function usJoin(us,st){const m={};us.sort((a,b)=>b.last-a.last).forEach(u=>{const x=m[u.dev];if(!x)m[u.dev]=Object.assign({},u);else{x.first=Math.min(x.first||u.first,u.first||x.first);if(!x.name)x.name=u.name}});
+function usJoin(us,st){const m={};us.sort((a,b)=>b.last-a.last).forEach(u=>{const x=m[u.dev];if(!x)m[u.dev]=Object.assign({},u);else{x.first=Math.min(x.first||u.first,u.first||x.first);if(!x.name)x.name=u.name;if(!x.mail)x.mail=u.mail}});
   st.forEach(s=>{const x=m[s.id]||(m[s.id]={dev:s.id,name:s.name,phone:s.phone,ver:0,first:0,last:0});x.off=s.at||1});return Object.values(m).sort((a,b)=>b.last-a.last)}
 async function usLoad(){if(usBusy)return;usBusy=true;usErr='';usDraw();try{const t=await owTok();const[u,s]=await Promise.all([usAll('users',t),usAll('stops',t)]);US={at:Date.now(),l:usJoin(u,s)}}
   catch(e){const m=String(e&&e.message);if(/TOKEN_EXPIRED|USER_NOT_FOUND|USER_DISABLED|INVALID_REFRESH|fs 401/.test(m)){OWN=null;store.set('own',null);usErr=$t('Аз нав дароед.')}else usErr=/fs 403/.test(m)?$t('Firebase иҷозат надод. Қоидаҳои навро гузоред ва почтаро санҷед.'):$t('Рӯйхат кушода нашуд. Интернетро санҷед')}usBusy=false;usDraw()}
-function usDemo(){const n=Date.now(),h=36e5,k=(name,phone,ver,ago,days,off)=>({dev:'d'+ver+days,name,phone,ver,first:n-days*24*h,last:n-ago*h,off});
-  return[k($t('Аҳмад'),'Samsung SM-A546E',53,.05,40),k($t('Фирдавс'),'Xiaomi 2201117TG',53,2,31),k('','Redmi Note 12',53,7,12),k($t('Шоҳрух'),'Honor X8',53,50,60),k($t('Бахтиёр'),'Samsung SM-A135F',53,320,75,n-90*h)]}
+function usDemo(){const n=Date.now(),h=36e5,k=(name,mail,phone,ver,ago,days,off)=>({dev:'d'+ver+days,name,mail,phone,ver,first:n-days*24*h,last:n-ago*h,off});
+  return[k($t('Аҳмад'),'ahmad@example.com','Samsung SM-A546E',53,.05,40),k($t('Фирдавс'),'firdavs@example.com','Xiaomi 2201117TG',53,2,31),k('','','Redmi Note 12',53,7,12),k($t('Шоҳрух'),'','Honor X8',53,50,60),k($t('Бахтиёр'),'bakhtiyor@example.com','Samsung SM-A135F',53,320,75,n-90*h)]}
 const usLive=()=>compLive();
 function usAgo(t){const d=Date.now()-t,m=Math.floor(d/6e4);if(!t)return'—';if(m<12)return $t('ҳозир');if(m<60)return m+$t(' дақиқа пеш');if(m<1440)return Math.floor(m/60)+$t(' соат пеш');if(m<43200)return Math.floor(m/1440)+$t(' рӯз пеш');const y=ymdIn(t,loc().tz);return y.slice(8)+'.'+y.slice(5,7)+'.'+y.slice(0,4)}
 function usOpen(){if(!usLive()){if(!US)US={at:Date.now(),l:usDemo()};usDraw();return}usDraw();if(OWN)usLoad()}
-function usDraw(){if($('v-users').hidden)return;const live=usLive(),T=$('usTop'),B=$('usBody');$('usAt').textContent=live?(usBusy?'…':OWN&&US?hm(US.at,loc().tz):''):$t('Намуна');
-  if(live&&!OWN){T.innerHTML='';B.innerHTML=$t('<div class="card stack"><p class="note" style="margin:0">Ин саҳифа танҳо барои соҳиби барнома аст. Бо почта ва рамзе дароед, ки дар Firebase сохтаед.</p><div class="field"><label for="usE">Почта</label><input id="usE" type="email" inputmode="email" autocomplete="username" autocapitalize="off"></div><div class="field"><label for="usP">Рамз</label><input id="usP" type="password" autocomplete="current-password"></div><button class="btn primary" type="button" data-us="in">Даромадан</button><p class="note" id="usE1" role="alert" style="margin:0;color:#FFB59A"></p></div>');$('usE1').textContent=usErr;$('usE').value=$('usMail').value;return}
+function usDraw(){if($('v-users').hidden)return;if(!$('usMail').value&&ME.mail){$('usMail').value=ME.mail;usRuDraw()}const live=usLive(),T=$('usTop'),B=$('usBody');$('usAt').textContent=live?(usBusy?'…':OWN&&US?hm(US.at,loc().tz):''):$t('Намуна');
+  if(live&&!OWN){T.innerHTML='';B.innerHTML=$t('<div class="card stack"><p class="note" style="margin:0">Ин саҳифа танҳо барои соҳиби барнома аст. Бо почта ва рамзе дароед, ки дар Firebase сохтаед.</p><div class="field"><label for="usE">Почта</label><input id="usE" type="email" inputmode="email" autocomplete="username" autocapitalize="off"></div><div class="field"><label for="usP">Рамз</label><input id="usP" type="password" autocomplete="current-password"></div><button class="btn primary" type="button" data-us="in">Даромадан</button><p class="note" id="usE1" role="alert" style="margin:0;color:#FFB59A"></p></div>');$('usE1').textContent=usErr;$('usE').value=$('usMail').value||ME.mail||'';return}
   const L=(US&&US.l)||[],n=Date.now(),W=7*864e5,c=[L.length,L.filter(u=>!u.off&&n-u.last<864e5).length,L.filter(u=>!u.off&&n-u.last<W).length,L.filter(u=>u.off).length];
   if(!T.firstChild||T.dataset.k!==String(live)){T.dataset.k=String(live);T.innerHTML=(live?'':$t('<div class="card cmp-note" style="margin-bottom:12px">Рӯйхати ҳақиқӣ дар <b>APK</b> кушода мешавад. Дар ин ҷо <b>намуна</b> аст.<div class="row" style="margin-top:10px"><button class="btn" type="button" data-us="s1">Равзанаи ном</button><button class="btn" type="button" data-us="s2">Экрани қатъ</button></div></div>'))+
-      '<div class="us-n" id="usN"></div>'+$t('<div class="sp-f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><input id="usQ" type="search" placeholder="Ном ё модели телефон" aria-label="Ҷустуҷӯи истифодабаранда"></div>')+'<div class="us-f" id="usF"></div>';$('usQ').value=usQ;$('usQ').oninput=e=>{usQ=e.target.value;usRows()}}
+      '<div class="us-n" id="usN"></div>'+$t('<div class="sp-f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><input id="usQ" type="search" placeholder="Ном, почта ё телефон" aria-label="Ҷустуҷӯи истифодабаранда"></div>')+'<div class="us-f" id="usF"></div>';$('usQ').value=usQ;$('usQ').oninput=e=>{usQ=e.target.value;usRows()}}
   $('usN').innerHTML=[$t('Ҳамагӣ'),$t('Имрӯз'),$t('7 рӯз'),$t('Қатъ')].map((x,i)=>'<div><b class="num">'+c[i]+'</b><span>'+x+'</span></div>').join('');
   $('usF').innerHTML=[['all',$t('Ҳама')],['on',$t('Фаъол')],['off',$t('Қатъ')]].map(([k,x])=>'<button class="chip" type="button" data-uf="'+k+'" aria-pressed="'+(usF===k)+'">'+x+'</button>').join('');usRows()}
-function usRows(){const live=usLive(),n=Date.now(),q=usQ.trim().toLowerCase(),L=((US&&US.l)||[]).filter(u=>(usF==='all'||(usF==='off'?u.off:!u.off&&n-u.last<7*864e5))&&(!q||(u.name+' '+u.phone).toLowerCase().includes(q)));
-  $('usBody').innerHTML=(usErr?'<div class="card cmp-note" role="alert">'+escapeHTML(usErr)+'</div>':'')+(L.length?'<div class="us-l">'+L.map(u=>{const me=live&&u.dev===DEV.id,nm=u.name||$t('Бе ном');
-    return'<div class="us-r'+(u.off?' off':'')+'" data-dev="'+escapeHTML(u.dev)+'"><span class="us-a'+(!u.off&&n-u.last<12*6e4?' on':'')+'" style="--bgc:'+avColor(u.dev)+'">'+escapeHTML(initials(u.name||u.phone))+'</span><div style="min-width:0"><b>'+escapeHTML(nm)+(me?$t(' <span class="cmp-tag">Ин телефон</span>'):'')+'</b><small>'+escapeHTML(u.phone||'—')+'</small>'+(u.off?$t('<small class="st">Қатъ шудааст</small>'):'<small>'+usAgo(u.last)+(u.ver?' · 1.0.'+u.ver:'')+'</small>')+'</div>'+
+function usRows(){const live=usLive(),n=Date.now(),q=usQ.trim().toLowerCase(),L=((US&&US.l)||[]).filter(u=>(usF==='all'||(usF==='off'?u.off:!u.off&&n-u.last<7*864e5))&&(!q||(u.name+' '+(u.mail||'')+' '+u.phone).toLowerCase().includes(q)));
+  $('usBody').innerHTML=(usErr?'<div class="card cmp-note" role="alert">'+escapeHTML(usErr)+'</div>':'')+(L.length?'<div class="us-l">'+L.map(u=>{const me=live&&u.dev===DEV.id,nm=u.name||u.mail||$t('Бе ном');
+    return'<div class="us-r'+(u.off?' off':'')+'" data-dev="'+escapeHTML(u.dev)+'"><span class="us-a'+(!u.off&&n-u.last<12*6e4?' on':'')+'" style="--bgc:'+avColor(u.dev)+'">'+escapeHTML(initials(u.name||u.mail||u.phone))+'</span><div style="min-width:0"><b>'+escapeHTML(nm)+(me?$t(' <span class="cmp-tag">Ин телефон</span>'):'')+'</b>'+(u.name&&u.mail?'<small class="ml">'+escapeHTML(u.mail)+'</small>':'')+'<small>'+escapeHTML(u.phone||'—')+'</small>'+(u.off?$t('<small class="st">Қатъ шудааст</small>'):'<small>'+usAgo(u.last)+(u.ver?' · 1.0.'+u.ver:'')+'</small>')+'</div>'+
       (me?'<span></span>':u.off?$t('<button class="btn" type="button" data-us="on">Иҷозат додан</button>'):$t('<button class="btn us-x" type="button" data-us="off">Қатъ кардан</button>'))+'</div>'}).join('')+'</div>':usBusy?$t('<p class="note">Рӯйхат кушода мешавад…</p>'):usErr?'':$t('<p class="note">Ҳоло касе нест. Одамон пас аз гирифтани версияи нав ва кушодани он дар ин ҷо пайдо мешаванд.</p>'))+
     (live?$t('<div class="row" style="margin-top:14px"><button class="btn" type="button" data-us="re">Навсозии рӯйхат</button><button class="btn" type="button" data-us="out">Баромадан</button></div>'):'')}
 async function usStop(dev,off){const u=US.l.find(x=>x.dev===dev);if(!u)return;
@@ -3030,8 +3041,9 @@ service cloud.firestore {
       allow list, delete: if owner();
       allow create, update: if request.auth != null
         && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'phone', 'dev', 'ver', 'first', 'last'])
+        && request.resource.data.keys().hasOnly(['name', 'mail', 'phone', 'dev', 'ver', 'first', 'last'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.get('mail', '') is string && request.resource.data.get('mail', '').size() <= 80
         && request.resource.data.phone is string && request.resource.data.phone.size() <= 80
         && request.resource.data.dev.matches('^[a-f0-9]{32}$')
         && request.resource.data.ver is int
