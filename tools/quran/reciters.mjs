@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const html = readFileSync(fileURLToPath(new URL("../../app/src/main/assets/index.html", import.meta.url)), "utf8");
 const EA = "https://everyayah.com/data/", MQ = "https://cdn.mp3quran.net/audio/";
-const list = new Function("EA", "MQ", "return " + /const QORI=(\[\[[\s\S]*?\]\]);/.exec(html)[1])(EA, MQ);
+const list = new Function("EA", "MQ", "$t", "return " + /const QORI=(\[\[[\s\S]*?\]\]);/.exec(html)[1])(EA, MQ, (x) => x);
 const three = (n) => String(n).padStart(3, "0");
 const has = async (u) => {
   for (let i = 0; i < 3; i++) {
