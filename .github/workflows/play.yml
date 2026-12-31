@@ -81,8 +81,12 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          heap-size: 512M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
           disable-animations: false
-          script: node tools/play/try.mjs out/try.apk shots
+          script: timeout 1500 node tools/play/try.mjs out/try.apk shots || true
       - name: Draft
         if: always()
         run: zip -qr shots.zip shots && gh release upload play-test shots.zip --clobber

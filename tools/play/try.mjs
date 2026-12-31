@@ -1,13 +1,13 @@
 // Runs the Google Play edition on an emulator, looks at what Android 15 and 16 change, and takes pictures.
 // It never writes to the server: the person's "nothing is sent" state (me.off) is set before the first use.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 const [apk, dir] = process.argv.slice(2), P = "tj.namozkhon.app";
 mkdirSync(dir, { recursive: true });
-const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 28 });
+const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 28, timeout: a[0] === "install" ? 240000 : 40000 });
 const sh = (c) => adb("shell", c).toString().trim();
 const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
-const LOG = []; const say = (...a) => { const l = a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "); LOG.push(l); console.log(l); };
+const LOG = []; const say = (...a) => { const l = a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "); LOG.push(l); console.log(l); appendFileSync(`${dir}/log.txt`, new Date().toISOString().slice(11, 19) + " " + l + "\n"); };
 const shot = (n) => writeFileSync(`${dir}/${n}.png`, adb("exec-out", "screencap", "-p"));
 const start = () => sh(`am start -W -n ${P}/tj.namoztraker.app.MainActivity`);
 let ws, id = 0; const wait4 = new Map();
@@ -26,7 +26,7 @@ async function join() {
 }
 const cdp = (method, params = {}) => new Promise((ok) => { const n = ++id; wait4.set(n, ok); ws.send(JSON.stringify({ id: n, method, params })); setTimeout(() => ok({}), 15000); });
 const js = async (e) => { const r = await cdp("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true, userGesture: true }); return r.result?.exceptionDetails ? "ERR " + r.result.exceptionDetails.exception?.description?.slice(0, 200) : r.result?.result?.value; };
-const step = async (n, f) => { try { await f(); } catch (e) { say("STEP FAILED", n, String(e).slice(0, 400)); } };
+const step = async (n, f) => { say("—", n); try { await Promise.race([f(), wait(150).then(() => { throw new Error("too long"); })]); } catch (e) { say("STEP FAILED", n, String(e).slice(0, 400)); } };
 
 sh("settings put system screen_off_timeout 1800000"); sh("svc power stayon true");
 say("android", sh("getprop ro.build.version.sdk"), "webview", sh("dumpsys package com.google.android.webview | grep versionName | head -1"));
@@ -83,5 +83,4 @@ await step("reciter in the background", async () => {
 const lc = sh("logcat -d -v brief"); writeFileSync(`${dir}/logcat.txt`, lc);
 say("crashes", (lc.match(/FATAL EXCEPTION[\s\S]{0,600}/g) || []).join("\n") || "none");
 say("refused", [...new Set(lc.split("\n").filter((l) => /ForegroundServiceStartNotAllowed|Background started FGS: Disallowed|SecurityException|BAL_BLOCK|full-?screen/i.test(l) && /namo/.test(l)).map((l) => l.slice(0, 260)))].slice(0, 12).join("\n") || "none");
-writeFileSync(`${dir}/log.txt`, LOG.join("\n"));
 process.exit(0);
