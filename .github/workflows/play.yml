@@ -61,6 +61,10 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [ 35, 36 ]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -74,14 +78,14 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Android 16
+      - name: Android
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 36
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          cores: 4
+          cores: 3
           ram-size: 4096M
           heap-size: 512M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
@@ -89,4 +93,4 @@ jobs:
           script: timeout 1500 node tools/play/try.mjs out/try.apk shots || true
       - name: Draft
         if: always()
-        run: zip -qr shots.zip shots && gh release upload play-test shots.zip --clobber
+        run: zip -qr shots${{ matrix.api }}.zip shots && gh release upload play-test shots${{ matrix.api }}.zip --clobber

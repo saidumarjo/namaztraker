@@ -26,21 +26,20 @@ async function join() {
 }
 const cdp = (method, params = {}) => new Promise((ok) => { const n = ++id; wait4.set(n, ok); ws.send(JSON.stringify({ id: n, method, params })); setTimeout(() => ok({}), 15000); });
 const js = async (e) => { const r = await cdp("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true, userGesture: true }); return r.result?.exceptionDetails ? "ERR " + r.result.exceptionDetails.exception?.description?.slice(0, 200) : r.result?.result?.value; };
-const step = async (n, f) => { say("—", n); try { await Promise.race([f(), wait(150).then(() => { throw new Error("too long"); })]); } catch (e) { say("STEP FAILED", n, String(e).slice(0, 400)); }
+const step = async (n, f) => { say("—", n); try { await Promise.race([f(), wait(240).then(() => { throw new Error("too long"); })]); } catch (e) { say("STEP FAILED", n, String(e).slice(0, 400)); }
   try { appendFileSync(`${dir}/logcat.txt`, `\n=== ${n}\n` + sh("logcat -d -v time")); sh("logcat -c"); } catch { say("the emulator does not answer"); } };
 const go = async (h) => { await js(`location.hash='${h}'`); await wait(2); say("at", h, "->", await js("location.hash+' '+[...document.querySelectorAll('section')].filter(x=>!x.hidden).map(x=>x.id).join()")); };
 
 // The emulator draws without a graphics card and dies on long living backgrounds, so they stand still here.
 sh("settings put global animator_duration_scale 0"); sh("settings put global transition_animation_scale 0"); sh("settings put global window_animation_scale 0");
-sh("wm size 540x1200"); sh("wm density 210");
+sh("wm size 720x1600"); sh("wm density 280"); await wait(45);
 sh("settings put system screen_off_timeout 1800000"); sh("svc power stayon true");
 say("android", sh("getprop ro.build.version.sdk"), "webview", sh("dumpsys package com.google.android.webview | grep versionName | head -1"));
-adb("install", "-r", apk); sh("logcat -c");
+adb("install", "-r", "-g", apk); sh("logcat -c");
 await step("first start", async () => {
-  start(); await wait(9); shot("01-first"); sh(`pm grant ${P} android.permission.POST_NOTIFICATIONS`); await wait(1);
-  sh("input keyevent KEYCODE_BACK"); start(); await join(); await wait(2);
+  start(); await wait(4); await join();
   await js(`localStorage.setItem('nt.me',JSON.stringify({name:'',mail:'',ok:2,off:1,first:0,last:0}))`);
-  await js("location.reload()"); await wait(9); await join(); say("still", await js("matchMedia('(prefers-reduced-motion: reduce)').matches")); shot("02-today");
+  await js("location.reload()"); await wait(12); await join(); say("still", await js("matchMedia('(prefers-reduced-motion: reduce)').matches")); shot("02-today");
   say("edition", await js("[NT.store(),NT.versionCode(),NT.exactReady(),NT.overlayReady(),NT.blockReady()].join()"));
   say("cards", await js("['exAsk','ovAsk','meSheet','updBox'].map(i=>i+' '+!document.getElementById(i).hidden).join()"));
   say("page", await js("[innerWidth,innerHeight,devicePixelRatio,getComputedStyle(document.documentElement).paddingTop,getComputedStyle(document.documentElement).paddingBottom].join()"), "screen", sh("wm size"));
