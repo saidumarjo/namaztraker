@@ -49,6 +49,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     private long lastSent = 0;
     /** This screen is in front of the person. */
     private boolean front;
+    private static long pageLost = -60_000L;
     private VoiceService.Page voicePage;
     private float lastHeading = -999f;
     private volatile float declination = 0f;
@@ -90,6 +91,18 @@ public class MainActivity extends Activity implements SensorEventListener {
                 Uri u = request.getUrl();
                 if (HOST.equals(u.getHost())) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+                return true;
+            }
+
+            /** The phone took back the page's memory: the page starts again instead of the program closing with an error. */
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                if (view != web) return true;
+                dropPage();
+                long now = android.os.SystemClock.elapsedRealtime();
+                boolean again = front && now - pageLost > 20_000L;
+                pageLost = now;
+                if (again) recreate(); else finish();
                 return true;
             }
         });
@@ -373,10 +386,10 @@ public class MainActivity extends Activity implements SensorEventListener {
         super.onResume();
         checkLock();
         front = true;
-        web.onResume();
+        if (web != null) web.onResume();
         Ambient.visible(true);
         if (rotation != null) sensors.registerListener(this, rotation, SensorManager.SENSOR_DELAY_UI);
-        web.evaluateJavascript("window.dispatchEvent&&window.dispatchEvent(new Event('focus'))", null);
+        if (web != null) web.evaluateJavascript("window.dispatchEvent&&window.dispatchEvent(new Event('focus'))", null);
     }
 
     @Override
@@ -384,7 +397,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         if (sensors != null) sensors.unregisterListener(this);
         front = false;
         // the person's own recording goes on with the screen off; the page itself plays it
-        if (!VoiceService.playing()) web.onPause();
+        if (web != null && !VoiceService.playing()) web.onPause();
         Ambient.visible(false);
         super.onPause();
     }
@@ -409,6 +422,10 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @Override
     public void onBackPressed() {
+        if (web == null) {
+            finish();
+            return;
+        }
         web.evaluateJavascript("(function(){if(window.ntBack&&window.ntBack())return 1;if(location.hash&&location.hash!=='#today'){location.hash='today';return 1}return 0})()",
                 v -> {
                     if ("1".equals(v)) return;
@@ -430,14 +447,17 @@ public class MainActivity extends Activity implements SensorEventListener {
             VoiceService.gone();
         }
         // nothing of a closed page may go on sounding without a button to stop it
-        final WebView old = web;
-        web = null;
-        if (old != null) {
-            if (old.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) old.getParent()).removeView(old);
-            old.destroy();
-        }
+        dropPage();
         if (voice != null) voice.close();
         super.onDestroy();
+    }
+
+    private void dropPage() {
+        final WebView old = web;
+        web = null;
+        if (old == null) return;
+        if (old.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) old.getParent()).removeView(old);
+        old.destroy();
     }
 
     private String fileName(Uri u, String or) {
