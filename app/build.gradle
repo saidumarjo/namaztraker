@@ -6,14 +6,28 @@ def vc = (project.findProperty('versionCode') ?: '1').toString().toInteger()
 
 android {
     namespace 'tj.namoztraker.app'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
-        applicationId 'tj.namoztraker.app'
         minSdk 26
-        targetSdk 34
         versionCode vc
         versionName "1.0." + vc
+    }
+
+    // Two editions of one program. "github" is the APK people install by hand, with its own updates.
+    // "play" is for Google Play: no installer, no accessibility service, Android 16 rules.
+    flavorDimensions = ['shop']
+    productFlavors {
+        github {
+            dimension 'shop'
+            applicationId 'tj.namoztraker.app'
+            targetSdk 34
+        }
+        play {
+            dimension 'shop'
+            applicationId 'tj.namozkhon.app'
+            targetSdk 36
+        }
     }
 
     signingConfigs {
@@ -28,7 +42,8 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.release
+            // -Punsigned: the bundle for Google Play is signed outside, with a key that is not in this repository
+            signingConfig project.hasProperty('unsigned') ? null : signingConfigs.release
         }
     }
 

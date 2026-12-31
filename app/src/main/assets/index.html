@@ -708,6 +708,7 @@ details.pset>.pbody>.card{margin:0;background:none;border:0;box-shadow:none;padd
 .askrow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 .hdbar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:12px}.hdbar i{display:block;height:100%;background:#F28E6D;width:100%}
 .hdcard .wb{width:100%}
+.prv h3{margin:8px 0 0;font-size:16px;line-height:1.3;color:var(--gold,#E6BC5E)}.prv p,.prv li{margin:0;font-size:14.5px;line-height:1.55}.prv ul{margin:0;padding-left:20px;display:grid;gap:6px}.prv a{color:inherit}
 .ovask{display:flex;align-items:center;gap:10px;margin:8px 0 2px;padding:10px 12px;border-radius:16px;background:rgba(242,142,109,.1);border:1px solid rgba(242,142,109,.45);font-size:13px;line-height:1.35}
 .ovask span{flex:1}.ovask b{color:#FFB59A}
 .ovask button{flex:none;border:0;border-radius:999px;padding:8px 12px;font-weight:800;font-size:12.5px;background:#F28E6D;color:#2A0F07}
@@ -1292,6 +1293,7 @@ if(NT_EN)(function(){var C={},cy=/[\u0400-\u04FF]/;
     <div class="ppills" id="ppills"></div>
     <a class="mcmp" id="miniComp" href="#comp" hidden aria-label="Натиҷаи мусобиқа"></a>
     <div class="ovask" id="ovAsk" hidden><span><b>Ҳисоби қомат дар болои экран</b> кор намекунад: иҷозат дода нашудааст.</span><button type="button" id="ovAskBtn">Иҷозат додан</button></div>
+    <div class="ovask" id="exAsk" hidden><span><b>Азон метавонад дер расад:</b> телефон ба барнома иҷозати «Зангҳои дақиқ» (Alarms &amp; reminders) надодааст.</span><button type="button" id="exAskBtn">Иҷозат додан</button></div>
     <div class="hayz" id="hayzBar" hidden></div>
     <a class="wx-home" id="wxHome" href="#weather"></a>
     <a class="kt-home" id="ktHome" href="#khatm" hidden></a>
@@ -1486,6 +1488,10 @@ if(NT_EN)(function(){var C={},cy=/[\u0400-\u04FF]/;
     </div>
   </section>
 
+  <section id="v-priv" hidden>
+    <a class="back" href="#prefs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Танзимот</a><h2 class="sec" style="margin-top:2px">Сиёсати махфият</h2>
+    <div class="card stack prv" id="prBody"></div>
+  </section>
   <section id="v-users" hidden>
     <a class="back" href="#prefs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Танзимот</a><h2 class="sec" style="margin-top:2px">Истифодабарандагон <small id="usAt"></small></h2>
     <div id="usTop"></div>
@@ -1728,8 +1734,8 @@ if(NT_EN)(function(){var C={},cy=/[\u0400-\u04FF]/;
     </div>
 
 
-    <h2 class="sec">Ҳангоми намоз шабакаҳо баста</h2>
-    <div class="card stack">
+    <h2 class="sec" id="blkH">Ҳангоми намоз шабакаҳо баста</h2>
+    <div class="card stack" id="blkC">
       <label class="switch"><span><b>Аз азон то ҷамоат шабакаҳои иҷтимоӣ кор накунанд</b><br><span class="note">Дар ин вақт YouTube, TikTok, Instagram, Facebook ва Telegram (ҳам барнома, ҳам сайт дар браузер) кушода намешаванд. Ба ҷояш «Вақти намоз» навишта мешавад.</span></span><input type="checkbox" id="blkOn"></label>
       <label class="switch"><span><b>Агар намоз қазо шуда истода бошад, то хондан баста бошад</b><br><span class="note">Вақте аз вақти намоз <b>20%</b> монда бошад ва намоз қайд нашуда бошад, ҳамин барномаҳо то он даме ки намозро хонда «Хондам» зер накунед, кушода намешаванд.</span></span><input type="checkbox" id="blkQz"></label>
       <div class="field"><label for="blkMin">Чанд дақиқа баста бошад (аз азон)</label><select id="blkMin"><option value="15">15 дақиқа</option><option value="20">20 дақиқа</option><option value="25">25 дақиқа</option><option value="30">30 дақиқа</option><option value="45">45 дақиқа</option><option value="60">1 соат</option></select></div>
@@ -1740,12 +1746,12 @@ if(NT_EN)(function(){var C={},cy=/[\u0400-\u04FF]/;
     <h2 class="sec">Рӯза ва занон</h2>
     <div class="card stack">
       <div class="field"><label for="fastCard">Корти рӯза дар саҳифаи «Имрӯз»</label><select id="fastCard"><option value="ram">Танҳо дар моҳи Рамазон</option><option value="always">Ҳамеша (рӯзаи нафл)</option><option value="off">Пинҳон</option></select></div>
-      <label class="switch"><span><b>Ҳолати занон (айёми узр)</b><br><span class="note">Дар саҳифаи «Имрӯз» тугмаи «Айёми узр» пайдо мешавад. Дар ин рӯзҳо намозҳо қазо ҳисоб намешаванд, пайдарпайӣ канда намешавад ва огоҳиҳо, азон ва бастани барномаҳо хомӯш мешаванд.</span></span><input type="checkbox" id="womenOn"></label>
+      <label class="switch"><span><b>Ҳолати занон (айёми узр)</b><br><span class="note" id="womNt">Дар саҳифаи «Имрӯз» тугмаи «Айёми узр» пайдо мешавад. Дар ин рӯзҳо намозҳо қазо ҳисоб намешаванд, пайдарпайӣ канда намешавад ва огоҳиҳо, азон ва бастани барномаҳо хомӯш мешаванд.</span></span><input type="checkbox" id="womenOn"></label>
     </div>
 
     <h2 class="sec">Вақти хоб</h2>
     <div class="card stack">
-      <label class="switch"><span><b>Шабона телефон баста шавад</b><br><span class="note">Дар ин вақт телефон то охири вақт кушода намешавад, танҳо экрани сабз: «Алон вақти хоб аст». Хомӯш кардан мумкин нест. Танҳо занги фавқулода ва соати зангдор кор мекунанд.</span></span><input type="checkbox" id="slpOn"></label>
+      <label class="switch"><span><b id="slpH">Шабона телефон баста шавад</b><br><span class="note" id="slpNt">Дар ин вақт телефон то охири вақт кушода намешавад, танҳо экрани сабз: «Алон вақти хоб аст». Хомӯш кардан мумкин нест. Танҳо занги фавқулода ва соати зангдор кор мекунанд.</span></span><input type="checkbox" id="slpOn"></label>
       <div class="slptimes"><div class="field"><label for="slpFrom">Аз соати</label><input type="time" id="slpFrom" value="00:00"></div><div class="field"><label for="slpTo">То соати</label><input type="time" id="slpTo" value="04:00"></div></div>
       <div class="note" id="slpInfo"></div>
       <button class="btn" id="slpPrev" type="button">Намунаи экранро дидан</button>
@@ -1760,6 +1766,11 @@ if(NT_EN)(function(){var C={},cy=/[\u0400-\u04FF]/;
       <div class="note" id="meNote">Соҳиби барнома танҳо инҳоро мебинад: ном, почтаи электронӣ, модели телефон, рақами махсуси барнома дар ин телефон, версия, аввалин ва охирин кушодани барнома. Намозҳо, макон ва садои шумо дар ин рӯйхат нестанд.</div>
       <div class="field"><label for="meName">Номи шумо барои соҳиби барнома</label><input id="meName" maxlength="30" autocomplete="off" placeholder="Масалан: Умарҷон"></div>
       <div class="field"><label for="meMail">Почтаи шумо барои соҳиби барнома</label><div class="me-m"><input id="meMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="nom@gmail.com"><button class="btn" id="mePk2" type="button">Интихоб</button></div></div>
+      <a class="btn" id="prGo" href="#priv" style="display:block;text-align:center;text-decoration:none;color:inherit">Сиёсати махфият</a>
+      <button class="btn ghost" id="srvW" type="button">Маълумоти маро аз сервер пок кардан</button>
+      <div id="srvC" hidden class="confirm">Ном, почта, модели телефон ва натиҷаҳои мусобиқаи шумо аз сервер пок мешаванд ва аз гурӯҳ мебароед. Қайдҳои намоз дар ҳамин телефон мемонанд.
+        <div class="row" style="margin-top:8px"><button class="btn" id="srvY" type="button">Ҳа, пок кун</button><button class="btn ghost" id="srvN" type="button">Не</button></div>
+      </div>
       <button class="btn ghost" id="wipe">Тоза кардани ҳамаи қайдҳо</button>
       <div id="wipeConfirm" hidden class="confirm">Ҳамаи қайдҳои намоз, қазо ва тасбеҳ пок мешаванд.
         <div class="row" style="margin-top:8px"><button class="btn" id="wipeYes">Ҳа, пок кун</button><button class="btn ghost" id="wipeNo">Не</button></div>
@@ -1895,6 +1906,8 @@ const TARGETS=[33,99,100,1000];
 const store={get(k,d){try{const v=localStorage.getItem('nt.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('nt.'+k,JSON.stringify(v))}catch(e){}}};
 let S=Object.assign({city:'dubai',custom:null,method:'dubai',asr:1,sound:false,notify:true,remind:true,dremind:true,rlevel:2,wuduAsk:true,wuduLock:true,iqOn:true,iq:{fajr:20,dhuhr:20,asr:20,maghrib:10,isha:20}},store.get('settings',{}));
 const NATIVE=(typeof window.NT==='object'&&window.NT)?window.NT:null;
+/* the edition from Google Play: updates come from there and it closes no other apps */
+const SHOP=(()=>{try{return!!(NATIVE&&NATIVE.store&&NATIVE.store())}catch(e){return false}})();
 let LOG=store.get('log',{});let FIRST=store.get('first','');if(!store.get('firstTs',0))store.set('firstTs',Date.now());
 let QZ=Object.assign({fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0,witr:0,paid:0},store.get('qaza',{}));
 let TS=Object.assign({d:0,target:33,count:0,day:'',total:0},store.get('tasbeh',{}));
@@ -2520,7 +2533,7 @@ window.addEventListener('focus',()=>{pullWMarks()});
 const BLK_APPS=[['yt','YouTube','#E62117','▶'],['tt','TikTok','#111','♪'],['ig','Instagram','#C13584','◎'],['fb','Facebook','#1877F2','f'],['tg','Telegram','#2AA3E0','✈']];
 function blkCfg(){const b=S.block||{};return{on:b.on===true,qz:b.qz===true,slp:b.slp===true,sf:b.sf||'00:00',st:b.st||'04:00',min:+b.min||20,apps:Object.assign({yt:true,tt:true,ig:true,fb:true,tg:true},b.apps||{})}}
 function blkPush(){try{NATIVE&&NATIVE.setBlock&&NATIVE.setBlock(JSON.stringify(blkCfg()))}catch(e){}}
-function renderBlock(){const c=blkCfg();$('blkOn').checked=c.on;$('blkQz').checked=c.qz;$('blkMin').value=String(c.min);
+function renderBlock(){if(SHOP){const h=$('blkH');if(h)h.remove();$('blkC').hidden=true;return}const c=blkCfg();$('blkOn').checked=c.on;$('blkQz').checked=c.qz;$('blkMin').value=String(c.min);
   $('blkApps').innerHTML=BLK_APPS.map(([k,n,col,ic])=>'<button type="button" data-blk="'+k+'" aria-pressed="'+!!c.apps[k]+'"><i style="background:'+col+'">'+ic+'</i>'+n+'</button>').join('');
   const st=$('blkSt');let ok=false;try{ok=!!(NATIVE&&NATIVE.blockReady&&NATIVE.blockReady())}catch(e){}
   if(!NATIVE){st.className='blkst';st.innerHTML=$t('Ин имконият танҳо дар <b>APK</b> (телефони Android) кор мекунад.');return}
@@ -2550,9 +2563,11 @@ function slpWin(now){const c=slpCfg(),L=loc(),ymd=ymdIn(now,L.tz);const [fh,fm]=
 function renderSleep(){const c=slpCfg();$('slpOn').checked=c.on;$('slpFrom').value=c.from;$('slpTo').value=c.to;
   const [fh,fm]=c.from.split(':').map(Number),[th,tm]=c.to.split(':').map(Number);let mins=(th*60+tm)-(fh*60+fm);if(mins<=0)mins+=1440;
   const L=loc(),W=windowsFor(addDays(prayerDay(),1));
-  $('slpInfo').innerHTML=(c.on?$t('✓ Фаъол. '):'')+$t('Ҳар шаб <b>')+c.from+' – '+c.to+'</b> ('+Math.floor(mins/60)+$t(' соат')+(mins%60?' '+(mins%60)+$t(' дақ'):'')+$t('). Бомдод тақрибан <b>')+hm(W.fajr[0],L.tz)+'</b>.'+(NATIVE?'':$t(' Танҳо дар APK кор мекунад.'))+(NATIVE&&NATIVE.blockReady&&!NATIVE.blockReady()?$t(' <b>Иҷозати болоро (Accessibility) диҳед.</b>'):'')}
+  $('slpInfo').innerHTML=(c.on?$t('✓ Фаъол. '):'')+$t('Ҳар шаб <b>')+c.from+' – '+c.to+'</b> ('+Math.floor(mins/60)+$t(' соат')+(mins%60?' '+(mins%60)+$t(' дақ'):'')+$t('). Бомдод тақрибан <b>')+hm(W.fajr[0],L.tz)+'</b>.'+(NATIVE?'':$t(' Танҳо дар APK кор мекунад.'))+(SHOP?(NATIVE.overlayReady&&!NATIVE.overlayReady()?$t(' <b>Барои он иҷозати «Нишон додан дар болои барномаҳои дигар» лозим аст.</b> <button class="btn" id="slpGr" type="button">Иҷозат додан</button>'):''):NATIVE&&NATIVE.blockReady&&!NATIVE.blockReady()?$t(' <b>Иҷозати болоро (Accessibility) диҳед.</b>'):'');
+  if($('slpGr'))$('slpGr').onclick=()=>{try{NATIVE.openOverlaySettings()}catch(e){}}}
+if(SHOP){$('slpH').textContent=$t('Экрани хоби шабона');$('slpNt').textContent=$t('Дар ин вақт дар болои барномаҳо экрани сабз меистад: «Алон вақти хоб аст». Занг ва соати зангдор кор мекунанд. Бо тугмаи «Имшаб хомӯш кардан» онро ҳар вақт мепӯшед.')}
 function slpSave(c){const b=Object.assign({},S.block||{});b.slp=c.on;b.sf=c.from;b.st=c.to;S.block=b;save();blkPush();renderSleep()}
-$('slpOn').onchange=e=>{const c=slpCfg();c.on=e.target.checked;slpSave(c);toast(c.on?$t('Шабона аз ')+c.from+$t(' то ')+c.to+$t(' телефон баста мешавад'):$t('Вақти хоб хомӯш шуд'))};
+$('slpOn').onchange=e=>{const c=slpCfg();c.on=e.target.checked;slpSave(c);toast(!c.on?$t('Вақти хоб хомӯш шуд'):SHOP?$t('Экрани хоб фаъол шуд'):$t('Шабона аз ')+c.from+$t(' то ')+c.to+$t(' телефон баста мешавад'))};
 $('slpFrom').onchange=e=>{const c=slpCfg();if(e.target.value)c.from=e.target.value;slpSave(c)};
 $('slpTo').onchange=e=>{const c=slpCfg();if(e.target.value)c.to=e.target.value;slpSave(c)};
 let slpT=null;
@@ -2662,10 +2677,10 @@ function calcStreak(){let n=0,d=todayYMD,g=0;const ok=y=>onTimeCount(y)+exCount(
 function compSummary(){const now=Date.now(),pd=prayerDay(),W=windowsFor(pd);let pts=0,on=0,jm=0,late=0,miss=0,elig=0;
   for(let i=0;i<7;i++){const y=addDays(pd,-i);if(y<FIRST)continue;const d=daySum(y,now);
     pts+=(d.ontime-d.jamaat)*2+d.jamaat*3+d.late;on+=d.ontime;jm+=d.jamaat;late+=d.late;miss+=d.missed;elig+=d.ontime+d.late+d.missed}
-  const st=TRACK.map(p=>{const r=rec(pd,p.k);if(!r)return now>=W[p.k][1]?'missed':'';return r.s==='ex'?'ex':r.s==='missed'?'missed':r.s==='late'?'late':r.j?'jamaat':'ontime'});
+  const st=TRACK.map(p=>{const r=rec(pd,p.k);if(!r)return now>=W[p.k][1]?'missed':'';return r.s==='ex'?'':r.s==='missed'?'missed':r.s==='late'?'late':r.j?'jamaat':'ontime'});/* excused days are not told to the group */
   const q=QK.reduce((a,[k])=>a+QZ[k],0),dd=[];for(let i=6;i>=0;i--){const y=addDays(pd,-i);const x=y<FIRST?null:daySum(y,now);dd.push(x&&x.pct!=null?x.pct:0)}
   const L=loc(),wk=[];for(let i=6;i>=0;i--){const y=addDays(pd,-i);if(y<FIRST)continue;const Wy=windowsFor(y);
-    wk.push({d:y,s:TRACK.map(p=>{const r=rec(y,p.k);if(!r)return now>=Wy[p.k][1]?'missed':'';return r.s==='ex'?'ex':r.s==='missed'?'missed':r.s==='late'?'late':r.j?'jamaat':'ontime'}),
+    wk.push({d:y,s:TRACK.map(p=>{const r=rec(y,p.k);if(!r)return now>=Wy[p.k][1]?'missed':'';return r.s==='ex'?'':r.s==='missed'?'missed':r.s==='late'?'late':r.j?'jamaat':'ontime'}),
       t:TRACK.map(p=>{const r=rec(y,p.k);return r&&r.at&&r.s!=='missed'&&r.s!=='ex'?hm(r.at,L.tz):''})})}
   return{n:CMP.name,u:now,pd,st,pts,dd,wk,pct:elig?Math.round((on+late*.5)/elig*100):0,miss,on,jm,late,s:calcStreak(),q}}
 /* auth */
@@ -2764,7 +2779,7 @@ function renderComp(offline){const live=compLive(),demo=!live;
       '<div class="cb-chips">'+(m.s?'<span class="fl">'+m.s+$t(' рӯз пайдарпай</span>'):'')+(m.miss?'<span class="qz">'+m.miss+$t(' қазо</span>'):$t('<span class="ok">бе қазо</span>'))+'</div></div>'+
       '<div class="cb-r"><b class="num">'+m.pct+'%</b><small class="num">'+m.pts+$t(' хол</small></div>')+(own&&!me?'<button class="cb-kick" type="button" data-kick="'+escapeHTML(m.id)+'" data-kn="'+escapeHTML(m.n||'')+$t('" aria-label="Хориҷ кардани ')+escapeHTML(m.n||'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>':'')+'</div>'}).join('')+(own?$t('<p class="cb-ownnote">★ Шумо соҳиби гурӯҳ ҳастед. Барои хориҷ кардани иштирокчӣ тугмаи ✕-ро зер кунед.</p>'):'');
   $('cmpUpd').textContent=live?(offline?$t('Интернет нест'):(CMPC?hm(CMPC.at,loc().tz):$t('Навсозӣ'))):$t('Намуна');
-  const msg=$t('Ассалому алейкум! Биё дар НАМОЗХОН TJ дар намоз мусобиқа кунем. Коди гурӯҳ: ')+(live?CMP.code:'K7M2QX')+$t('\nБарномаро аз ин ҷо гир: https://github.com/saidumarjo/namaztraker/releases/latest');
+  const msg=$t('Ассалому алейкум! Биё дар НАМОЗХОН TJ дар намоз мусобиқа кунем. Коди гурӯҳ: ')+(live?CMP.code:'K7M2QX')+$t('\nБарномаро аз ин ҷо гир: ')+(SHOP?'https://play.google.com/store/apps/details?id=tj.namozkhon.app':'https://github.com/saidumarjo/namaztraker/releases/latest');
   $('cmpShare').href='https://wa.me/?text='+encodeURIComponent(msg);
   ($('compTileSub')||{}).textContent=live&&CMP.code&&myR?$t('Ҷои шумо: ')+myR+$t(' аз ')+list.length:$t('Бо 5–6 дӯст рақобат кунед')}
 $('cmpList').addEventListener('click',e=>{const b=e.target.closest('[data-kick]');if(!b)return;const id=b.dataset.kick,n=b.dataset.kn;
@@ -2940,7 +2955,8 @@ $('mSheet').addEventListener('click',e=>{if(e.target.id==='mSheet')$('mSheet').h
 
 
 /* ---------- floating iqamah countdown over other apps (APK) ---------- */
-function ovAskRender(){const el=$('ovAsk');let need=false;try{need=!!(NATIVE&&NATIVE.overlayReady&&S.ovOn!==false&&!NATIVE.overlayReady())}catch(e){}el.hidden=!need}
+function ovAskRender(){const el=$('ovAsk');let need=false;try{need=!!(NATIVE&&NATIVE.overlayReady&&S.ovOn!==false&&!NATIVE.overlayReady())}catch(e){}el.hidden=!need;let ex=false;try{ex=!!(NATIVE&&NATIVE.exactReady&&S.notify!==false&&!NATIVE.exactReady())}catch(e){}$('exAsk').hidden=!ex}
+$('exAskBtn').onclick=()=>{try{NATIVE.openExactSettings()}catch(e){}};
 $('ovAskBtn').onclick=()=>{try{NATIVE.openOverlaySettings()}catch(e){}};
 window.addEventListener('focus',()=>{try{ovAskRender()}catch(e){}});
 function ovRender(){ovAskRender();const on=S.ovOn!==false;$('ovOn').checked=on;const st=$('ovSt');
@@ -2969,12 +2985,13 @@ function hayzEnd(){const now=Date.now();S.hayz={on:false};save();
 function renderHayz(){const el=$('hayzBar');if(S.women!==true){el.hidden=true;return}el.hidden=false;
   if(hayzOn()){const f=S.hayz.from;el.className='hayz';el.innerHTML=$t('<span><b>Айёми узр</b> аз ')+escapeHTML(f.slice(8)+'.'+f.slice(5,7))+$t('. Намозҳо қазо ҳисоб намешаванд.</span><button type="button" id="hzEnd">Тамом шуд</button>');$('hzEnd').onclick=hayzEnd}
   else{el.className='hayz off';el.innerHTML=$t('<span></span><button type="button" id="hzStart">Айёми узр сар шуд</button>');$('hzStart').onclick=hayzStart}}
+if(SHOP)$('womNt').textContent=$t('Дар саҳифаи «Имрӯз» тугмаи «Айёми узр» пайдо мешавад. Дар ин рӯзҳо намозҳо қазо ҳисоб намешаванд, пайдарпайӣ канда намешавад ва огоҳиҳо бо азон хомӯш мешаванд.');
 $('womenOn').onchange=e=>{S.women=e.target.checked;if(!S.women&&hayzOn())hayzEnd();save();renderHayz()};
 
 /* ---------- app update: the release marked "latest" on GitHub is offered to every phone ---------- */
 const UPV=(()=>{try{return NATIVE&&NATIVE.versionCode?+NATIVE.versionCode():0}catch(e){return 0}})();
 let upR=null,upT=0,upS='',upP=0;
-const upGet=async say=>{if(!UPV)return;if(!say&&Date.now()-upT<6*36e5)return;upT=Date.now();
+const upGet=async say=>{if(!UPV||SHOP)return;if(!say&&Date.now()-upT<6*36e5)return;upT=Date.now();
   try{const r=await fetch('https://api.github.com/repos/saidumarjo/namaztraker/releases/latest');if(!r.ok)throw 0;const j=await r.json(),n=+((/^v1\.0\.(\d+)$/.exec(j.tag_name)||[])[1]||0),a=(j.assets||[]).find(x=>/\.apk$/.test(x.name));
     upR=n>UPV&&a?{n,url:a.browser_download_url,notes:String(j.body||'').slice(0,400)}:null;if(say){if(upR){store.set('updlater',null);location.hash='today'}else toast($t('Шумо версияи охиринро доред'))}renderUpd()}
   catch(e){upT=Date.now()-5.5*36e5;if(say)toast($t('Санҷида нашуд. Интернетро санҷед'))}};
@@ -2984,7 +3001,7 @@ function renderUpd(){const b=$('updBox'),l=store.get('updlater',null);if(!upR||(
 $('updBox').onclick=e=>{const b=e.target.closest('[data-up]');if(!b||!upR)return;const k=b.dataset.up;
   if(k==='later'){upS='';store.set('updlater',{n:upR.n,t:Date.now()+864e5});renderUpd()}else if(k==='web')location.href=upR.url;else{upS='load';upP=0;renderUpd();try{NATIVE.update(upR.url,upR.n)}catch(x){upS='err';renderUpd()}}};
 window.ntUpd=(st,p)=>{upS=st;upP=p||0;renderUpd()};
-$('updChk').hidden=!UPV;$('updChk').onclick=()=>upGet(true);
+$('updChk').hidden=!UPV||SHOP;if(SHOP)document.querySelectorAll('#updSend>:not([href="#users"])').forEach(x=>x.remove());$('updChk').onclick=()=>upGet(true);
 /* the owner's button: always in the web version, in the app after 7 taps on the version; GitHub asks for the owner's sign-in anyway */
 let upTap=0,upTapT=0;const upOwn=()=>{$('updSend').hidden=!!NATIVE&&!store.get('owner',0)};upOwn();
 $('abVer').onclick=()=>{if(!NATIVE)return;clearTimeout(upTapT);upTapT=setTimeout(()=>upTap=0,2500);if(++upTap<7)return;upTap=0;const on=store.get('owner',0)?0:1;store.set('owner',on);upOwn();toast(on?$t('Тугмаи соҳиб фаъол шуд'):$t('Тугмаи соҳиб пинҳон шуд'))};
@@ -2999,20 +3016,32 @@ const DEV=(()=>{let d=null;try{d=NATIVE&&NATIVE.device?JSON.parse(NATIVE.device(
 /* asked once; nothing is sent before the person has seen what goes to the owner (ok 2 = the text that names the e-mail too) */
 function meAsk(){if(!compLive()||ME.ok>1||STP||!$('meSheet').hidden||document.getElementById('splash')||['wsheet','usheet','wlock'].some(i=>!$(i).hidden))return;$('meIn').value=ME.name||CMP.name||'';$('meMl').value=ME.mail||'';meEr('');$('meSheet').hidden=false}
 const meAddr=v=>{v=String(v||'').trim().toLowerCase();return v.length<=80&&/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]{2,}$/.test(v)?v:''},meEr=t=>{$('meEr').textContent=t;$('meEr').hidden=!t};
-const meDone=m=>{ME.name=$('meIn').value.trim().slice(0,30);ME.mail=m;$('meSheet').hidden=true;$('meName').value=ME.name;$('meMail').value=m;if(!NATIVE)return;ME.ok=2;ME.last=0;meSave();meBeat(true)};
+const meDone=m=>{ME.name=$('meIn').value.trim().slice(0,30);ME.mail=m;$('meSheet').hidden=true;$('meName').value=ME.name;$('meMail').value=m;if(!NATIVE)return;ME.ok=2;ME.off=0;ME.last=0;meSave();meBeat(true)};
 $('meGo').onclick=()=>{const v=$('meMl').value.trim(),m=meAddr(v);if(m)meDone(m);else meEr(v?$t('Почта нодуруст аст.'):$t('Почтаро интихоб кунед ё нависед.'))};$('meNo').onclick=()=>meDone('');
 /* the phone shows its own list of accounts, the app gets only the chosen address and never a password */
 let mePkTo='meMl';const mePick=to=>{mePkTo=to;if(NATIVE&&NATIVE.pickAccount)try{NATIVE.pickAccount();return}catch(e){}window.ntAcc('',1)};$('mePk').onclick=()=>mePick('meMl');$('mePk2').onclick=()=>mePick('meMail');
 window.ntAcc=(m,web)=>{m=meAddr(m);const inS=mePkTo==='meMl';if(!m){const t=web&&!NATIVE?$t('Дар APK ин ҷо рӯйхати ҳисобҳои телефон кушода мешавад.'):$t('Ҳисоб интихоб нашуд. Почтаро дастӣ нависед.');if(inS)meEr(t);else toast(t);return}$(mePkTo).value=m;if(inS)meEr('');else $('meMail').onchange()};
-$('meMail').value=ME.mail||'';$('meMail').onchange=()=>{const v=$('meMail').value.trim(),m=meAddr(v);if(v&&!m){toast($t('Почта нодуруст аст.'));return}ME.mail=m;ME.last=0;meSave();meBeat(true);toast(m?$t('Почта сабт шуд'):$t('Почта пок шуд'))};
-$('meName').value=ME.name||'';$('meName').onchange=()=>{ME.name=$('meName').value.trim().slice(0,30);ME.last=0;meSave();meBeat(true);toast($t('Ном сабт шуд'))};
-async function meBeat(now){if(!compLive()||!(ME.ok>1)||meBusy||document.hidden)return;const t=Date.now();if(!now&&t-meLook<4*6e4)return;meLook=t;meBusy=true;
+$('meMail').value=ME.mail||'';$('meMail').onchange=()=>{const v=$('meMail').value.trim(),m=meAddr(v);if(v&&!m){toast($t('Почта нодуруст аст.'));return}ME.mail=m;ME.off=0;ME.last=0;meSave();meBeat(true);toast(m?$t('Почта сабт шуд'):$t('Почта пок шуд'))};
+$('meName').value=ME.name||'';$('meName').onchange=()=>{ME.name=$('meName').value.trim().slice(0,30);ME.off=0;ME.last=0;meSave();meBeat(true);toast($t('Ном сабт шуд'))};
+async function meBeat(now){if(!compLive()||!(ME.ok>1)||(ME.off&&!STP)||meBusy||document.hidden)return;const t=Date.now();if(!now&&t-meLook<4*6e4)return;meLook=t;meBusy=true;
   try{const st=await fsReq('GET','stops/'+DEV.id);if(!!st!==!!STP){stSet(!!st);return st}
-    if(!STP&&t-(ME.last||0)>=10*6e4){const a=await fbToken();if(!ME.first)ME.first=t;
+    if(!STP&&!ME.off&&t-(ME.last||0)>=10*6e4){const a=await fbToken();if(!ME.first)ME.first=t;
       const f={name:sv(ME.name||''),mail:sv(ME.mail||''),phone:sv(DEV.phone),dev:sv(DEV.id),ver:iv(UPV),first:iv(ME.first),last:iv(t)},put=()=>fsReq('PATCH','users/'+a.uid,{fields:f});
       try{await put()}catch(e){if(!/fs 403/.test(String(e)))throw e;delete f.mail;await put()/* rules from before the e-mail */}ME.last=t;meSave()}
     return st}
   catch(e){return undefined}finally{meBusy=false}}
+/* everything about this person on the server: the contest, the owner's list and the hidden account itself */
+async function srvWipe(){if(!compLive()){toast($t('Версияи веб ба сервер чизе намефиристад.'));return}const b=$('srvY');b.disabled=true;
+  try{if(FBA){const a=await fbToken(),no=e=>{if(!/fs 403/.test(String(e)))throw e};
+      if(CMP.code)try{await fsReq('DELETE','groups/'+CMP.code+'/members/'+a.uid)}catch(e){no(e)}
+      try{await fsReq('DELETE','users/'+a.uid)}catch(e){no(e);/* older rules: the row is emptied instead */
+        const f={name:sv(''),mail:sv(''),phone:sv(''),dev:sv('0'.repeat(32)),ver:iv(0),first:iv(0),last:iv(0)};
+        try{await fsReq('PATCH','users/'+a.uid,{fields:f})}catch(x){no(x);let g=null;try{g=await fsReq('GET','users/'+a.uid)}catch(y){no(y)}if(g||ME.last>0)throw x}}
+      const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:a.token})});if(!r.ok&&r.status!==400)throw 0}
+    FBA=null;store.set('fb',null);ME={name:'',mail:'',ok:2,off:1,first:0,last:0};meSave();$('meName').value=$('meMail').value='';
+    CMP={name:'',code:'',gname:''};cmpSave();CMPC=null;store.set('comp_cache',null);try{renderComp()}catch(e){}$('srvC').hidden=true;toast($t('Маълумоти шумо аз сервер пок шуд'))}
+  catch(e){toast($t('Пок нашуд. Интернетро санҷед ва аз нав кӯшиш кунед.'))}finally{b.disabled=false}}
+$('srvW').onclick=()=>{$('srvC').hidden=!$('srvC').hidden};$('srvN').onclick=()=>{$('srvC').hidden=true};$('srvY').onclick=srvWipe;
 function stSet(on){STP=on?1:0;store.set('stop',STP);if(on)stShow();else location.reload()}
 function nativeOff(){try{hvStop()}catch(e){}const f=(k,...a)=>{try{if(NATIVE&&NATIVE[k])NATIVE[k](...a)}catch(e){}};
   f('schedule','[]');f('setHadith',JSON.stringify({on:false,every:60,list:[]}));f('setSalavot',JSON.stringify(Object.assign({},SV,{on:false})));f('setBlock',JSON.stringify(Object.assign(blkCfg(),{on:false,qz:false,slp:false})));f('setOverlay',false);f('setWuduLock',false);f('qCmd','stop');f('amb',JSON.stringify({id:'',va:0,vq:100,rd:false,left:0}));f('stopAdhan')}
@@ -3028,7 +3057,7 @@ async function owIn(m,p){const j=await owPost('https://identitytoolkit.googleapi
 async function owTok(){if(OWN.exp>Date.now()+6e4)return OWN;const j=await owPost('https://securetoken.googleapis.com/v1/token','grant_type=refresh_token&refresh_token='+encodeURIComponent(OWN.refresh),true);OWN=Object.assign({},OWN,{token:j.id_token,refresh:j.refresh_token,exp:Date.now()+(+j.expires_in)*1000});store.set('own',OWN);return OWN}
 const usAll=async(c,t)=>{const o=[];let pg='';for(let i=0;i<20;i++){const j=await fsReq('GET',c,null,'pageSize=300'+(pg?'&pageToken='+encodeURIComponent(pg):''),t);((j&&j.documents)||[]).forEach(d=>{const f=d.fields||{},g=k=>f[k]?(f[k].stringValue!=null?f[k].stringValue:+f[k].integerValue||0):'';o.push({id:d.name.split('/').pop(),name:g('name'),mail:g('mail'),phone:g('phone'),dev:g('dev'),ver:+g('ver')||0,first:+g('first')||0,last:+g('last')||0,at:+g('at')||0})});pg=j&&j.nextPageToken;if(!pg)break}return o};
 /* one phone is one line, also after it was installed again */
-function usJoin(us,st){const m={};us.sort((a,b)=>b.last-a.last).forEach(u=>{const x=m[u.dev];if(!x)m[u.dev]=Object.assign({},u);else{x.first=Math.min(x.first||u.first,u.first||x.first);if(!x.name)x.name=u.name;if(!x.mail)x.mail=u.mail}});
+function usJoin(us,st){const m={};us=us.filter(u=>u.last>0);us.sort((a,b)=>b.last-a.last).forEach(u=>{const x=m[u.dev];if(!x)m[u.dev]=Object.assign({},u);else{x.first=Math.min(x.first||u.first,u.first||x.first);if(!x.name)x.name=u.name;if(!x.mail)x.mail=u.mail}});
   st.forEach(s=>{const x=m[s.id]||(m[s.id]={dev:s.id,name:s.name,phone:s.phone,ver:0,first:0,last:0});x.off=s.at||1});return Object.values(m).sort((a,b)=>b.last-a.last)}
 async function usLoad(){if(usBusy)return;usBusy=true;usErr='';usDraw();try{const t=await owTok();const[u,s]=await Promise.all([usAll('users',t),usAll('stops',t)]);US={at:Date.now(),l:usJoin(u,s)}}
   catch(e){const m=String(e&&e.message);if(/TOKEN_EXPIRED|USER_NOT_FOUND|USER_DISABLED|INVALID_REFRESH|fs 401/.test(m)){OWN=null;store.set('own',null);usErr=$t('Аз нав дароед.')}else usErr=/fs 403/.test(m)?$t('Firebase иҷозат надод. Қоидаҳои навро гузоред ва почтаро санҷед.'):$t('Рӯйхат кушода нашуд. Интернетро санҷед')}usBusy=false;usDraw()}
@@ -3067,7 +3096,8 @@ service cloud.firestore {
     }
     match /users/{uid} {
       allow get: if owner() || (request.auth != null && request.auth.uid == uid);
-      allow list, delete: if owner();
+      allow list: if owner();
+      allow delete: if owner() || (request.auth != null && request.auth.uid == uid);
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['name', 'mail', 'phone', 'dev', 'ver', 'first', 'last'])
@@ -3084,7 +3114,7 @@ service cloud.firestore {
       allow list, create, update, delete: if owner();
     }
     match /groups/{code} {
-      allow read: if request.auth != null;
+      allow get: if request.auth != null;
       allow create: if request.auth != null
         && request.resource.data.owner == request.auth.uid;
       allow update: if request.auth != null
@@ -3108,6 +3138,45 @@ const usMailOk=()=>{const m=$('usMail').value.trim().toLowerCase();return/^[a-z0
 const usRuDraw=()=>{$('usRu').value=usRules(usMailOk()||'EMAIL')};usRuDraw();$('usMail').oninput=usRuDraw;
 $('usCp').onclick=async()=>{if(!usMailOk()){toast($t('Аввал почтаро дуруст нависед'));$('usMail').focus();return}const x=$('usRu');let ok=false;try{await navigator.clipboard.writeText(x.value);ok=true}catch(e){x.focus();x.select();try{ok=document.execCommand('copy')}catch(y){}}toast(ok?$t('Қоидаҳо нусха шуданд'):$t('Матнро дастӣ нусха кунед'))};
 
+/* ---------- privacy page: the same text is in PRIVACY.md (tools/play/privacy.mjs) ---------- */
+const PRIV=()=>[
+ ['',[$t('Ин саҳифа мефаҳмонад, ки барномаи НАМОЗХОН TJ (барномасоз: Умарҷон) кадом маълумотро истифода мебарад, он дар куҷост ва чӣ тавр онро пок кардан мумкин аст. Санаи эътибор: 31 декабри 2026.'),
+  $t('Дар барнома реклама ва хизматҳои таҳлилӣ (analytics) нестанд. Маълумоти шумо фурӯхта намешавад.')]],
+ [$t('Он чӣ танҳо дар телефони шумо мемонад'),[[
+  $t('Қайдҳои намоз, қазо, рӯза, хатм, тасбеҳ, ӯҳдадориҳо ва «Айёми узр».'),
+  $t('Танзимот, файлҳои садо ва видео, ки худатон илова мекунед, ва расмҳои қориён.'),
+  $t('Санҷиши қироат: садои микрофон дар худи телефон коркард мешавад. Он сабт намешавад ва ба ҷое фиристода намешавад.')],
+  $t('Агар дар телефон нусхабардории худи Android (Google) фаъол бошад, Android метавонад маълумоти барномаро ба ҳисоби Google-и худи шумо нусха кунад. Инро дар танзимоти телефон хомӯш кардан мумкин аст.')]],
+ [$t('Он чӣ ба сервер меравад'),[
+  $t('Барнома ҳангоми истифода ба сервери Google Firebase, ки онро барномасоз идора мекунад, инҳоро мефиристад:'),[
+  $t('ном ва почтаи электронӣ, агар шумо онҳоро нависед (почта ҳатмӣ нест);'),
+  $t('модели телефон, рақами махсуси барнома дар ин телефон, версияи барнома, вақти аввалин ва охирин кушодан.')],
+  $t('Ин рӯйхатро танҳо барномасоз мебинад. Он барои он лозим аст, ки ӯ бидонад кӣ барномаро истифода мебарад, ба корбарон ёрӣ расонад ва истифодаи нодурустро қатъ карда тавонад.'),
+  $t('Агар худатон ба «Мусобиқа» дохил шавед, ном ва натиҷаҳои намози 7 рӯзи охиратон (хондашуда, бо ҷамоат, дер, қазо, вақти қайд, холҳо, шумораи қазоҳо) ба ҳамон сервер мераванд ва онҳоро касоне мебинанд, ки коди гурӯҳро доранд. «Айёми узр» ба гурӯҳ гуфта намешавад.')]],
+ [$t('Хизматҳое, ки барнома бо онҳо пайваст мешавад'),[
+  $t('Ҳангоми пайваст ин хизматҳо, мисли ҳар сайт, суроғаи IP-и телефонро мебинанд:'),[
+  $t('Open-Meteo: обу ҳаво. Ба он макони тақрибӣ (бо дақиқии тақрибан 1 км) бе ном фиристода мешавад.'),
+  $t('EveryAyah.com ва MP3Quran.net: садои қориён.'),
+  $t('Tilawa.dev: як бор боргирии модели санҷиши қироат.'),
+  $t('Google Fonts: шрифтҳо. Google Firebase: рӯйхати болоӣ ва мусобиқа.'),
+  $t('Ҷустуҷӯи овозӣ: садо ба хизмати шинохти нутқи худи телефон (одатан Google) дода мешавад ва онро ҳамон хизмат коркард мекунад.')]]],
+ [$t('Иҷозатҳо ва барои чӣ лозиманд'),[[
+  $t('Макон: ҳисоби вақти намоз, қибла ва обу ҳаво. Танҳо ҳангоми кушода будани барнома. Шаҳрро дастӣ ҳам интихоб кардан мумкин аст.'),
+  $t('Микрофон: санҷиши қироат ва ҷустуҷӯи овозӣ, танҳо баъди зер кардани тугма.'),
+  $t('Огоҳиҳо ва зангҳои дақиқ: азон ва ёдрасҳо сари вақт.'),
+  $t('Нишон додан дар болои барномаҳои дигар: ҳисоби то қомат, ҳадис ва экрани хоб.')],
+  $t('Ҳар иҷозатро рад кардан ё баъд аз танзимоти телефон гирифтан мумкин аст.')]],
+ [$t('Чӣ қадар нигоҳ дошта мешавад ва чӣ тавр пок кардан'),[
+  $t('Маълумоти сервер то он даме мемонад, ки шумо онро пок кунед.'),[
+  $t('Дар барнома: Танзимот → Маълумот → «Маълумоти маро аз сервер пок кардан». Ҳама чиз дарҳол пок мешавад.'),
+  $t('Агар барнома дигар насб набошад: ба почтаи барномасоз, ки дар саҳифаи НАМОЗХОН TJ дар Google Play навишта шудааст, аз ҳамон почтае, ки дар барнома навишта будед, нависед. Маълумот дар 30 рӯз пок мешавад.'),
+  $t('Қайдҳои дохили телефон: Танзимот → Маълумот → «Тоза кардани ҳамаи қайдҳо», ё барномаро нест кунед.')]]],
+ [$t('Амният ва кӯдакон'),[
+  $t('Маълумот бо пайвасти рамзгузоришуда (HTTPS) фиристода мешавад. Барнома махсус барои кӯдакони то 13-сола сохта нашудааст ва дидаву дониста маълумоти онҳоро намегирад.')]],
+ [$t('Тағйирот ва тамос'),[
+  $t('Агар ин қоидаҳо иваз шаванд, матни нав дар ҳамин саҳифа меистад. Барои савол ба почтаи барномасоз, ки дар саҳифаи барнома дар Google Play аст, нависед.')]]];
+function prDraw(){$('prBody').innerHTML=PRIV().map(([h,b])=>(h?'<h3>'+h+'</h3>':'')+b.map(x=>Array.isArray(x)?'<ul>'+x.map(y=>'<li>'+y+'</li>').join('')+'</ul>':'<p>'+x+'</p>').join('')).join('')}
+
 /* ---------- weather (Open-Meteo) and its effects on the screen ---------- */
 let WX=store.get('wx',{city:'',fx:true}),wxD=store.get('wxdata',null),wxTry=0,wxErr=false;
 const WXC=[['',$t('Ҷойи ман')],'dushanbe','khujand','bokhtar','kulob','khorog','istaravshan',['tursunzoda',$t('Турсунзода'),38.5108,68.2303],'panjakent',['isfara',$t('Исфара'),40.1265,70.6253],['vahdat',$t('Ваҳдат'),38.5563,69.0135],'hisor',['rasht',$t('Рашт'),39.0275,70.3760],'dubai','sharjah','moscow','spb'].map(c=>Array.isArray(c)?c:[c,CITY[c].name,CITY[c].lat,CITY[c].lng]);
@@ -3130,7 +3199,7 @@ function wxIcon(k,day){const cl='<path d="M15 36h21a8.500 8.500 0 0 0 1-16.940A1
    k==='storm'?'<g transform="translate(0 -6)">'+cl+'</g><path d="m26 27-7 9h5l-2 8 8-10h-5l3-7z" fill="#F6C95B"/>':cl;
   return'<svg viewBox="0 0 48 48" aria-hidden="true">'+b+'</svg>'}
 function wxLoad(force){const now=Date.now(),d=wxGet();if(d&&!force&&now-d.t<30*60000)return;if(!force&&now-wxTry<60000)return;wxTry=now;const k=wxKey(),l=wxLoc();
-  fetch('https://api.open-meteo.com/v1/forecast?latitude='+l.lat+'&longitude='+l.lng+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto')
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+(+l.lat).toFixed(2)+'&longitude='+(+l.lng).toFixed(2)+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto')
    .then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const c=j.current,q=j.daily;if(!c||typeof c.temperature_2m!=='number')throw 0;
      const D={k,t:now,c:{T:c.temperature_2m,f:c.apparent_temperature,h:c.relative_humidity_2m,w:c.wind_speed_10m,code:c.weather_code,day:!!c.is_day},d:q.time.map((x,i)=>({y:String(x),code:q.weather_code[i],a:q.temperature_2m_max[i],b:q.temperature_2m_min[i]}))};
      if(k!==wxKey())return;wxD=D;wxErr=false;store.set('wxdata',D);renderWx();wxAuto()}).catch(()=>{if(k===wxKey()){wxErr=true;renderWx()}})}
@@ -3480,7 +3549,7 @@ $('stNext').onclick=()=>{const [Y,M]=stMonth.split('-').map(Number),d=new Date(D
 function azPush(){try{NATIVE&&NATIVE.setAdhan&&NATIVE.setAdhan(JSON.stringify({on:S.adhanOn!==false,loud:S.adhanLoud!==false}))}catch(e){}}
 function renderAz(){const on=S.adhanOn!==false;$('azOn').checked=on;$('azBox').hidden=!on;$('azLoud').checked=S.adhanLoud!==false;
   let nm='';try{nm=NATIVE&&NATIVE.adhanName?NATIVE.adhanName():''}catch(e){}$('azName').textContent=nm||$t('Будилники телефон');$('azDef').hidden=!nm;
-  $('azNote').innerHTML=!NATIVE?$t('Садои азон танҳо дар <b>APK</b> кор мекунад.'):!NATIVE.setAdhan?$t('Барои садои азон версияи нави APK лозим аст.'):$t('Файли азонро (mp3) пеш аз ин ба телефон гиред, масалан аз Telegram ё YouTube, ва бо «Файли азон…» интихоб кунед. Бе файл садои будилники телефон садо медиҳад.')}
+  $('azNote').innerHTML=!NATIVE?$t('Садои азон танҳо дар <b>APK</b> кор мекунад.'):!NATIVE.setAdhan?$t('Барои садои азон версияи нави APK лозим аст.'):$t('Файли азонро (mp3) пеш аз ин ба телефон гиред, масалан аз Telegram, ва бо «Файли азон…» интихоб кунед. Бе файл садои будилники телефон садо медиҳад.')}
 $('azOn').onchange=e=>{S.adhanOn=e.target.checked;save();azPush();renderAz();nativeSync()};
 $('azLoud').onchange=e=>{S.adhanLoud=e.target.checked;save();azPush()};
 $('azPick').onclick=()=>{try{NATIVE&&NATIVE.pickAdhan?NATIVE.pickAdhan():toast($t('Танҳо дар APK'))}catch(e){}};
@@ -4321,11 +4390,11 @@ function chime(vol){try{AC=AC||new (window.AudioContext||window.webkitAudioConte
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,2600)}
 
 /* ---------- routing ---------- */
-const VIEWS=['users','today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats','khatm','read','weather','qiroat','quran','sura','qori','qari','xush','mus','salavot'];const UNDER_MORE=['users','duty','qaza','tasbeh','hijri','month','asma','prefs','qibla','khushu','stats','weather','salavot'];
+const VIEWS=['users','priv','today','duty','qaza','qibla','tasbeh','more','hijri','month','asma','prefs','khushu','comp','stats','khatm','read','weather','qiroat','quran','sura','qori','qari','xush','mus','salavot'];const UNDER_MORE=['users','priv','duty','qaza','tasbeh','hijri','month','asma','prefs','qibla','khushu','stats','weather','salavot'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
   const pg=v==='read'?'mus':v;VIEWS.forEach(x=>{if(x!=='read')$('v-'+x).hidden=x!==pg});MUK=v==='read';if(v==='mus')MU.p=store.get('mus',{p:1}).p;
   const nv=UNDER_MORE.includes(v)?'more':v==='read'?'khatm':v==='sura'||v==='mus'?'quran':v==='qari'||v==='xush'?'qori':v;document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='users')usOpen();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();document.body.classList.toggle('sura',v==='sura');document.body.classList.toggle('mus',pg==='mus');document.body.classList.toggle('qari',v==='qari');lvGo();wdStop();muAuto(0);sayStop();qkClose();vcClose();if(v!=='mus')hrStop();if(v==='salavot')svDraw();if(v==='quran'){quDraw();msLoad().catch(()=>{})}qoStop();phClose();fpClose();haClose();hvClose();if(v==='qiroat')hvPause();if(v==='xush')hvPage();if(v==='qori'){$('rcQ').value='';rcDraw();if(!HVL)hvLoad().then(()=>{if(HVL.length&&!$('v-qori').hidden&&!$('rcQ').value)rcDraw()}).catch(()=>{})}if(v==='qari'){$('rpQ').value='';rpDraw()}plDraw();try{if(NATIVE&&NATIVE.keepOn)NATIVE.keepOn(v==='read'||v==='qiroat'||v==='sura'||v==='mus')}catch(e){}if(v==='read')rdOpen();if(v==='weather'){renderWx();wxLoad()}if(v==='qiroat')qrOpen();else{spClose();qrLeave()}slClose();qsClose();amClose();amSend();wxAuto();window.scrollTo(0,0);if(v==='sura')suDraw();if(v==='mus')muDraw()}
+  if(v==='duty')renderDuty();if(v==='hijri')renderHijri();if(v==='month')renderMonth();if(v==='asma')renderAsma();if(v==='more')renderMore();if(v==='khushu')renderKhushu();if(v==='comp')compOpen();if(v==='prefs')renderRemList();if(v==='users')usOpen();if(v==='priv')prDraw();if(v==='qibla')renderQibla();if(v==='tasbeh')renderTasbeh();if(v==='stats')renderStatsView();if(v==='khatm')renderKhatm();document.body.classList.toggle('sura',v==='sura');document.body.classList.toggle('mus',pg==='mus');document.body.classList.toggle('qari',v==='qari');lvGo();wdStop();muAuto(0);sayStop();qkClose();vcClose();if(v!=='mus')hrStop();if(v==='salavot')svDraw();if(v==='quran'){quDraw();msLoad().catch(()=>{})}qoStop();phClose();fpClose();haClose();hvClose();if(v==='qiroat')hvPause();if(v==='xush')hvPage();if(v==='qori'){$('rcQ').value='';rcDraw();if(!HVL)hvLoad().then(()=>{if(HVL.length&&!$('v-qori').hidden&&!$('rcQ').value)rcDraw()}).catch(()=>{})}if(v==='qari'){$('rpQ').value='';rpDraw()}plDraw();try{if(NATIVE&&NATIVE.keepOn)NATIVE.keepOn(v==='read'||v==='qiroat'||v==='sura'||v==='mus')}catch(e){}if(v==='read')rdOpen();if(v==='weather'){renderWx();wxLoad()}if(v==='qiroat')qrOpen();else{spClose();qrLeave()}slClose();qsClose();amClose();amSend();wxAuto();window.scrollTo(0,0);if(v==='sura')suDraw();if(v==='mus')muDraw()}
 window.addEventListener('hashchange',route);
 
 function renderAll(){try{renderMiniComp()}catch(e){}renderWx();renderKhatm();renderDuty();renderExtras();renderHeader();renderHero();renderList();renderStats();renderQaza();renderQibla();renderTasbeh();nativeSync()}

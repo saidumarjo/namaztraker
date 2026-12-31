@@ -1,0 +1,87 @@
+// Runs the Google Play edition on an emulator, looks at what Android 15 and 16 change, and takes pictures.
+// It never writes to the server: the person's "nothing is sent" state (me.off) is set before the first use.
+import { execFileSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+const [apk, dir] = process.argv.slice(2), P = "tj.namozkhon.app";
+mkdirSync(dir, { recursive: true });
+const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 28 });
+const sh = (c) => adb("shell", c).toString().trim();
+const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
+const LOG = []; const say = (...a) => { const l = a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "); LOG.push(l); console.log(l); };
+const shot = (n) => writeFileSync(`${dir}/${n}.png`, adb("exec-out", "screencap", "-p"));
+const start = () => sh(`am start -W -n ${P}/tj.namoztraker.app.MainActivity`);
+let ws, id = 0; const wait4 = new Map();
+async function join() {
+  try { ws && ws.close(); } catch { }
+  for (let i = 0; i < 40; i++) {
+    try {
+      const pid = sh(`pidof ${P}`); adb("forward", "tcp:9333", `localabstract:webview_devtools_remote_${pid}`);
+      const t = (await (await fetch("http://127.0.0.1:9333/json")).json()).find((x) => x.type === "page");
+      ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+      ws.onmessage = (m) => { const j = JSON.parse(m.data); if (j.id && wait4.has(j.id)) { wait4.get(j.id)(j); wait4.delete(j.id); } else if (j.method === "Runtime.exceptionThrown") say("PAGE ERROR", j.params.exceptionDetails.exception?.description?.slice(0, 400) || j.params.exceptionDetails.text); };
+      cdp("Runtime.enable"); return;
+    } catch { await wait(1); }
+  }
+  throw new Error("no page");
+}
+const cdp = (method, params = {}) => new Promise((ok) => { const n = ++id; wait4.set(n, ok); ws.send(JSON.stringify({ id: n, method, params })); setTimeout(() => ok({}), 15000); });
+const js = async (e) => { const r = await cdp("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true, userGesture: true }); return r.result?.exceptionDetails ? "ERR " + r.result.exceptionDetails.exception?.description?.slice(0, 200) : r.result?.result?.value; };
+const step = async (n, f) => { try { await f(); } catch (e) { say("STEP FAILED", n, String(e).slice(0, 400)); } };
+
+sh("settings put system screen_off_timeout 1800000"); sh("svc power stayon true");
+say("android", sh("getprop ro.build.version.sdk"), "webview", sh("dumpsys package com.google.android.webview | grep versionName | head -1"));
+adb("install", "-r", apk); sh("logcat -c");
+await step("first start", async () => {
+  start(); await wait(9); shot("01-first"); sh(`pm grant ${P} android.permission.POST_NOTIFICATIONS`); await wait(1);
+  sh("input keyevent KEYCODE_BACK"); start(); await join(); await wait(2);
+  await js(`localStorage.setItem('nt.me',JSON.stringify({name:'',mail:'',ok:2,off:1,first:0,last:0}))`);
+  await js("location.reload()"); await wait(7); await join(); shot("02-today");
+  say("edition", await js("[NT.store(),NT.versionCode(),NT.exactReady(),NT.overlayReady(),NT.blockReady()].join()"));
+  say("cards", await js("['exAsk','ovAsk','meSheet','updBox'].map(i=>i+' '+!document.getElementById(i).hidden).join()"));
+  say("page", await js("[innerWidth,innerHeight,devicePixelRatio,getComputedStyle(document.documentElement).paddingTop,getComputedStyle(document.documentElement).paddingBottom].join()"), "screen", sh("wm size"));
+});
+for (const [n, h] of [["03-quran", "quran"], ["04-more", "more"], ["05-privacy", "priv"], ["06-prefs", "prefs"], ["07-qiroat", "qiroat"], ["08-qori", "qori"], ["09-comp", "comp"]])
+  await step(n, async () => { await js(`location.hash='${h}'`); await wait(2); shot(n); });
+await step("keyboard", async () => {
+  await js("location.hash='prefs'"); await wait(1);
+  await js("(()=>{const e=document.getElementById('meName');for(let x=e;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;e.scrollIntoView({block:'end'})})()"); await wait(1);
+  const [x, y, r] = (await js("(()=>{const b=document.getElementById('meName').getBoundingClientRect();return[b.x+b.width/2,b.y+b.height/2,devicePixelRatio].join()})()")).split(",").map(Number);
+  const top = +(sh("dumpsys window | grep -m1 -o 'statusBars.*frame=\\[0,0\\]\\[[0-9]*,[0-9]*\\]' | grep -o '[0-9]*\\]$' | tr -d ']'") || 0);
+  const h0 = await js("innerHeight"); sh(`input tap ${Math.round(x * r)} ${Math.round(y * r + top)}`); await wait(3); shot("10-keyboard");
+  say("keyboard: page height", h0, "->", await js("innerHeight"), "| field visible", await js("(()=>{const b=document.getElementById('meName').getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight})()"), "| focused", await js("document.activeElement.id"), "| status bar", top);
+  sh("input keyevent KEYCODE_BACK"); await wait(1);
+});
+await step("back", async () => {
+  await js("document.activeElement.blur();location.hash='quran'"); await wait(1); await js("location.hash='more'"); await wait(1); await js("location.hash='stats'"); await wait(1);
+  sh("input keyevent KEYCODE_BACK"); await wait(1); say("back goes to", await js("location.hash"), "| app in front", /namozkhon/.test(sh("dumpsys activity activities | grep -m1 topResumedActivity")));
+});
+await step("adhan without permissions", async () => {
+  await js("NT.schedule(JSON.stringify([{t:Date.now()+15000,title:'Азон · Пешин',text:'Вақти намози Пешин',iq:Date.now()+600000,k:'dhuhr',n:'Пешин',az:true}]))"); sh("input keyevent KEYCODE_HOME"); await wait(3);
+  say("alarm", sh(`dumpsys alarm | grep -A3 '${P}' | grep -m3 -E 'window|exact|type=' `)); await wait(27); shot("11-inexact"); start(); await wait(2);
+});
+await step("adhan with permissions", async () => {
+  sh(`appops set ${P} SYSTEM_ALERT_WINDOW allow`); sh(`appops set ${P} SCHEDULE_EXACT_ALARM allow`); await wait(2);
+  await join(); say("now", await js("[NT.exactReady(),NT.overlayReady()].join()")); await js("dispatchEvent(new Event('focus'))"); await wait(1); say("cards", await js("['exAsk','ovAsk'].map(i=>i+' '+!document.getElementById(i).hidden).join()"));
+  await js("NT.setOverlay(true);NT.schedule(JSON.stringify([{t:Date.now()+15000,title:'Азон · Пешин',text:'Вақти намози Пешин',iq:Date.now()+600000,k:'dhuhr',n:'Пешин',az:true}]))"); sh("input keyevent KEYCODE_HOME"); await wait(24); shot("12-adhan");
+  say("service", sh(`dumpsys activity services ${P} | grep -E 'ServiceRecord|isForeground|types=' | head -8`).replace(/\s+/g, " "));
+  sh("cmd statusbar expand-notifications"); await wait(2); shot("13-notifications"); sh("cmd statusbar collapse"); await wait(1);
+});
+await step("sleep screen", async () => {
+  start(); await wait(3); await join(); await js("NT.setBlock(JSON.stringify({slp:true,sf:'00:00',st:'23:59'}))"); await wait(3); shot("14-sleep");
+  const [w, h] = sh("wm size").match(/(\d+)x(\d+)/).slice(1).map(Number); writeFileSync(`${dir}/size.txt`, w + " " + h);
+  say("overlay windows", sh("dumpsys window windows | grep -c 'APPLICATION_OVERLAY'"));
+  await js("NT.setBlock('{}')"); await wait(3); sh("input keyevent KEYCODE_HOME"); await wait(1); shot("15-after-sleep"); start(); await wait(2);
+  await join(); await js("NT.previewSleep()"); await wait(3); shot("16-sleep-preview"); sh("input keyevent KEYCODE_BACK"); await wait(1);
+});
+await step("reciter in the background", async () => {
+  await join(); await js("location.hash='sura'"); await wait(3); shot("17-sura");
+  say("player buttons", await js("[...document.querySelectorAll('#v-sura button')].slice(0,14).map(b=>b.id+'|'+(b.getAttribute('aria-label')||b.textContent).trim().slice(0,24)).join('; ')"));
+  await js("(()=>{const b=[...document.querySelectorAll('#v-sura button')].find(b=>/Гӯш кардан/.test((b.getAttribute('aria-label')||'')+b.textContent));if(b)b.click()})()"); await wait(12); shot("18-player");
+  sh("input keyevent KEYCODE_HOME"); await wait(6); say("media", sh("dumpsys media_session | grep -E 'package=|state=PlaybackState|description=' | head -4").replace(/\s+/g, " "));
+  say("services", sh(`dumpsys activity services ${P} | grep -E 'ServiceRecord|isForeground' | head -8`).replace(/\s+/g, " ")); shot("19-home");
+});
+const lc = sh("logcat -d -v brief"); writeFileSync(`${dir}/logcat.txt`, lc);
+say("crashes", (lc.match(/FATAL EXCEPTION[\s\S]{0,600}/g) || []).join("\n") || "none");
+say("refused", [...new Set(lc.split("\n").filter((l) => /ForegroundServiceStartNotAllowed|Background started FGS: Disallowed|SecurityException|BAL_BLOCK|full-?screen/i.test(l) && /namo/.test(l)).map((l) => l.slice(0, 260)))].slice(0, 12).join("\n") || "none");
+writeFileSync(`${dir}/log.txt`, LOG.join("\n"));
+process.exit(0);

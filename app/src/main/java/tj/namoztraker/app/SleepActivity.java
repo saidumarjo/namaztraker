@@ -185,7 +185,7 @@ public class SleepActivity extends Activity {
         sv.setFillViewport(true);
         sv.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF1E3B2E, 0xFF0F2119, 0xFF0A1412}));
         sv.addView(root, new ScrollView.LayoutParams(-1, -2));
-        setContentView(sv);
+        setContentView(Edge.fit(this, sv, 0xFF0F2119));
         apply(getIntent());
         hold.setVisibility(preview ? View.VISIBLE : View.GONE);
     }

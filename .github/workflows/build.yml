@@ -20,7 +20,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.11.1'
 
       - uses: actions/setup-node@v4
         with:
@@ -49,10 +49,10 @@ jobs:
         run: node tools/quran/reciters.mjs
 
       - name: Build
-        run: gradle assembleRelease -PversionCode=${{ github.run_number }}
+        run: gradle assembleGithubRelease -PversionCode=${{ github.run_number }}
 
       - name: Rename
-        run: cp app/build/outputs/apk/release/app-release.apk Namozkhon-TJ-1.0.${{ github.run_number }}.apk
+        run: cp app/build/outputs/apk/github/release/app-github-release.apk Namozkhon-TJ-1.0.${{ github.run_number }}.apk
 
       - uses: actions/upload-artifact@v4
         with:

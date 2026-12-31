@@ -64,7 +64,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         web = new WebView(this);
         web.setBackgroundColor(Color.TRANSPARENT);
-        setContentView(web);
+        setContentView(Edge.fit(this, web, getColor(R.color.bg)));
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -587,6 +587,36 @@ public class MainActivity extends Activity implements SensorEventListener {
                 o.put("phone", m.toLowerCase(java.util.Locale.US).startsWith(k.toLowerCase(java.util.Locale.US)) ? m : k + " " + m);
             } catch (Exception ignored) { }
             return o.toString();
+        }
+
+        /** The edition from Google Play: updates come from there and it closes no other apps. */
+        @JavascriptInterface
+        public boolean store() {
+            return Shop.PLAY;
+        }
+
+        /** Whether the adhan may ring at the exact minute. */
+        @JavascriptInterface
+        public boolean exactReady() {
+            if (Build.VERSION.SDK_INT < 31) return true;
+            android.app.AlarmManager am = getSystemService(android.app.AlarmManager.class);
+            return am == null || am.canScheduleExactAlarms();
+        }
+
+        @JavascriptInterface
+        public void openExactSettings() {
+            if (Build.VERSION.SDK_INT < 31) return;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                            Uri.parse("package:" + getPackageName())));
+                } catch (Exception e) {
+                    try {
+                        startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:" + getPackageName())));
+                    } catch (Exception ignored) { }
+                }
+            });
         }
 
         @JavascriptInterface

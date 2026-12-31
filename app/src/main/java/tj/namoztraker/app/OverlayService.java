@@ -533,6 +533,22 @@ public class OverlayService extends Service {
             } catch (Exception ignored) { }
         });
         root.addView(call, new LinearLayout.LayoutParams(-1, -2));
+        if (Shop.PLAY) {
+            // Google Play: a screen over other apps must always have a way out
+            Button off = new Button(c);
+            off.setText(L.t("Имшаб хомӯш кардан", "Turn off for tonight"));
+            off.setAllCaps(false);
+            off.setTextSize(14);
+            off.setTextColor(0xA6F2F7F4);
+            off.setBackground(null);
+            off.setOnClickListener(v -> {
+                Block.skipSleep(c, sleepEnd);
+                removeSleep(c);
+                sleepEnd = 0;
+                Block.scheduleSleep(c);
+            });
+            root.addView(off, new LinearLayout.LayoutParams(-1, -2));
+        }
 
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
@@ -610,10 +626,19 @@ public class OverlayService extends Service {
 
     /** A foreground service keeps the process (and the countdown) alive while a window is shown. */
     private static void keepAlive(Context c) {
+        keepAlive(c, 3);
+    }
+
+    /** Android 15 allows it from the background only once the window is really on the screen, so it is tried again. */
+    private static void keepAlive(Context c, int more) {
         try {
             Intent i = new Intent(c, OverlayService.class);
             if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
-        } catch (Exception ignored) { }
+        } catch (Exception e) {
+            if (more > 0) ui.postDelayed(() -> {
+                if (pill != null || sleep != null || player != null || hadith != null || ask != null) keepAlive(c, more - 1);
+            }, 700);
+        }
     }
 
     @Override
