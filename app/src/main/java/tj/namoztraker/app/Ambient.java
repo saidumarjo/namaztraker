@@ -99,6 +99,7 @@ final class Ambient {
                 id = "";
                 level = 0;
                 PlayerService.cmd("pause");
+                VoiceService.cmd("pause");
                 sleep = 0;
             } else sleep = Math.min(1f, (until - t) / (float) LAST);
         }
@@ -115,13 +116,19 @@ final class Ambient {
         } else mix(level * under * sleep);
 
         if (level > 0 || until > 0 && until - t < LAST + 1000) H.postDelayed(TICK, STEP);
-        else if (want || until > 0 || !id.isEmpty() && (PlayerService.playing() || visible && reading)) H.postDelayed(TICK, SLOW);
+        else if (want || until > 0 || !id.isEmpty() && (PlayerService.playing() || VoiceService.playing() || visible && reading)) H.postDelayed(TICK, SLOW);
         else if (sleep == 0) H.postDelayed(TICK, SLOW); // gives the recitation its volume back
     }
 
     /** With the player open the sound follows it; without it, it belongs to the open Quran page. */
     private static boolean wanted(long t) {
         if (id.isEmpty() || app == null || OverlayService.adhanPlaying()) return false;
+        if (VoiceService.playing()) {
+            // the page holds the audio focus for its own recording; asking for it here would pause that
+            lost = false;
+            letFocus();
+            return true;
+        }
         if (PlayerService.isOpen()) {
             if (!PlayerService.playing()) return false;
             letFocus();
@@ -140,7 +147,7 @@ final class Ambient {
                 .setWillPauseWhenDucked(true)
                 .setOnAudioFocusChangeListener(c -> {
                     if (c == AudioManager.AUDIOFOCUS_GAIN) lost = false;
-                    else if (!PlayerService.isOpen()) {
+                    else if (!PlayerService.isOpen() && !VoiceService.isOpen()) {
                         lost = true;
                         if (c == AudioManager.AUDIOFOCUS_LOSS) focus = null;
                     }

@@ -47,6 +47,9 @@ public class MainActivity extends Activity implements SensorEventListener {
     private SensorManager sensors;
     private Sensor rotation;
     private long lastSent = 0;
+    /** This screen is in front of the person. */
+    private boolean front;
+    private VoiceService.Page voicePage;
     private float lastHeading = -999f;
     private volatile float declination = 0f;
 
@@ -98,10 +101,12 @@ public class MainActivity extends Activity implements SensorEventListener {
                 fileCallback = callback;
                 // a picture for a reciter, or a saved copy of the marks
                 String[] types = params == null ? null : params.getAcceptTypes();
-                boolean image = types != null && types.length > 0 && types[0] != null && types[0].startsWith("image/");
+                String all = types == null ? "" : android.text.TextUtils.join(",", types);
+                boolean image = all.startsWith("image/"), media = all.contains("audio/") && all.contains("video/");
                 Intent pick = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(image ? "image/*" : "*/*");
+                if (media) pick.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"audio/*", "video/*"});
                 try {
-                    startActivityForResult(Intent.createChooser(pick, image ? L.t("Аксро интихоб кунед", "Choose a picture") : L.t("Файли нусхаро интихоб кунед", "Choose the backup file")), REQ_FILE);
+                    startActivityForResult(Intent.createChooser(pick, image ? L.t("Аксро интихоб кунед", "Choose a picture") : media ? L.t("Садо ё видеоро интихоб кунед", "Choose a sound or a video") : L.t("Файли нусхаро интихоб кунед", "Choose the backup file")), REQ_FILE);
                 } catch (Exception e) {
                     fileCallback = null;
                     callback.onReceiveValue(null);
@@ -158,6 +163,15 @@ public class MainActivity extends Activity implements SensorEventListener {
         PlayerService.listener = j -> runOnUiThread(() -> {
             if (web != null) web.evaluateJavascript("window.ntPl&&window.ntPl(" + j + ")", null);
         });
+        voicePage = c -> runOnUiThread(() -> {
+            if (web == null || c == null) return;
+            if ("idle".equals(c)) {
+                if (!front) web.onPause();
+            } else if (c.matches("[a-z]+(:[0-9]+)?")) {
+                web.evaluateJavascript("window.ntHv&&window.ntHv('" + c + "')", null);
+            }
+        });
+        VoiceService.page = voicePage;
         web.loadUrl("https://" + HOST + "/assets/index.html");
 
         if (Build.VERSION.SDK_INT >= 33
@@ -358,6 +372,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     protected void onResume() {
         super.onResume();
         checkLock();
+        front = true;
         web.onResume();
         Ambient.visible(true);
         if (rotation != null) sensors.registerListener(this, rotation, SensorManager.SENSOR_DELAY_UI);
@@ -367,7 +382,9 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     protected void onPause() {
         if (sensors != null) sensors.unregisterListener(this);
-        web.onPause();
+        front = false;
+        // the person's own recording goes on with the screen off; the page itself plays it
+        if (!VoiceService.playing()) web.onPause();
         Ambient.visible(false);
         super.onPause();
     }
@@ -393,7 +410,12 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     public void onBackPressed() {
         web.evaluateJavascript("(function(){if(window.ntBack&&window.ntBack())return 1;if(location.hash&&location.hash!=='#today'){location.hash='today';return 1}return 0})()",
-                v -> { if (!"1".equals(v)) finish(); });
+                v -> {
+                    if ("1".equals(v)) return;
+                    // a recording that sounds goes on, as with the Home button
+                    if (VoiceService.playing()) moveTaskToBack(true);
+                    else finish();
+                });
     }
 
     @Override
@@ -402,6 +424,17 @@ public class MainActivity extends Activity implements SensorEventListener {
         if (isFinishing()) {
             PlayerService.listener = null;
             Salavot.changed = null;
+        }
+        if (VoiceService.page == voicePage) {
+            VoiceService.page = null;
+            VoiceService.gone();
+        }
+        // nothing of a closed page may go on sounding without a button to stop it
+        final WebView old = web;
+        web = null;
+        if (old != null) {
+            if (old.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) old.getParent()).removeView(old);
+            old.destroy();
         }
         if (voice != null) voice.close();
         super.onDestroy();
@@ -448,6 +481,17 @@ public class MainActivity extends Activity implements SensorEventListener {
         @JavascriptInterface
         public void sayStop() {
             runOnUiThread(() -> voice.stopSaying());
+        }
+
+        /** What the page plays of the person's own recordings. */
+        @JavascriptInterface
+        public void hv(String json) {
+            VoiceService.set(getApplicationContext(), json);
+        }
+
+        @JavascriptInterface
+        public void hvPic(String data) {
+            VoiceService.picture(data);
         }
 
         @JavascriptInterface

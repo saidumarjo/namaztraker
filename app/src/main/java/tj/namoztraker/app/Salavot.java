@@ -142,7 +142,7 @@ final class Salavot {
         JSONObject k = cfg(c);
         int h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         if (h < k.optInt("from", 8) || h > k.optInt("to", 22)) return false;
-        if (OverlayService.adhanPlaying() || PlayerService.playing() || Block.sleep(c, now) != null) return false;
+        if (OverlayService.adhanPlaying() || PlayerService.playing() || VoiceService.playing() || Block.sleep(c, now) != null) return false;
         AudioManager am = c.getSystemService(AudioManager.class);
         if (am == null || am.getMode() != AudioManager.MODE_NORMAL) return false;
         if (!am.getActiveRecordingConfigurations().isEmpty()) return false;
