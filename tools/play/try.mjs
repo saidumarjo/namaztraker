@@ -48,12 +48,12 @@ await step("first start", async () => {
 });
 await step("keyboard", async () => {
   await go("prefs");
-  await js("(()=>{const e=document.getElementById('meName');for(let x=e;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;e.scrollIntoView({block:'end'})})()"); await wait(1);
+  await js("(()=>{const e=document.getElementById('meName');for(let x=e;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;e.scrollIntoView({block:'center'})})()"); await wait(1);
   const [x, y, r] = (await js("(()=>{const b=document.getElementById('meName').getBoundingClientRect();return[b.x+b.width/2,b.y+b.height/2,devicePixelRatio].join()})()")).split(",").map(Number);
   const top = +(sh("dumpsys window | grep -m1 -o 'statusBars.*frame=\\[0,0\\]\\[[0-9]*,[0-9]*\\]' | grep -o '[0-9]*\\]$' | tr -d ']'") || 0);
   const h0 = await js("innerHeight"); sh(`input tap ${Math.round(x * r)} ${Math.round(y * r + top)}`); await wait(3); shot("10-keyboard");
   say("keyboard: page height", h0, "->", await js("innerHeight"), "| field visible", await js("(()=>{const b=document.getElementById('meName').getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight})()"), "| focused", await js("document.activeElement.id"), "| status bar", top);
-  sh("input keyevent KEYCODE_BACK"); await wait(1);
+  sh("input keyevent KEYCODE_BACK"); await wait(2); say("keyboard closed: page height", await js("innerHeight"));
 });
 await step("back", async () => {
   await js("document.activeElement.blur();location.hash='quran'"); await wait(1); await js("location.hash='more'"); await wait(1); await js("location.hash='stats'"); await wait(1);
@@ -74,15 +74,23 @@ await step("sleep screen", async () => {
   start(); await wait(3); await join(); await js("NT.setBlock(JSON.stringify({slp:true,sf:'00:00',st:'23:59'}))"); await wait(3); shot("14-sleep");
   const [w, h] = sh("wm size").match(/(\d+)x(\d+)/).slice(1).map(Number); writeFileSync(`${dir}/size.txt`, w + " " + h);
   say("overlay windows", sh("dumpsys window windows | grep -c 'APPLICATION_OVERLAY'"));
-  await js("NT.setBlock('{}')"); await wait(3); sh("input keyevent KEYCODE_HOME"); await wait(1); shot("15-after-sleep"); start(); await wait(2);
+  const n = () => sh("dumpsys window windows | grep -cE 'ty=APPLICATION_OVERLAY' || true"); say("windows over others", n());
+  sh(`input tap 360 1361`); await wait(3); shot("15-after-sleep"); say("after 'turn off for tonight'", n());
+  await js("NT.setBlock('{}')"); await wait(1); await js("NT.setBlock(JSON.stringify({slp:true,sf:'00:00',st:'23:58'}))"); await wait(3); say("on again", n()); await js("NT.setBlock('{}')"); await wait(3); say("turned off in the settings", n());
   await join(); await js("NT.previewSleep()"); await wait(3); shot("16-sleep-preview"); sh("input keyevent KEYCODE_BACK"); await wait(1);
 });
 await step("reciter in the background", async () => {
+  await js("NT.stopAdhan&&NT.stopAdhan()"); sh("input keyevent KEYCODE_HOME"); await wait(50); start(); await wait(2);
   await join(); await js("location.hash='sura'"); await wait(3); shot("17-sura");
   say("player buttons", await js("[...document.querySelectorAll('#v-sura button')].slice(0,14).map(b=>b.id+'|'+(b.getAttribute('aria-label')||b.textContent).trim().slice(0,24)).join('; ')"));
   await js("(()=>{const b=[...document.querySelectorAll('#v-sura button')].find(b=>/Гӯш кардан/.test((b.getAttribute('aria-label')||'')+b.textContent));if(b)b.click()})()"); await wait(12); shot("18-player");
   sh("input keyevent KEYCODE_HOME"); await wait(6); say("media", sh("dumpsys media_session | grep -E 'package=|state=PlaybackState|description=' | head -4").replace(/\s+/g, " "));
   say("services", sh(`dumpsys activity services ${P} | grep -E 'ServiceRecord|isForeground' | head -8`).replace(/\s+/g, " ")); shot("19-home");
+});
+await step("a page the phone stopped", async () => {
+  adb("root"); await wait(4); start(); await wait(2); await join(); await js("location.hash='more'"); await wait(1);
+  const app = sh(`pidof ${P}`), r = sh("ps -A -o PID,NAME | grep sandboxed_process | awk '{print $1}' | tail -1"); sh(`kill -9 ${r}`); await wait(9);
+  say("page process", r, "killed; program", app, "->", sh(`pidof ${P}`)); await join(); await wait(2); shot("20-after-kill"); say("page lives", await js("document.readyState+' '+!!window.NT")); 
 });
 await step("tour", async () => { start(); await wait(2); await join(); });
 for (const [n, h] of [["03-quran", "quran"], ["04-more", "more"], ["05-privacy", "priv"], ["06-prefs", "prefs"], ["07-qiroat", "qiroat"], ["08-qori", "qori"], ["09-comp", "comp"]])

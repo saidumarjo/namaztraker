@@ -561,6 +561,16 @@ public class OverlayService extends Service {
         sleep = root;
     }
 
+    /** Turned off in the settings: the screen goes away at once. */
+    static void hideSleep(Context ctx) {
+        final Context c = ctx.getApplicationContext();
+        ui.post(() -> {
+            if (sleepEnd == 0) return;
+            removeSleep(c);
+            sleepEnd = 0;
+        });
+    }
+
     private static void removeSleep(Context c) {
         if (sleep != null) {
             try { wm(c).removeView(sleep); } catch (Exception ignored) { }

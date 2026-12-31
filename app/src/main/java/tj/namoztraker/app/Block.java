@@ -59,7 +59,10 @@ final class Block {
                 android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE);
         am.cancel(pi);
         JSONObject k = cfg(c);
-        if (!k.optBoolean("slp", false)) return;
+        if (!k.optBoolean("slp", false)) {
+            if (Shop.PLAY) OverlayService.hideSleep(c);
+            return;
+        }
         long now = System.currentTimeMillis();
         long[] cur = sleep(c, now);
         if (cur != null) { OverlayService.showSleep(c, cur[0], cur[1]); }
