@@ -26,10 +26,13 @@ async function join() {
 }
 const cdp = (method, params = {}) => new Promise((ok) => { const n = ++id; wait4.set(n, ok); ws.send(JSON.stringify({ id: n, method, params })); setTimeout(() => ok({}), 15000); });
 const js = async (e) => { const r = await cdp("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true, userGesture: true }); return r.result?.exceptionDetails ? "ERR " + r.result.exceptionDetails.exception?.description?.slice(0, 200) : r.result?.result?.value; };
-const step = async (n, f) => { say("—", n); try { await Promise.race([f(), wait(150).then(() => { throw new Error("too long"); })]); } catch (e) { say("STEP FAILED", n, String(e).slice(0, 400)); } };
+const step = async (n, f) => { say("—", n); try { await Promise.race([f(), wait(150).then(() => { throw new Error("too long"); })]); } catch (e) { say("STEP FAILED", n, String(e).slice(0, 400)); }
+  try { appendFileSync(`${dir}/logcat.txt`, `\n=== ${n}\n` + sh("logcat -d -v time")); sh("logcat -c"); } catch { say("the emulator does not answer"); } };
+const go = async (h) => { await js(`location.hash='${h}'`); await wait(2); say("at", h, "->", await js("location.hash+' '+[...document.querySelectorAll('section')].filter(x=>!x.hidden).map(x=>x.id).join()")); };
 
 // The emulator draws without a graphics card and dies on long living backgrounds, so they stand still here.
 sh("settings put global animator_duration_scale 0"); sh("settings put global transition_animation_scale 0"); sh("settings put global window_animation_scale 0");
+sh("wm size 540x1200"); sh("wm density 210");
 sh("settings put system screen_off_timeout 1800000"); sh("svc power stayon true");
 say("android", sh("getprop ro.build.version.sdk"), "webview", sh("dumpsys package com.google.android.webview | grep versionName | head -1"));
 adb("install", "-r", apk); sh("logcat -c");
@@ -43,7 +46,7 @@ await step("first start", async () => {
   say("page", await js("[innerWidth,innerHeight,devicePixelRatio,getComputedStyle(document.documentElement).paddingTop,getComputedStyle(document.documentElement).paddingBottom].join()"), "screen", sh("wm size"));
 });
 await step("keyboard", async () => {
-  await js("location.hash='prefs'"); await wait(1);
+  await go("prefs");
   await js("(()=>{const e=document.getElementById('meName');for(let x=e;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;e.scrollIntoView({block:'end'})})()"); await wait(1);
   const [x, y, r] = (await js("(()=>{const b=document.getElementById('meName').getBoundingClientRect();return[b.x+b.width/2,b.y+b.height/2,devicePixelRatio].join()})()")).split(",").map(Number);
   const top = +(sh("dumpsys window | grep -m1 -o 'statusBars.*frame=\\[0,0\\]\\[[0-9]*,[0-9]*\\]' | grep -o '[0-9]*\\]$' | tr -d ']'") || 0);
@@ -80,11 +83,12 @@ await step("reciter in the background", async () => {
   sh("input keyevent KEYCODE_HOME"); await wait(6); say("media", sh("dumpsys media_session | grep -E 'package=|state=PlaybackState|description=' | head -4").replace(/\s+/g, " "));
   say("services", sh(`dumpsys activity services ${P} | grep -E 'ServiceRecord|isForeground' | head -8`).replace(/\s+/g, " ")); shot("19-home");
 });
-writeFileSync(`${dir}/logcat1.txt`, sh("logcat -d -v brief"));
 await step("tour", async () => { start(); await wait(2); await join(); });
 for (const [n, h] of [["03-quran", "quran"], ["04-more", "more"], ["05-privacy", "priv"], ["06-prefs", "prefs"], ["07-qiroat", "qiroat"], ["08-qori", "qori"], ["09-comp", "comp"]])
-  await step(n, async () => { await js(`location.hash='${h}'`); await wait(2); shot(n); });
-const lc = sh("logcat -d -v brief"); writeFileSync(`${dir}/logcat.txt`, lc);
-say("crashes", (lc.match(/FATAL EXCEPTION[\s\S]{0,600}/g) || []).join("\n") || "none");
-say("refused", [...new Set(lc.split("\n").filter((l) => /ForegroundServiceStartNotAllowed|Background started FGS: Disallowed|SecurityException|BAL_BLOCK|full-?screen/i.test(l) && /namo/.test(l)).map((l) => l.slice(0, 260)))].slice(0, 12).join("\n") || "none");
-process.exit(0);
+  await step(n, async () => { await go(h); shot(n); });
+import("node:fs").then(({ readFileSync }) => {
+  const lc = readFileSync(`${dir}/logcat.txt`, "utf8");
+  say("crashes", (lc.match(/FATAL EXCEPTION[\s\S]{0,600}/g) || []).join("\n") || "none");
+  say("refused", [...new Set(lc.split("\n").filter((l) => /ForegroundServiceStartNotAllowed|Background started FGS: Disallowed|SecurityException|BAL_BLOCK|ANR in/i.test(l) && /namo/.test(l)).map((l) => l.slice(19, 280)))].slice(0, 12).join("\n") || "none");
+  process.exit(0);
+});
