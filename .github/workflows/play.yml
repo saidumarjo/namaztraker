@@ -8,7 +8,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
 
 jobs:
   build:
@@ -46,6 +50,12 @@ jobs:
         with:
           name: play
           path: out
+      # A draft that only the owner of the repository sees; phones never look at drafts.
+      - name: Draft
+        run: |
+          gh release view play-test >/dev/null 2>&1 || gh release create play-test --draft --prerelease --title "Google Play (санҷиш)" --notes "Танҳо барои соҳиб."
+          for a in $(gh release view play-test --json assets --jq '.assets[].name'); do gh release delete-asset play-test "$a" -y; done
+          gh release upload play-test out/*.aab out/*.xml --clobber
 
   try:
     needs: build
@@ -73,8 +83,6 @@ jobs:
           profile: pixel_6
           disable-animations: false
           script: node tools/play/try.mjs out/try.apk shots
-      - uses: actions/upload-artifact@v4
+      - name: Draft
         if: always()
-        with:
-          name: shots
-          path: shots
+        run: zip -qr shots.zip shots && gh release upload play-test shots.zip --clobber
