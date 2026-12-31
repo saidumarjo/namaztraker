@@ -28,6 +28,8 @@ const cdp = (method, params = {}) => new Promise((ok) => { const n = ++id; wait4
 const js = async (e) => { const r = await cdp("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true, userGesture: true }); return r.result?.exceptionDetails ? "ERR " + r.result.exceptionDetails.exception?.description?.slice(0, 200) : r.result?.result?.value; };
 const step = async (n, f) => { say("—", n); try { await Promise.race([f(), wait(150).then(() => { throw new Error("too long"); })]); } catch (e) { say("STEP FAILED", n, String(e).slice(0, 400)); } };
 
+// The emulator draws without a graphics card and dies on long living backgrounds, so they stand still here.
+sh("settings put global animator_duration_scale 0"); sh("settings put global transition_animation_scale 0"); sh("settings put global window_animation_scale 0");
 sh("settings put system screen_off_timeout 1800000"); sh("svc power stayon true");
 say("android", sh("getprop ro.build.version.sdk"), "webview", sh("dumpsys package com.google.android.webview | grep versionName | head -1"));
 adb("install", "-r", apk); sh("logcat -c");
@@ -35,13 +37,11 @@ await step("first start", async () => {
   start(); await wait(9); shot("01-first"); sh(`pm grant ${P} android.permission.POST_NOTIFICATIONS`); await wait(1);
   sh("input keyevent KEYCODE_BACK"); start(); await join(); await wait(2);
   await js(`localStorage.setItem('nt.me',JSON.stringify({name:'',mail:'',ok:2,off:1,first:0,last:0}))`);
-  await js("location.reload()"); await wait(7); await join(); shot("02-today");
+  await js("location.reload()"); await wait(9); await join(); say("still", await js("matchMedia('(prefers-reduced-motion: reduce)').matches")); shot("02-today");
   say("edition", await js("[NT.store(),NT.versionCode(),NT.exactReady(),NT.overlayReady(),NT.blockReady()].join()"));
   say("cards", await js("['exAsk','ovAsk','meSheet','updBox'].map(i=>i+' '+!document.getElementById(i).hidden).join()"));
   say("page", await js("[innerWidth,innerHeight,devicePixelRatio,getComputedStyle(document.documentElement).paddingTop,getComputedStyle(document.documentElement).paddingBottom].join()"), "screen", sh("wm size"));
 });
-for (const [n, h] of [["03-quran", "quran"], ["04-more", "more"], ["05-privacy", "priv"], ["06-prefs", "prefs"], ["07-qiroat", "qiroat"], ["08-qori", "qori"], ["09-comp", "comp"]])
-  await step(n, async () => { await js(`location.hash='${h}'`); await wait(2); shot(n); });
 await step("keyboard", async () => {
   await js("location.hash='prefs'"); await wait(1);
   await js("(()=>{const e=document.getElementById('meName');for(let x=e;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;e.scrollIntoView({block:'end'})})()"); await wait(1);
@@ -80,6 +80,10 @@ await step("reciter in the background", async () => {
   sh("input keyevent KEYCODE_HOME"); await wait(6); say("media", sh("dumpsys media_session | grep -E 'package=|state=PlaybackState|description=' | head -4").replace(/\s+/g, " "));
   say("services", sh(`dumpsys activity services ${P} | grep -E 'ServiceRecord|isForeground' | head -8`).replace(/\s+/g, " ")); shot("19-home");
 });
+writeFileSync(`${dir}/logcat1.txt`, sh("logcat -d -v brief"));
+await step("tour", async () => { start(); await wait(2); await join(); });
+for (const [n, h] of [["03-quran", "quran"], ["04-more", "more"], ["05-privacy", "priv"], ["06-prefs", "prefs"], ["07-qiroat", "qiroat"], ["08-qori", "qori"], ["09-comp", "comp"]])
+  await step(n, async () => { await js(`location.hash='${h}'`); await wait(2); shot(n); });
 const lc = sh("logcat -d -v brief"); writeFileSync(`${dir}/logcat.txt`, lc);
 say("crashes", (lc.match(/FATAL EXCEPTION[\s\S]{0,600}/g) || []).join("\n") || "none");
 say("refused", [...new Set(lc.split("\n").filter((l) => /ForegroundServiceStartNotAllowed|Background started FGS: Disallowed|SecurityException|BAL_BLOCK|full-?screen/i.test(l) && /namo/.test(l)).map((l) => l.slice(0, 260)))].slice(0, 12).join("\n") || "none");
