@@ -411,7 +411,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         float heading = (float) ((Math.toDegrees(o[0]) + declination + 720) % 360);
         long now = System.currentTimeMillis();
         float diff = Math.abs(((heading - lastHeading + 540) % 360) - 180);
-        if (now - lastSent < 80 || diff < 0.8f) return;
+        if (web == null || now - lastSent < 80 || diff < 0.8f) return;
         lastSent = now;
         lastHeading = heading;
         web.evaluateJavascript("window.ntHeading&&window.ntHeading(" + heading + ")", null);
