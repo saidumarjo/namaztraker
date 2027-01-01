@@ -10,8 +10,20 @@ T = {
  'sbh': ['Субҳоналл+оҳи ва биҳ+амдиҳ.', 'Субҳ+оналл+оҳи ва биҳамд+иҳ.'],
  'hav': ['Ло ҳ+авла ва ло қ+уввата +илло билл+оҳ.', 'Ло ҳавл+а ва ло қувват+а илл+о билл+оҳ.'],
 }
-m, _ = torch.hub.load('snakers4/silero-models', 'silero_tts', language='tgk', speaker='v5_cis_base', trust_repo=True)
-print('speakers', [s for s in m.speakers if 'tgk' in s])
+from omegaconf import OmegaConf
+urllib.request.urlretrieve('https://raw.githubusercontent.com/snakers4/silero-models/master/models.yml', 'models.yml')
+Y = OmegaConf.load('models.yml')
+pk = None
+for lang, mods in Y.tts_models.items():
+    for name, v in mods.items():
+        if 'cis' in name:
+            u = v.latest.get('package') if 'latest' in v else None
+            print(lang, name, u)
+            if name == 'v5_cis_base' and u: pk = u
+urllib.request.urlretrieve(pk, 'cis.pt')
+m = torch.package.PackageImporter('cis.pt').load_pickle('tts_models', 'model')
+m.to(torch.device('cpu'))
+print('speakers', [s for s in m.speakers if 'tgk' in s or 'tj' in s] or m.speakers)
 for k, v in T.items():
     for i, t in enumerate(v):
         for sp in ['tgk_safarhuja', 'tgk_onaoy']:
