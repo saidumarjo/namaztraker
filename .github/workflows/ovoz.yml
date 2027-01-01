@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q numpy soundfile omegaconf faster-whisper piper-tts
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q numpy soundfile omegaconf faster-whisper
       - run: python say.py 2>&1 | tee out.txt; ls -la w | head -80
       - if: always()
         run: |
