@@ -1,0 +1,25 @@
+name: Ovoz
+# Says the short zikrs with free (MIT) Tajik voices and checks with speech recognition what is heard. Result: a draft only the owner sees.
+on:
+  push:
+    branches: [ ovoz ]
+permissions:
+  contents: write
+jobs:
+  ovoz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q numpy soundfile omegaconf faster-whisper piper-tts
+      - run: python say.py 2>&1 | tee out.txt; ls -la w | head -80
+      - if: always()
+        run: |
+          mkdir -p w && cp out.txt w/ && zip -qr ovoz.zip w
+          gh release view ovoz-test >/dev/null 2>&1 || gh release create ovoz-test --draft --prerelease --title "Овози зикр (санҷиш)" --notes "Танҳо барои соҳиб."
+          gh release upload ovoz-test ovoz.zip --clobber
