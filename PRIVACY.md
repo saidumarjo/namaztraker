@@ -38,7 +38,7 @@ When connected, these services see the phone’s IP address, as any website does
 ## Permissions and what they are for
 
 - Location: calculating prayer times, the qibla and the weather. Only while the app is open. You can also choose the city by hand.
-- Microphone: recitation check and voice search, only after you press the button.
+- Microphone: recitation check, voice search and recording your own voice for dhikr, only after you press the button.
 - Notifications and exact alarms: the adhan and reminders on time.
 - Display over other apps: the countdown to iqamah, hadith and the sleep screen.
 
@@ -100,7 +100,7 @@ If these rules change, the new text will be on this page. For questions, write t
 ## Иҷозатҳо ва барои чӣ лозиманд
 
 - Макон: ҳисоби вақти намоз, қибла ва обу ҳаво. Танҳо ҳангоми кушода будани барнома. Шаҳрро дастӣ ҳам интихоб кардан мумкин аст.
-- Микрофон: санҷиши қироат ва ҷустуҷӯи овозӣ, танҳо баъди зер кардани тугма.
+- Микрофон: санҷиши қироат, ҷустуҷӯи овозӣ ва сабти овози худатон барои зикр, танҳо баъди зер кардани тугма.
 - Огоҳиҳо ва зангҳои дақиқ: азон ва ёдрасҳо сари вақт.
 - Нишон додан дар болои барномаҳои дигар: ҳисоби то қомат, ҳадис ва экрани хоб.
 
