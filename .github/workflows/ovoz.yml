@@ -16,7 +16,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q silma-tts remotezip numpy soundfile faster-whisper && pip uninstall -q -y torchvision && pip list 2>/dev/null | grep -i "torch\|silma\|transformers"
       - run: python say.py 2>&1 | tee out.txt; ls -la w | head -80
       - if: always()
         run: |
