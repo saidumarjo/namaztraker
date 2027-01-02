@@ -16,6 +16,10 @@ for n in range(12):
     c = j.get('continue')
     if not c: break
     time.sleep(3)
+for q0 in ['أستغفر الله', 'سبحان الله', 'الله أكبر', 'لا إله إلا الله', 'لا حول ولا قوة إلا بالله', 'اللهم صل على محمد', 'تسبيح', 'takbir', 'istighfar', 'subhanallah', 'astaghfirullah']:
+    for p in page(generator='search', gsrsearch=q0 + ' filetype:audio', gsrnamespace=6, gsrlimit=20, prop='imageinfo', iiprop='size|extmetadata|user').get('query', {}).get('pages', {}).values():
+        i = p['imageinfo'][0]; print('COMMONS', q0, '|', p['title'], '|', i.get('duration'), '|', i.get('extmetadata', {}).get('LicenseShortName', {}).get('value'), '|', i['user'])
+    time.sleep(4)
 print('ArabicAudios', len(seen)); print('ALL', ' ; '.join(seen)[:60000])
 # 2. Arabic Speech Corpus: an Arab speaker in a studio, CC BY 4.0
 refs = []
@@ -47,8 +51,8 @@ except Exception:
     traceback.print_exc()
 # 3. SILMA TTS (weights Apache 2.0)
 from silma_tts.api import SilmaTTS
-import silma_tts
-d = os.path.dirname(silma_tts.__file__) + '/infer/ref_audio_samples/'; print(os.listdir(d))
+import silma_tts.api as q
+d = os.path.dirname(q.__file__) + '/infer/ref_audio_samples/'; print(os.listdir(d))
 V = [('sil', d + 'ar.ref.24k.wav', 'ويدقق النظر في القرآن الكريم وسائر الكتب السماوية ويتبع مسالك الرسل العظام عليهم الصلاة والسلام.')]
 if refs: V += [(f'asc{i}', p, t) for i, (_, p, t) in enumerate(refs[:2])]
 T = {
