@@ -87,6 +87,13 @@ await step("reciter in the background", async () => {
   sh("input keyevent KEYCODE_HOME"); await wait(6); say("media", sh("dumpsys media_session | grep -E 'package=|state=PlaybackState|description=' | head -4").replace(/\s+/g, " "));
   say("services", sh(`dumpsys activity services ${P} | grep -E 'ServiceRecord|isForeground' | head -8`).replace(/\s+/g, " ")); shot("19-home");
 });
+await step("zikr", async () => {
+  start(); await wait(2); await join(); await js("location.hash='more'"); await wait(1); await js("document.getElementById('zkTile').click()"); await wait(3);
+  say("files", await js("Promise.all(['ast.ogg','hav.ogg','zar.webp','sang.webp'].map(f=>fetch('zikr/'+f).then(r=>f+' '+r.status+' '+r.headers.get('content-type')))).then(x=>x.join(', '))"));
+  say("voice opens", await js("fetch('zikr/ast.ogg').then(r=>r.arrayBuffer()).then(b=>new OfflineAudioContext(1,48000,48000).decodeAudioData(b)).then(b=>b.duration)"), "pictures", await js("[...document.querySelectorAll('#zkSt img')].map(i=>i.naturalWidth).join()"));
+  await js("document.getElementById('zkGo').click()"); await wait(11); shot("21-zikr"); say("count after 11 s", await js("document.getElementById('zkN').textContent"), "| screen kept on", sh("dumpsys window | grep -c 'KEEP_SCREEN_ON' || true"));
+  sh("input keyevent KEYCODE_BACK"); await wait(1); say("back closes it", await js("document.getElementById('zkSheet').hidden"), "| app in front", /namozkhon/.test(sh("dumpsys activity activities | grep -m1 topResumedActivity")));
+});
 await step("a page the phone stopped", async () => {
   adb("root"); await wait(4); start(); await wait(2); await join(); await js("location.hash='more'"); await wait(1);
   const app = sh(`pidof ${P}`), r = sh("ps -A -o PID,NAME | grep sandboxed_process | awk '{print $1}' | tail -1"); sh(`kill -9 ${r}`); await wait(9);
