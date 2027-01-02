@@ -4,17 +4,19 @@ UA = {'User-Agent': 'namozkhon-ovoz/1.0 (prayer app; zikr recordings)'}
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
 # 1. recordings of people with a free licence
 seen = {}
-for q in ['أستغفر الله', 'سبحان الله', 'الحمد لله', 'الله أكبر', 'لا إله إلا الله', 'لا حول ولا قوة إلا بالله', 'صلى الله على محمد', 'astaghfirullah', 'subhanallah', 'alhamdulillah', 'allahu akbar', 'dhikr', 'zikr', 'la hawla', 'shahada pronunciation']:
-    try:
-        j = json.loads(get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrsearch=q + ' filetype:audio', gsrnamespace=6, gsrlimit=40, prop='imageinfo', iiprop='url|size|extmetadata|user'))))
-        for p in j.get('query', {}).get('pages', {}).values():
-            i = p['imageinfo'][0]; m = i.get('extmetadata', {})
-            if p['title'] not in seen:
-                seen[p['title']] = 1
-                print('COMMONS', q, '|', p['title'], '|', i.get('duration'), '|', m.get('LicenseShortName', {}).get('value'), '|', i['user'], '|', re.sub('<[^>]+>|\s+', ' ', m.get('ImageDescription', {}).get('value', ''))[:150], '|', i['url'])
-    except Exception as e:
-        print('COMMONS fail', q, repr(e)[:150])
-    time.sleep(.5)
+def page(**k):
+    for n in range(4):
+        try: return json.loads(get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', **k))))
+        except Exception as e: print('wait', repr(e)[:80]); time.sleep(20 * (n + 1))
+    return {}
+c = {}
+for n in range(12):
+    j = page(list='allimages', aisort='timestamp', aiuser='ArabicAudios', ailimit=500, aiprop='url|size', **c)
+    for i in j.get('query', {}).get('allimages', []): seen[i['name']] = i
+    c = j.get('continue')
+    if not c: break
+    time.sleep(3)
+print('ArabicAudios', len(seen)); print('ALL', ' ; '.join(seen)[:60000])
 # 2. Arabic Speech Corpus: an Arab speaker in a studio, CC BY 4.0
 refs = []
 try:
@@ -34,7 +36,7 @@ try:
         for x in rel[:40]: print('   ', x)
         good = [x for x in L if 45 < len(re.sub('[ً-ْٰ]', '', x[2])) < 75][:400]
         import random; random.seed(3)
-        pick = rel[:6] + random.sample(good, 8)
+        pick = [x for x in L if x[1] in ('ARA NORM  0427.wav', 'ARA NORM  0222.wav', 'ARA NORM  0620.wav', 'ARA NORM  1094.wav')]
         for d, f, tx in pick:
             w = [n for n in names if n.endswith('/wav/' + f) and n.startswith(d)]
             if not w: continue
