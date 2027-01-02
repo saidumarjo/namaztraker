@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [ people, ast, sub, alh, akb, lil, sal, sbh, hav, as2 ]
+        k: [ burish, istigfor ]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -22,8 +22,9 @@ jobs:
         with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng && pip install -q silma-tts remotezip numpy soundfile librosa faster-whisper phonemizer && pip uninstall -q -y torchvision
       - run: |
-          if [ ${{ matrix.k }} = people ]; then python people.py 2>&1 | tee out.txt; else python say.py ${{ matrix.k }} 2>&1 | tee out.txt; fi
-          python hear.py ${{ matrix.k }} 2>&1 | tee -a out.txt
+          if [ ${{ matrix.k }} = burish ]; then gh release download ovoz-test -p 'o-*.zip' && for z in o-*.zip; do unzip -qo $z; done && rm o-*.zip && python cut.py 'w/asc0427_*.wav' b && python cut.py 'w/asc0222_*.wav' b && rm -rf w && mv b w
+          else python as2.py 2>&1 | tail -3 && python cut.py 'w/*.wav' b && rm -rf w && mv b w; fi
+          python hear.py ${{ matrix.k }} 2>&1 | tee out.txt
       - if: always()
         run: |
           mkdir -p w && cp out.txt w/out-${{ matrix.k }}.txt && zip -qr o-${{ matrix.k }}.zip w
