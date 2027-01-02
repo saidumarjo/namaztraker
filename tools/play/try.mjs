@@ -89,8 +89,8 @@ await step("reciter in the background", async () => {
 });
 await step("zikr", async () => {
   start(); await wait(2); await join(); await js("location.hash='more'"); await wait(1); await js("document.getElementById('zkTile').click()"); await wait(3);
-  say("files", await js("Promise.all(['ast.ogg','hav.ogg','zar.webp','sang.webp'].map(f=>fetch('zikr/'+f).then(r=>f+' '+r.status+' '+r.headers.get('content-type')))).then(x=>x.join(', '))"));
-  say("voice opens", await js("fetch('zikr/ast.ogg').then(r=>r.arrayBuffer()).then(b=>new OfflineAudioContext(1,48000,48000).decodeAudioData(b)).then(b=>b.duration)"), "pictures", await js("[...document.querySelectorAll('#zkSt img')].map(i=>i.naturalWidth).join()"));
+  say("files", await js("Promise.all(['ar-ast.ogg','i-ast.ogg','ar-hav.ogg','zar.webp','sang.webp'].map(f=>fetch('zikr/'+f).then(r=>f+' '+r.status+' '+r.headers.get('content-type')))).then(x=>x.join(', '))"));
+  say("voice opens", await js("fetch('zikr/ar-ast.ogg').then(r=>r.arrayBuffer()).then(b=>new OfflineAudioContext(1,48000,48000).decodeAudioData(b)).then(b=>b.duration)"), "pictures", await js("[...document.querySelectorAll('#zkSt img')].map(i=>i.naturalWidth).join()"));
   await js("document.getElementById('zkGo').click()"); await wait(11); shot("21-zikr"); say("count after 11 s", await js("document.getElementById('zkN').textContent"), "| screen kept on", sh("dumpsys window | grep -c 'KEEP_SCREEN_ON' || true"));
   sh("input keyevent KEYCODE_BACK"); await wait(1); say("back closes it", await js("document.getElementById('zkSheet').hidden"), "| app in front", /namozkhon/.test(sh("dumpsys activity activities | grep -m1 topResumedActivity")));
 });
