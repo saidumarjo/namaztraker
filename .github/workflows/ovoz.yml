@@ -1,5 +1,5 @@
 name: Ovoz
-# Says the short zikrs with free (MIT) Tajik voices and checks with speech recognition what is heard. Result: a draft only the owner sees.
+# Says the short zikrs in Arabic (SILMA TTS, Apache 2.0; speaker of the Arabic Speech Corpus, CC BY 4.0) and checks with speech recognition what is heard. Result: a draft only the owner sees.
 on:
   push:
     branches: [ ovoz ]
@@ -8,7 +8,7 @@ permissions:
 jobs:
   ovoz:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q numpy soundfile omegaconf faster-whisper
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q silma-tts remotezip numpy soundfile faster-whisper
       - run: python say.py 2>&1 | tee out.txt; ls -la w | head -80
       - if: always()
         run: |

@@ -1,45 +1,75 @@
-import os, json, urllib.request, subprocess, numpy as np, soundfile as sf, torch
-os.makedirs('w', exist_ok=True)
+import os, re, json, sys, time, urllib.request, urllib.parse, traceback, numpy as np, soundfile as sf, torch
+os.makedirs('w/ref', exist_ok=True)
+UA = {'User-Agent': 'namozkhon-ovoz/1.0 (prayer app; zikr recordings)'}
+get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+# 1. recordings of people with a free licence
+seen = {}
+for q in ['أستغفر الله', 'سبحان الله', 'الحمد لله', 'الله أكبر', 'لا إله إلا الله', 'لا حول ولا قوة إلا بالله', 'صلى الله على محمد', 'astaghfirullah', 'subhanallah', 'alhamdulillah', 'allahu akbar', 'dhikr', 'zikr', 'la hawla', 'shahada pronunciation']:
+    try:
+        j = json.loads(get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrsearch=q + ' filetype:audio', gsrnamespace=6, gsrlimit=40, prop='imageinfo', iiprop='url|size|extmetadata|user'))))
+        for p in j.get('query', {}).get('pages', {}).values():
+            i = p['imageinfo'][0]; m = i.get('extmetadata', {})
+            if p['title'] not in seen:
+                seen[p['title']] = 1
+                print('COMMONS', q, '|', p['title'], '|', i.get('duration'), '|', m.get('LicenseShortName', {}).get('value'), '|', i['user'], '|', re.sub('<[^>]+>|\s+', ' ', m.get('ImageDescription', {}).get('value', ''))[:150], '|', i['url'])
+    except Exception as e:
+        print('COMMONS fail', q, repr(e)[:150])
+    time.sleep(.5)
+# 2. Arabic Speech Corpus: an Arab speaker in a studio, CC BY 4.0
+refs = []
+try:
+    from remotezip import RemoteZip
+    B = dict(zip("'|>&<}AbptvjHxd*rzs$SDTZEg_fqklmnhwYyFNKaui~o`{", 'ءآأؤإئابةتثجحخدذرزسشصضطظعغـفقكلمنهوىيًٌٍَُِّْٰٱ'))
+    with RemoteZip('https://en.arabicspeechcorpus.com/arabic-speech-corpus.zip', headers=UA) as z:
+        names = z.namelist(); print(len(names), names[:5])
+        t = [n for n in names if n.endswith('orthographic-transcript.txt') and '__MACOSX' not in n]; print(t)
+        L = []
+        for n in t:
+            for l in z.read(n).decode('utf8', 'ignore').splitlines():
+                m = re.findall('"([^"]*)"', l)
+                if len(m) == 2: L.append((n.rsplit('/', 1)[0], m[0], ''.join(B.get(c, c) for c in m[1])))
+        print(len(L), L[:3])
+        rel = [x for x in L if 'الله' in re.sub('[ً-ْٰ]', '', x[2]) or 'ٱلل' in x[2]]
+        print('with the name of Allah:', len(rel))
+        for x in rel[:40]: print('   ', x)
+        good = [x for x in L if 45 < len(re.sub('[ً-ْٰ]', '', x[2])) < 75][:400]
+        import random; random.seed(3)
+        pick = rel[:6] + random.sample(good, 8)
+        for d, f, tx in pick:
+            w = [n for n in names if n.endswith('/wav/' + f) and n.startswith(d)]
+            if not w: continue
+            open('w/ref/asc_' + f, 'wb').write(z.read(w[0])); a, sr = sf.read('w/ref/asc_' + f)
+            print('REF', f, round(len(a) / sr, 2), sr, tx)
+            if 3.5 < len(a) / sr < 11: refs.append(('asc' + f[9:13].strip() if f.startswith('ARA') else 'asc', 'w/ref/asc_' + f, tx))
+except Exception:
+    traceback.print_exc()
+# 3. SILMA TTS (weights Apache 2.0)
+from silma_tts.api import SilmaTTS
+import silma_tts
+d = os.path.dirname(silma_tts.__file__) + '/infer/ref_audio_samples/'; print(os.listdir(d))
+V = [('sil', d + 'ar.ref.24k.wav', 'ويدقق النظر في القرآن الكريم وسائر الكتب السماوية ويتبع مسالك الرسل العظام عليهم الصلاة والسلام.')]
+if refs: V += [(f'asc{i}', p, t) for i, (_, p, t) in enumerate(refs[:2])]
 T = {
- 'ast': ['Астағфирулл+оҳ.', 'Аст+ағфирулл+оҳ.'],
- 'sub': ['Субҳоналл+оҳ.', 'Субҳ+оналл+оҳ.'],
- 'alh': ['Алҳамдулилл+оҳ.', 'Алҳ+амдулилл+оҳ.'],
- 'akb': ['Алл+оҳу +акбар.', 'Алл+оҳу акб+ар.'],
- 'lil': ['Л+о ил+оҳа +илла-лл+оҳ.', 'Ло ил+оҳа иллалл+оҳ.'],
- 'sal': ['Алл+оҳумма с+алли ал+о Муҳ+аммад.', 'Аллоҳ+умма салл+и ъал+о Муҳамм+ад.'],
- 'sb2': ['Субҳоналл+оҳи ва биҳамд+иҳӣ.', 'Субҳоналл+оҳ ва биҳ+амдиҳ.'],
- 'as2': ['Астағфирулл+оҳа ва ат+убу ил+айҳ.', 'Астағфирулл+оҳ ва ат+убу ил+айҳ.'],
- 'sbh': ['Субҳоналл+оҳи ва биҳ+амдиҳ.', 'Субҳ+оналл+оҳи ва биҳамд+иҳ.'],
- 'hav': ['Ло ҳ+авла ва ло қ+уввата +илло билл+оҳ.', 'Ло ҳавл+а ва ло қувват+а илл+о билл+оҳ.'],
+ 'ast': 'أَسْتَغْفِرُ اللَّهْ', 'sub': 'سُبْحَانَ اللَّهْ', 'alh': 'الْحَمْدُ لِلَّهْ', 'akb': 'اللَّهُ أَكْبَرْ', 'lil': 'لَا إِلَهَ إِلَّا اللَّهْ',
+ 'sal': 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدْ', 'sbh': 'سُبْحَانَ اللَّهِ وَبِحَمْدِهْ', 'hav': 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهْ', 'as2': 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهْ',
 }
-from omegaconf import OmegaConf
-urllib.request.urlretrieve('https://raw.githubusercontent.com/snakers4/silero-models/master/models.yml', 'models.yml')
-Y = OmegaConf.load('models.yml')
-pk = None
-for lang, mods in Y.tts_models.items():
-    for name, v in mods.items():
-        if 'cis' in name:
-            u = v.latest.get('package') if 'latest' in v else None
-            print(lang, name, u)
-            if name == 'v5_cis_base' and u: pk = u
-urllib.request.urlretrieve(pk, 'cis.pt')
-m = torch.package.PackageImporter('cis.pt').load_pickle('tts_models', 'model')
-m.to(torch.device('cpu'))
-print('speakers', [s for s in m.speakers if 'tgk' in s or 'tj' in s] or m.speakers)
-for k, v in T.items():
-    for i, t in enumerate(v):
-        for sp in ['tgk_safarhuja', 'tgk_onaoy']:
+m = SilmaTTS(); t0 = time.time()
+for n, p, tx in V:
+    for k, v in T.items():
+        for s in range(3):
             try:
-                a = m.apply_tts(text=t, speaker=sp, sample_rate=48000).numpy()
-                sf.write(f'w/{k}_{i}_{sp[4:]}.wav', a, 48000)
+                # three times in one breath group: short texts alone come out hurried
+                wav, sr, _ = m.infer(ref_file=p, ref_text=tx, gen_text='، '.join([v] * 3) + '.', file_wave=f'w/{n}_{k}_{s}.wav', seed=11 + s, speed=.85)
             except Exception as e:
-                print('FAIL', k, i, sp, repr(e)[:200])
+                print('FAIL', n, k, s, repr(e)[:200])
+    print(n, 'done', round(time.time() - t0), flush=True)
+# 4. what is heard
 from faster_whisper import WhisperModel
-w = WhisperModel('medium', device='cpu', compute_type='int8')
 import glob
+w = WhisperModel('medium', device='cpu', compute_type='int8'); O = {}
 for f in sorted(glob.glob('w/*.wav')):
-    a, sr = sf.read(f)
-    z = np.interp(np.arange(0, len(a), sr / 16000), np.arange(len(a)), a).astype(np.float32)
-    s, _ = w.transcribe(np.concatenate([np.zeros(4800, np.float32), z, np.zeros(8000, np.float32)]), language='ar', beam_size=5)
-    s = list(s)
-    print(f, round(len(a) / sr, 2), 's |', ' '.join(x.text for x in s), '|', round(float(np.mean([x.avg_logprob for x in s])) if s else -9, 2))
+    s, _ = w.transcribe(f, language='ar', beam_size=5, word_timestamps=True, condition_on_previous_text=False)
+    s = list(s); ws = [(x.word, round(x.start, 2), round(x.end, 2), round(x.probability, 2)) for g in s for x in (g.words or [])]
+    O[os.path.basename(f)] = ws
+    print(f, round(sf.info(f).duration, 2), '|', ''.join(x[0] for x in ws), '|', round(float(np.mean([x[3] for x in ws] or [0])), 2), flush=True)
+json.dump(O, open('w/words.json', 'w'), ensure_ascii=False)
