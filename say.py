@@ -1,20 +1,21 @@
-import json, os, re, time, urllib.request, urllib.parse
-os.makedirs('w', exist_ok=True)
-UA = {'User-Agent': 'namozkhon-ovoz/1.0 (prayer app; looks for zikr recordings; github.com/saidumarjo/namaztraker)'}
-def get(u):
-    for n in range(6):
-        try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=90).read()
-        except Exception as e: print('wait', repr(e)[:90], flush=True); time.sleep(15 * (n + 1))
-def api(**k): return json.loads(get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', **k))))
-S = {}; c = {}
-while True:
-    j = api(list='allimages', aisort='timestamp', aiuser='QanawatAlHuda', ailimit=500, aiprop='url|size|mime', **c)
-    for i in j['query']['allimages']: S[i['name']] = i
-    c = j.get('continue')
-    if not c: break
-    time.sleep(3)
-print('files of QanawatAlHuda', len(S)); json.dump(S, open('w/list.json', 'w'), ensure_ascii=False)
-j = api(titles='File:حصن المسلم — الله أكبر — 35.ogg|User:QanawatAlHuda|User talk:QanawatAlHuda', prop='revisions|categories', rvprop='content|timestamp', rvslots='main')
-for p in j['query']['pages'].values(): print('=====', p['title']); print(p.get('revisions', [{}])[0].get('slots', {}).get('main', {}).get('*', 'no page')[:4000])
-W = ['أستغفر', 'سبحان', 'الحمد', 'أكبر', 'إله إلا', 'حول ولا', 'صل على', 'صلِّ']
-for n, i in S.items(): print('FILE', n, '|', round(i.get('duration') or 0, 2), '|', i['size'])
+# one zikr (argv 1) in three Arabic voices, three tries each
+import os, re, sys, time, numpy as np, soundfile as sf, torch, urllib.request
+K = sys.argv[1]; os.makedirs('w', exist_ok=True)
+T = {
+ 'ast': 'أَسْتَغْفِرُ اللَّهْ', 'sub': 'سُبْحَانَ اللَّهْ', 'alh': 'الْحَمْدُ لِلَّهْ', 'akb': 'اللَّهُ أَكْبَرْ', 'lil': 'لَا إِلَهَ إِلَّا اللَّهْ',
+ 'sal': 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدْ', 'sbh': 'سُبْحَانَ اللَّهِ وَبِحَمْدِهْ', 'hav': 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهْ', 'as2': 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهْ',
+}
+from remotezip import RemoteZip
+R = {'0222': 'مُنْذُ ارْتَفَعَتْ قُبَّتُهُ الْوَاسِعَةُ وَفُسَيْفِسَاؤَهُ الذَّهَبِيَّةُ فَوْقَ اسْطَنْبُول فِي الْقَرْنِ السَّادِس', '0427': 'وَبَدَأَ يَجْذِبُ اهْتِمَامَ الْأَكَادِيميِّينَ، وَالْمُتَخَصِّصِينَ فِي الطِّبِّ'}
+with RemoteZip('https://en.arabicspeechcorpus.com/arabic-speech-corpus.zip') as z:
+    for n in R: open(f'asc{n}.wav', 'wb').write(z.read(f'arabic-speech-corpus/wav/ARA NORM  {n}.wav'))
+from silma_tts.api import SilmaTTS
+import silma_tts.api as q
+V = [('sil', os.path.dirname(q.__file__) + '/infer/ref_audio_samples/ar.ref.24k.wav', 'ويدقق النظر في القرآن الكريم وسائر الكتب السماوية ويتبع مسالك الرسل العظام عليهم الصلاة والسلام.')] + [('asc' + n, f'asc{n}.wav', R[n]) for n in R]
+if K == 'ast':
+    for n, p, _ in V: sf.write(f'w/ref_{n}.wav', *sf.read(p))
+m = SilmaTTS(); t0 = time.time()
+for s in range(3):
+    for n, p, tx in V:
+        m.infer(ref_file=p, ref_text=tx, gen_text='، '.join([T[K]] * 3) + '.', file_wave=f'w/{n}_{K}_{s}.wav', seed=11 + s, speed=.85)
+        print(n, s, round(time.time() - t0), flush=True)

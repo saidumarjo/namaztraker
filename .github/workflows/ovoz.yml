@@ -1,5 +1,5 @@
 name: Ovoz
-# Says the short zikrs in Arabic (SILMA TTS, Apache 2.0; speaker of the Arabic Speech Corpus, CC BY 4.0) and checks with speech recognition what is heard. Result: a draft only the owner sees.
+# Says the short zikrs in Arabic (SILMA TTS, Apache 2.0; speaker of the Arabic Speech Corpus, CC BY 4.0) and checks what is heard. Result: a draft only the owner sees.
 on:
   push:
     branches: [ ovoz ]
@@ -8,7 +8,11 @@ permissions:
 jobs:
   ovoz:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [ people, ast, sub, alh, akb, lil, sal, sbh, hav, as2 ]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -16,9 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: python say.py 2>&1 | tee out.txt; ls -la w | head -80
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng && pip install -q silma-tts remotezip numpy soundfile librosa faster-whisper phonemizer && pip uninstall -q -y torchvision
+      - run: |
+          if [ ${{ matrix.k }} = people ]; then python people.py 2>&1 | tee out.txt; else python say.py ${{ matrix.k }} 2>&1 | tee out.txt; fi
+          python hear.py ${{ matrix.k }} 2>&1 | tee -a out.txt
       - if: always()
         run: |
-          mkdir -p w && cp out.txt w/ && zip -qr ovoz.zip w
-          gh release view ovoz-test >/dev/null 2>&1 || gh release create ovoz-test --draft --prerelease --title "Овози зикр (санҷиш)" --notes "Танҳо барои соҳиб."
-          gh release upload ovoz-test ovoz.zip --clobber
+          mkdir -p w && cp out.txt w/out-${{ matrix.k }}.txt && zip -qr o-${{ matrix.k }}.zip w
+          gh release upload ovoz-test o-${{ matrix.k }}.zip --clobber
